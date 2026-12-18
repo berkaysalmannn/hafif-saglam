@@ -3,7 +3,7 @@ Sırayla yapılır. Kullanıcı tek faz istediyse o faz bitince dur; hepsini ist
 
 - [x] **1 İskelet + 3D**: proje kurulumu (var olan dosyaları koru), tema değişkenleri, sekmeler, i18n (TR+EN arayüz), 3D harita: döndürme, seçim, vurgu, kamera, derin kaslar, kas paneli (3 sahte hareketle).
   Bitti: 34 kasın hepsi seçilebiliyor, sürükleyince yanlış seçim olmuyor, iki tema da çalışıyor.
-- [ ] **2 Veri**: exercises.json, check-data.mjs, text/tr.json, text/en.json. Veriyi kas grubu başına parça parça yaz (göğüs, sırt, omuz, kol+ön kol, bacak+kalça, karın+boyun).
+- [x] **2 Veri**: exercises.json, check-data.mjs, text/tr.json, text/en.json. Veriyi kas grubu başına parça parça yaz (göğüs, sırt, omuz, kol+ön kol, bacak+kalça, karın+boyun).
   Bitti: en az 300 kayıt, doğrulama hatasız.
 - [ ] **3 Egzersizler**: sıralı kas paneli, egzersiz listesi, arama, filtreler, varyasyon grupları, 2B haritalı detay. Arama için birkaç birim test.
 - [ ] **4 Program**: haftalık program, sıralama, hacim haritası, yedekleme.
