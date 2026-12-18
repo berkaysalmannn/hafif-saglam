@@ -10,7 +10,7 @@
     "typecheck": "tsc -b",
     "check:data": "node scripts/check-data.mjs",
     "test": "vitest run",
-    "check": "tsc -b && node scripts/check-data.mjs && vite build"
+    "check": "tsc -b && node scripts/check-data.mjs && vitest run && vite build"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

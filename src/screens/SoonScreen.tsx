@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-export default function SoonScreen({ which }: { which: 'exercises' | 'program' }) {
+export default function SoonScreen({ which }: { which: 'program' }) {
   const { t } = useTranslation()
   return (
     <div className="mx-auto max-w-xl p-6 pt-10">

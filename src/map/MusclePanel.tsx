@@ -2,7 +2,10 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Icon from '../components/Icon'
 import LevelBar from '../components/LevelBar'
-import { SAMPLE_EXERCISES, exerciseName, exercisesFor } from '../lib/exercises'
+import { EXERCISES } from '../lib/data'
+import { exerciseName, exercisesFor } from '../lib/exercises'
+import { useExerciseText } from '../lib/text'
+import { useUi } from '../store/ui'
 import { muscleLevel, LEVEL_VAR, type Level } from '../lib/muscleColor'
 import { MUSCLE_BY_ID, muscleName } from '../lib/muscles'
 
@@ -12,7 +15,9 @@ export default function MusclePanel({ id, onClose }: { id: string; onClose: () =
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   const [eq, setEq] = useState<string | null>(null)
-  const all = useMemo(() => exercisesFor(id, SAMPLE_EXERCISES), [id])
+  const { text } = useExerciseText(lang)
+  const openExercise = useUi((s) => s.openExercise)
+  const all = useMemo(() => exercisesFor(id, EXERCISES), [id])
   const equipment = useMemo(() => [...new Set(all.map((e) => e.eq))], [all])
   const list = eq ? all.filter((e) => e.eq === eq) : all
   const muscle = MUSCLE_BY_ID[id]
@@ -65,12 +70,17 @@ export default function MusclePanel({ id, onClose }: { id: string; onClose: () =
               ) : (
                 <ul>
                   {rows.map((e) => (
-                    <li key={e.id} className="flex min-h-12 items-center gap-3 py-1">
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate">{exerciseName(e, lang)}</span>
-                        <span className="block text-sm text-muted">{t(`eq.${e.eq}`)}</span>
-                      </span>
-                      <LevelBar score={e.m[id]} />
+                    <li key={e.id}>
+                      <button
+                        onClick={() => openExercise(e.id)}
+                        className="-mx-2 flex min-h-12 w-[calc(100%+1rem)] items-center gap-3 rounded-lg px-2 py-1 text-left hover:bg-bg"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate">{exerciseName(e, lang, text ?? undefined)}</span>
+                          <span className="block text-sm text-muted">{t(`eq.${e.eq}`)}</span>
+                        </span>
+                        <LevelBar score={e.m[id]} />
+                      </button>
                     </li>
                   ))}
                 </ul>

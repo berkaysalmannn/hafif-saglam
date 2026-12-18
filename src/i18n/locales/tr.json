@@ -1,6 +1,14 @@
 {
-  "app": { "name": "Kas Atlası", "loading": "Vücut modeli yükleniyor" },
-  "tabs": { "map": "Harita", "exercises": "Egzersizler", "program": "Program", "settings": "Ayarlar" },
+  "app": {
+    "name": "Kas Atlası",
+    "loading": "Vücut modeli yükleniyor"
+  },
+  "tabs": {
+    "map": "Harita",
+    "exercises": "Egzersizler",
+    "program": "Program",
+    "settings": "Ayarlar"
+  },
   "map": {
     "hint": "Çevirmek için sürükle. Hangi hareketin çalıştırdığını görmek için bir kasa dokun.",
     "front": "Ön",
@@ -13,8 +21,18 @@
     "noWebgl": "Bu cihazda 3D açılamıyor, düz haritayı kullan. Bir kasa dokun.",
     "legend": "Renk açıklaması"
   },
-  "level": { "high": "Ana hedef", "mid": "Yardımcı", "low": "Az çalıştıran", "none": "Çalışmıyor" },
-  "levelShort": { "high": "Yüksek", "mid": "Orta", "low": "Düşük", "none": "Yok" },
+  "level": {
+    "high": "Ana hedef",
+    "mid": "Yardımcı",
+    "low": "Az çalıştıran",
+    "none": "Çalışmıyor"
+  },
+  "levelShort": {
+    "high": "Yüksek",
+    "mid": "Orta",
+    "low": "Düşük",
+    "none": "Yok"
+  },
   "panel": {
     "close": "Kapat",
     "worksThis": "Bu kası çalıştıran hareketler, en çoktan en aza",
@@ -36,10 +54,21 @@
     "other": "Diğer"
   },
   "groups": {
-    "chest": "Göğüs", "shoulders": "Omuz", "arms": "Kol", "forearms": "Ön kol", "back": "Sırt",
-    "core": "Karın", "legs": "Bacak", "glutes": "Kalça", "calves": "Baldır", "neck": "Boyun"
+    "chest": "Göğüs",
+    "shoulders": "Omuz",
+    "arms": "Kol",
+    "forearms": "Ön kol",
+    "back": "Sırt",
+    "core": "Karın",
+    "legs": "Bacak",
+    "glutes": "Kalça",
+    "calves": "Baldır",
+    "neck": "Boyun"
   },
-  "soon": { "title": "Sonraki sürümde", "exercises": "Tüm hareketleri burada arayıp süzebileceksin.", "program": "Antrenman haftanı burada planlayacaksın." },
+  "soon": {
+    "title": "Sonraki sürümde",
+    "program": "Antrenman haftanı burada planlayacaksın."
+  },
   "settings": {
     "title": "Ayarlar",
     "language": "Dil",
@@ -52,5 +81,38 @@
     "credits": "Kaynaklar ve lisanslar",
     "creditsBody": "3D model ve 2B kas haritası Z-Anatomy'den (CC BY-SA 4.0) uyarlanmıştır; temeli Database Center for Life Science'ın BodyParts3D verisidir (CC BY 4.0).",
     "medical": "Bu uygulama genel bilgi içindir, tıbbi tavsiye değildir. Yeni bir programa başlamadan önce, özellikle sakatlığın varsa, bir uzmana danış."
+  },
+  "ex": {
+    "title": "Egzersizler",
+    "search": "Egzersiz ara",
+    "searchLabel": "Ad, kas veya takma adla ara",
+    "count_one": "{{count}} hareket",
+    "count_other": "{{count}} hareket",
+    "muscle": "Kas",
+    "anyMuscle": "Tüm kaslar",
+    "equipment": "Ekipman",
+    "anyEquipment": "Tüm ekipmanlar",
+    "level": "Seviye",
+    "anyLevel": "Her seviye",
+    "clear": "Filtreleri temizle",
+    "none": "Eşleşen hareket yok. Daha az kelime dene ya da filtreleri temizle.",
+    "variations_one": "{{count}} varyasyon",
+    "variations_other": "{{count}} varyasyon",
+    "variationOf": "{{name}} varyasyonu",
+    "back": "Geri",
+    "musclesWorked": "Çalışan kaslar",
+    "steps": "Nasıl yapılır",
+    "baseSteps": "Nasıl yapılır (ana hareket)",
+    "mistakes": "Sık hatalar",
+    "variationsTitle": "Varyasyonlar",
+    "difference": "Fark",
+    "main": "Ana hareket",
+    "front": "Ön",
+    "back2": "Arka"
+  },
+  "lv": {
+    "1": "Başlangıç",
+    "2": "Orta",
+    "3": "İleri"
   }
 }

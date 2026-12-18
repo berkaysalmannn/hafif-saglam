@@ -1,6 +1,14 @@
 {
-  "app": { "name": "Muscle Atlas", "loading": "Loading the body model" },
-  "tabs": { "map": "Map", "exercises": "Exercises", "program": "Program", "settings": "Settings" },
+  "app": {
+    "name": "Muscle Atlas",
+    "loading": "Loading the body model"
+  },
+  "tabs": {
+    "map": "Map",
+    "exercises": "Exercises",
+    "program": "Program",
+    "settings": "Settings"
+  },
   "map": {
     "hint": "Drag to turn. Tap a muscle to see what trains it.",
     "front": "Front",
@@ -13,8 +21,18 @@
     "noWebgl": "3D isn't available on this device, so here is the flat map. Tap a muscle.",
     "legend": "Colour key"
   },
-  "level": { "high": "Main target", "mid": "Assists", "low": "Light work", "none": "Not worked" },
-  "levelShort": { "high": "High", "mid": "Medium", "low": "Low", "none": "None" },
+  "level": {
+    "high": "Main target",
+    "mid": "Assists",
+    "low": "Light work",
+    "none": "Not worked"
+  },
+  "levelShort": {
+    "high": "High",
+    "mid": "Medium",
+    "low": "Low",
+    "none": "None"
+  },
   "panel": {
     "close": "Close",
     "worksThis": "Exercises that work this muscle, most first",
@@ -36,10 +54,21 @@
     "other": "Other"
   },
   "groups": {
-    "chest": "Chest", "shoulders": "Shoulders", "arms": "Arms", "forearms": "Forearms", "back": "Back",
-    "core": "Core", "legs": "Legs", "glutes": "Glutes", "calves": "Calves", "neck": "Neck"
+    "chest": "Chest",
+    "shoulders": "Shoulders",
+    "arms": "Arms",
+    "forearms": "Forearms",
+    "back": "Back",
+    "core": "Core",
+    "legs": "Legs",
+    "glutes": "Glutes",
+    "calves": "Calves",
+    "neck": "Neck"
   },
-  "soon": { "title": "Coming in the next build", "exercises": "Search and filter every exercise here.", "program": "Plan your training week here." },
+  "soon": {
+    "title": "Coming in the next build",
+    "program": "Plan your training week here."
+  },
   "settings": {
     "title": "Settings",
     "language": "Language",
@@ -52,5 +81,38 @@
     "credits": "Sources and licences",
     "creditsBody": "3D model and 2D muscle map adapted from Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D (CC BY 4.0) by the Database Center for Life Science.",
     "medical": "This app is for general information. It is not medical advice. Talk to a professional before starting a new programme, especially if you have an injury."
+  },
+  "ex": {
+    "title": "Exercises",
+    "search": "Search exercises",
+    "searchLabel": "Search by name, muscle or nickname",
+    "count_one": "{{count}} exercise",
+    "count_other": "{{count}} exercises",
+    "muscle": "Muscle",
+    "anyMuscle": "All muscles",
+    "equipment": "Equipment",
+    "anyEquipment": "All equipment",
+    "level": "Level",
+    "anyLevel": "Any level",
+    "clear": "Clear filters",
+    "none": "No exercises match. Try fewer words or clear the filters.",
+    "variations_one": "{{count}} variation",
+    "variations_other": "{{count}} variations",
+    "variationOf": "Variation of {{name}}",
+    "back": "Back",
+    "musclesWorked": "Muscles worked",
+    "steps": "How to do it",
+    "baseSteps": "How to do it (main movement)",
+    "mistakes": "Common mistakes",
+    "variationsTitle": "Variations",
+    "difference": "What changes",
+    "main": "Main movement",
+    "front": "Front",
+    "back2": "Back"
+  },
+  "lv": {
+    "1": "Beginner",
+    "2": "Intermediate",
+    "3": "Advanced"
   }
 }
