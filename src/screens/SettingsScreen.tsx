@@ -1,0 +1,70 @@
+import { useTranslation } from 'react-i18next'
+import { setLanguage } from '../i18n'
+import { LANGS, useSettings, type Lang, type ThemePref } from '../store/settings'
+
+const LANG_NAMES: Record<Lang, string> = {
+  tr: 'Türkçe', en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', 'pt-BR': 'Português (Brasil)',
+}
+const THEMES: ThemePref[] = ['system', 'light', 'dark']
+const THEME_KEY: Record<ThemePref, string> = { system: 'themeSystem', light: 'themeLight', dark: 'themeDark' }
+
+function Choice<T extends string>({ value, options, label, onChange }: { value: T; options: { v: T; text: string }[]; label: string; onChange: (v: T) => void }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <button
+          key={o.v}
+          role="radio"
+          aria-checked={value === o.v}
+          onClick={() => onChange(o.v)}
+          className={`tap rounded-full border px-4 ${value === o.v ? 'border-accent bg-accent text-accent-ink' : 'border-line'}`}
+        >
+          {o.text}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export default function SettingsScreen() {
+  const { t, i18n } = useTranslation()
+  const theme = useSettings((s) => s.theme)
+  const setTheme = useSettings((s) => s.setTheme)
+  const setLang = useSettings((s) => s.setLang)
+  const current = (LANGS as readonly string[]).includes(i18n.language) ? (i18n.language as Lang) : 'en'
+
+  return (
+    <div className="mx-auto max-w-xl overflow-y-auto p-6 pt-10">
+      <h1 className="display text-[2.5rem]">{t('settings.title')}</h1>
+
+      <section className="mt-8">
+        <h2 className="mb-3 font-semibold">{t('settings.language')}</h2>
+        <Choice
+          value={current}
+          label={t('settings.language')}
+          options={LANGS.map((l) => ({ v: l, text: LANG_NAMES[l] }))}
+          onChange={(l) => {
+            setLang(l)
+            void setLanguage(l)
+          }}
+        />
+      </section>
+
+      <section className="mt-8">
+        <h2 className="mb-3 font-semibold">{t('settings.theme')}</h2>
+        <Choice value={theme} label={t('settings.theme')} options={THEMES.map((v) => ({ v, text: t(`settings.${THEME_KEY[v]}`) }))} onChange={setTheme} />
+      </section>
+
+      <section className="mt-8 border-t border-line pt-6">
+        <h2 className="font-semibold">{t('settings.data')}</h2>
+        <p className="text-muted">{t('settings.dataNote')}</p>
+      </section>
+
+      <section className="mt-8 border-t border-line pt-6">
+        <h2 className="font-semibold">{t('settings.credits')}</h2>
+        <p className="text-muted">{t('settings.creditsBody')}</p>
+        <p className="mt-4 text-muted">{t('settings.medical')}</p>
+      </section>
+    </div>
+  )
+}

@@ -1,0 +1,56 @@
+{
+  "app": { "name": "Kas Atlası", "loading": "Vücut modeli yükleniyor" },
+  "tabs": { "map": "Harita", "exercises": "Egzersizler", "program": "Program", "settings": "Ayarlar" },
+  "map": {
+    "hint": "Çevirmek için sürükle. Hangi hareketin çalıştırdığını görmek için bir kasa dokun.",
+    "front": "Ön",
+    "back": "Arka",
+    "side": "Yan",
+    "deep": "Derin kaslar",
+    "allMuscles": "Tüm kaslar",
+    "pickMuscle": "Kas seç",
+    "clear": "Seçimi kaldır",
+    "noWebgl": "Bu cihazda 3D açılamıyor, düz haritayı kullan. Bir kasa dokun.",
+    "legend": "Renk açıklaması"
+  },
+  "level": { "high": "Ana hedef", "mid": "Yardımcı", "low": "Az çalıştıran", "none": "Çalışmıyor" },
+  "levelShort": { "high": "Yüksek", "mid": "Orta", "low": "Düşük", "none": "Yok" },
+  "panel": {
+    "close": "Kapat",
+    "worksThis": "Bu kası çalıştıran hareketler, en çoktan en aza",
+    "empty": "Bu bölümde hareket yok.",
+    "equipment": "Ekipman",
+    "all": "Tümü",
+    "estimate": "Puanlar editör tahminidir, ölçüm değildir."
+  },
+  "eq": {
+    "barbell": "Halter",
+    "dumbbell": "Dambıl",
+    "cable": "Kablo",
+    "machine": "Makine",
+    "bodyweight": "Vücut ağırlığı",
+    "kettlebell": "Kettlebell",
+    "band": "Lastik",
+    "smith": "Smith makinesi",
+    "ez_bar": "EZ bar",
+    "other": "Diğer"
+  },
+  "groups": {
+    "chest": "Göğüs", "shoulders": "Omuz", "arms": "Kol", "forearms": "Ön kol", "back": "Sırt",
+    "core": "Karın", "legs": "Bacak", "glutes": "Kalça", "calves": "Baldır", "neck": "Boyun"
+  },
+  "soon": { "title": "Sonraki sürümde", "exercises": "Tüm hareketleri burada arayıp süzebileceksin.", "program": "Antrenman haftanı burada planlayacaksın." },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "theme": "Tema",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "data": "Verilerin",
+    "dataNote": "Her şey bu cihazda kalır.",
+    "credits": "Kaynaklar ve lisanslar",
+    "creditsBody": "3D model ve 2B kas haritası Z-Anatomy'den (CC BY-SA 4.0) uyarlanmıştır; temeli Database Center for Life Science'ın BodyParts3D verisidir (CC BY 4.0).",
+    "medical": "Bu uygulama genel bilgi içindir, tıbbi tavsiye değildir. Yeni bir programa başlamadan önce, özellikle sakatlığın varsa, bir uzmana danış."
+  }
+}

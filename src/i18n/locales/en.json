@@ -1,0 +1,56 @@
+{
+  "app": { "name": "Muscle Atlas", "loading": "Loading the body model" },
+  "tabs": { "map": "Map", "exercises": "Exercises", "program": "Program", "settings": "Settings" },
+  "map": {
+    "hint": "Drag to turn. Tap a muscle to see what trains it.",
+    "front": "Front",
+    "back": "Back",
+    "side": "Side",
+    "deep": "Deep muscles",
+    "allMuscles": "All muscles",
+    "pickMuscle": "Pick a muscle",
+    "clear": "Clear selection",
+    "noWebgl": "3D isn't available on this device, so here is the flat map. Tap a muscle.",
+    "legend": "Colour key"
+  },
+  "level": { "high": "Main target", "mid": "Assists", "low": "Light work", "none": "Not worked" },
+  "levelShort": { "high": "High", "mid": "Medium", "low": "Low", "none": "None" },
+  "panel": {
+    "close": "Close",
+    "worksThis": "Exercises that work this muscle, most first",
+    "empty": "No exercises in this section.",
+    "equipment": "Equipment",
+    "all": "All",
+    "estimate": "Scores are editorial estimates, not measurements."
+  },
+  "eq": {
+    "barbell": "Barbell",
+    "dumbbell": "Dumbbell",
+    "cable": "Cable",
+    "machine": "Machine",
+    "bodyweight": "Bodyweight",
+    "kettlebell": "Kettlebell",
+    "band": "Band",
+    "smith": "Smith machine",
+    "ez_bar": "EZ bar",
+    "other": "Other"
+  },
+  "groups": {
+    "chest": "Chest", "shoulders": "Shoulders", "arms": "Arms", "forearms": "Forearms", "back": "Back",
+    "core": "Core", "legs": "Legs", "glutes": "Glutes", "calves": "Calves", "neck": "Neck"
+  },
+  "soon": { "title": "Coming in the next build", "exercises": "Search and filter every exercise here.", "program": "Plan your training week here." },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "data": "Your data",
+    "dataNote": "Everything stays on this device.",
+    "credits": "Sources and licences",
+    "creditsBody": "3D model and 2D muscle map adapted from Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D (CC BY 4.0) by the Database Center for Life Science.",
+    "medical": "This app is for general information. It is not medical advice. Talk to a professional before starting a new programme, especially if you have an injury."
+  }
+}

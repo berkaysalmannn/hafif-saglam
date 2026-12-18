@@ -1,0 +1,85 @@
+import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import Icon from '../components/Icon'
+import LevelBar from '../components/LevelBar'
+import { SAMPLE_EXERCISES, exerciseName, exercisesFor } from '../lib/exercises'
+import { muscleLevel, LEVEL_VAR, type Level } from '../lib/muscleColor'
+import { MUSCLE_BY_ID, muscleName } from '../lib/muscles'
+
+const SECTIONS: Exclude<Level, 'none'>[] = ['high', 'mid', 'low']
+
+export default function MusclePanel({ id, onClose }: { id: string; onClose: () => void }) {
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language
+  const [eq, setEq] = useState<string | null>(null)
+  const all = useMemo(() => exercisesFor(id, SAMPLE_EXERCISES), [id])
+  const equipment = useMemo(() => [...new Set(all.map((e) => e.eq))], [all])
+  const list = eq ? all.filter((e) => e.eq === eq) : all
+  const muscle = MUSCLE_BY_ID[id]
+
+  return (
+    <section className="flex h-full flex-col" aria-labelledby="muscle-title">
+      <header className="flex items-start gap-3 px-5 pt-4 pb-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-sm text-muted">{t(`groups.${muscle.group}`)}</p>
+          <h2 id="muscle-title" className="display text-[2rem] text-ink">
+            {muscleName(id, lang)}
+          </h2>
+          {lang !== 'en' && <p className="text-sm text-muted">{muscle.en}</p>}
+        </div>
+        <button className="tap -mr-2 grid place-items-center rounded-full text-muted hover:bg-bg" onClick={onClose} aria-label={t('panel.close')}>
+          <Icon name="close" />
+        </button>
+      </header>
+
+      {equipment.length > 1 && (
+        <div className="flex gap-2 overflow-x-auto px-5 pb-3" role="group" aria-label={t('panel.equipment')}>
+          {[null, ...equipment].map((e) => (
+            <button
+              key={e ?? 'all'}
+              onClick={() => setEq(e)}
+              aria-pressed={eq === e}
+              className={`tap shrink-0 rounded-full border px-4 text-[15px] ${
+                eq === e ? 'border-accent bg-accent text-accent-ink' : 'border-line text-ink'
+              }`}
+            >
+              {e ? t(`eq.${e}`) : t('panel.all')}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="flex-1 overflow-y-auto px-5 pb-6">
+        <p className="mb-2 text-sm text-muted">{t('panel.worksThis')}</p>
+        {SECTIONS.map((level) => {
+          const rows = list.filter((e) => muscleLevel(e.m[id]) === level)
+          return (
+            <div key={level} className="border-t border-line py-3">
+              <h3 className="mb-1 flex items-center gap-2 font-semibold">
+                <span className="size-3 rounded-full" style={{ background: `var(${LEVEL_VAR[level]})` }} aria-hidden />
+                {t(`level.${level}`)}
+                <span className="font-normal text-muted">{rows.length}</span>
+              </h3>
+              {rows.length === 0 ? (
+                <p className="py-1 text-sm text-muted">{t('panel.empty')}</p>
+              ) : (
+                <ul>
+                  {rows.map((e) => (
+                    <li key={e.id} className="flex min-h-12 items-center gap-3 py-1">
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate">{exerciseName(e, lang)}</span>
+                        <span className="block text-sm text-muted">{t(`eq.${e.eq}`)}</span>
+                      </span>
+                      <LevelBar score={e.m[id]} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )
+        })}
+        <p className="pt-2 text-sm text-muted">{t('panel.estimate')}</p>
+      </div>
+    </section>
+  )
+}
