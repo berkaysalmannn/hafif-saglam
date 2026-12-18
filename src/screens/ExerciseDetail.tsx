@@ -2,16 +2,18 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import LevelBar from '../components/LevelBar'
 import Legend from '../components/Legend'
-import MuscleMap2D from '../components/MuscleMap2D'
+import BodyAtlas from '../components/BodyAtlas'
 import { EXERCISE_BY_ID, VARIATIONS, musclesOf } from '../lib/data'
-import { exerciseName, type Exercise } from '../lib/exercises'
+import { exerciseName, localName, type Exercise } from '../lib/exercises'
 import { muscleColor } from '../lib/muscleColor'
 import { muscleName } from '../lib/muscles'
 import { useExerciseText } from '../lib/text'
 import { useUi } from '../store/ui'
+import { useSettings } from '../store/settings'
 
 export default function ExerciseDetail({ id, actions }: { id: string; actions?: React.ReactNode }) {
   const { t, i18n } = useTranslation()
+  const theme = useSettings((s) => s.theme)
   const lang = i18n.language
   const { text, fallback } = useExerciseText(lang)
   const open = useUi((s) => s.openExercise)
@@ -48,7 +50,7 @@ export default function ExerciseDetail({ id, actions }: { id: string; actions?: 
           <h1 ref={heading} tabIndex={-1} className="display text-[2.4rem] outline-none sm:text-[3rem]">
             {name(ex)}
           </h1>
-          {lang !== 'en' && name(ex) !== ex.en && <p className="text-muted">{ex.en}</p>}
+          {localName(ex, lang, text ?? undefined) && <p className="text-muted">{localName(ex, lang, text ?? undefined)}</p>}
           <p className="mt-2 flex gap-4 text-muted">
             <span>{t(`eq.${ex.eq}`)}</span>
             <span>{t(`lv.${ex.lv}`)}</span>
@@ -58,7 +60,14 @@ export default function ExerciseDetail({ id, actions }: { id: string; actions?: 
 
         <section className="mt-8 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-labelledby="worked">
           <div>
-            <MuscleMap2D scores={ex.m} />
+            <div className="grid grid-cols-2 gap-2 rounded-[var(--radius-m)] bg-bg p-3">
+              {(['front', 'back'] as const).map((v) => (
+                <figure key={v}>
+                  <BodyAtlas view={v} size="sm" scores={ex.m} theme={theme} label={t(`map.${v}`)} />
+                  <figcaption className="mt-1 text-center text-sm text-muted">{t(`map.${v}`)}</figcaption>
+                </figure>
+              ))}
+            </div>
             <Legend className="mt-3" />
           </div>
           <div>

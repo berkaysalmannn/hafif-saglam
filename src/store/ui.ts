@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 
 export type Tab = 'map' | 'exercises' | 'program' | 'settings'
-export type CameraView = 'front' | 'back' | 'side'
+export type CameraView = 'front' | 'back'
 
 interface UiState {
   tab: Tab

@@ -10,16 +10,16 @@
     "settings": "Settings"
   },
   "map": {
-    "hint": "Drag to turn. Tap a muscle to see what trains it.",
+    "hint": "Tap a muscle to see the exercises that train it. Swipe to turn around.",
     "front": "Front",
     "back": "Back",
-    "side": "Side",
+    "side": "View",
     "deep": "Deep muscles",
     "allMuscles": "All muscles",
     "pickMuscle": "Pick a muscle",
     "clear": "Clear selection",
-    "noWebgl": "3D isn't available on this device, so here is the flat map. Tap a muscle.",
-    "legend": "Colour key"
+    "legend": "Colour key",
+    "flip": "Turn around"
   },
   "level": {
     "high": "Main target",

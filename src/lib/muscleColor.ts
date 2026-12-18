@@ -28,3 +28,11 @@ export function muscleColor(score: number | undefined | null): string {
 export function cssVar(name: string, el: Element = document.documentElement): string {
   return getComputedStyle(el).getPropertyValue(name).trim()
 }
+
+/** Weekly volume (sets x score/10): 10+ high, 5-10 mid, above 0 low. */
+export function volumeLevel(volume: number | undefined): Level {
+  if (!volume || volume <= 0) return 'none'
+  if (volume >= 10) return 'high'
+  if (volume >= 5) return 'mid'
+  return 'low'
+}

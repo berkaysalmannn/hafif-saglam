@@ -25,9 +25,14 @@ export interface ExerciseText {
 }
 export type TextBundle = Record<string, ExerciseText>
 
-export function exerciseName(e: Exercise, lang: string, text?: TextBundle): string {
+/** Exercises keep their original gym (English) name in every language. */
+export function exerciseName(e: Exercise, _lang?: string, _text?: TextBundle): string {
+  return e.en
+}
+
+/** A descriptive local name, shown as a subtitle when it differs from the gym name. */
+export function localName(e: Exercise, lang: string, text?: TextBundle): string | null {
   const key = lang.split('-')[0]
-  if (key === 'en') return e.en
-  if (key === 'tr') return e.tr
-  return text?.[e.id]?.n ?? e.en
+  const n = key === 'tr' ? e.tr : key === 'en' ? null : (text?.[e.id]?.n ?? null)
+  return n && n !== e.en ? n : null
 }

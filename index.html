@@ -7,8 +7,9 @@
     <title>Kas Atlası</title>
     <script>
       try {
-        var s = JSON.parse(localStorage.getItem('kas-atlasi-settings') || '{}').state || {};
-        var t = s.theme === 'light' || s.theme === 'dark' ? s.theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var st = JSON.parse(localStorage.getItem('kas-atlasi-settings') || '{}');
+        var s = st.state || {};
+        var t = s.theme === 'light' ? 'light' : s.theme === 'system' && st.version >= 2 && !matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark';
         document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>

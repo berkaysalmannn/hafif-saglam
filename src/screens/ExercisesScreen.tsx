@@ -84,10 +84,9 @@ export default function ExercisesScreen() {
     () =>
       buildIndex(
         EXERCISES,
-        (e) => [exerciseName(e, lang, text ?? undefined), e.en],
+        (e) => [e.en, e.tr, text?.[e.id]?.n ?? ''],
         (e) => [
           ...(e.k ?? []),
-          e.tr,
           ...musclesOf(e)
             .filter(([, s]) => s >= 7)
             .flatMap(([m]) => [muscleName(m, lang), muscleName(m, 'en')]),

@@ -1,36 +1,15 @@
-import { lazy, Suspense, useMemo, useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import BodyAtlas from '../components/BodyAtlas'
 import Icon from '../components/Icon'
 import Legend from '../components/Legend'
-import MuscleMap2D from '../components/MuscleMap2D'
-import { MUSCLES, MUSCLE_GROUPS, muscleName } from '../lib/muscles'
+import { MUSCLES, MUSCLE_BY_ID, MUSCLE_GROUPS, muscleName } from '../lib/muscles'
 import { useUi, type CameraView } from '../store/ui'
 import MusclePanel from './MusclePanel'
 
-const Scene = lazy(() => import('./Scene'))
-
-function hasWebGL() {
-  try {
-    const c = document.createElement('canvas')
-    return !!(c.getContext('webgl2') || c.getContext('webgl'))
-  } catch {
-    return false
-  }
-}
-
-function SceneSkeleton() {
-  const { t } = useTranslation()
-  return (
-    <div className="absolute inset-0 grid place-items-center" role="status" aria-label={t('app.loading')}>
-      <svg viewBox="0 0 100 220" className="skeleton h-[62%] text-line" aria-hidden>
-        <circle cx="50" cy="18" r="12" fill="currentColor" />
-        <path d="M28 40h44l8 70-10 4-6-44-2 46 4 98H54l-4-80-4 80H34l4-98-2-46-6 44-10-4z" fill="currentColor" />
-      </svg>
-    </div>
-  )
-}
-
-const VIEWS: CameraView[] = ['front', 'side', 'back']
+const VIEWS: CameraView[] = ['front', 'back']
+/** Horizontal drag (px) that flips the body. */
+const SWIPE = 60
 
 export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
   const { t, i18n } = useTranslation()
@@ -38,29 +17,64 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
   const select = useUi((s) => s.select)
   const cameraView = useUi((s) => s.cameraView)
   const setCameraView = useUi((s) => s.setCameraView)
-  const webgl = useMemo(hasWebGL, [])
   const dialog = useRef<HTMLDialogElement>(null)
+  const swipe = useRef<{ x: number; y: number } | null>(null)
+  const [dragged, setDragged] = useState(false)
+  const view = cameraView
+  const flip = () => setCameraView(view === 'front' ? 'back' : 'front')
 
-  const choose = (id: string) => {
+  const pick = (id: string) => {
     select(id)
+    // Turn the body so the chosen muscle is in sight.
+    const views = MUSCLE_BY_ID[id]?.views ?? []
+    if (views.length && !views.includes(view)) setCameraView(views[0])
+  }
+  const choose = (id: string) => {
+    pick(id)
     dialog.current?.close()
   }
 
   return (
     <div className="relative flex h-full min-h-0 flex-col lg:flex-row">
       <div className="relative min-h-0 min-w-0 flex-1">
-        {webgl ? (
-          <>
-            <Suspense fallback={<SceneSkeleton />}>
-              <Scene theme={theme} />
-            </Suspense>
-          </>
-        ) : (
-          <div className="mx-auto max-w-xl overflow-y-auto p-5 pt-28">
-            <p className="mb-4 text-muted">{t('map.noWebgl')}</p>
-            <MuscleMap2D scores={selected ? { [selected]: 10 } : {}} onSelect={select} />
+        <div
+          className={`absolute inset-0 grid place-items-center px-4 pt-28 pb-32 transition-[padding] duration-300 [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24 ${
+            selected ? 'max-lg:pt-20 max-lg:pb-[58%]' : ''
+          }`}
+          style={{ perspective: '1800px' }}
+          onPointerDown={(e) => {
+            swipe.current = { x: e.clientX, y: e.clientY }
+            setDragged(false)
+          }}
+          onPointerUp={(e) => {
+            const s0 = swipe.current
+            swipe.current = null
+            if (!s0) return
+            const dx = e.clientX - s0.x
+            if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(e.clientY - s0.y) * 1.5) {
+              setDragged(true)
+              flip()
+            }
+          }}
+          onClickCapture={(e) => {
+            if (dragged) e.stopPropagation()
+          }}
+        >
+          <div
+            className="relative transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] [transform-style:preserve-3d]"
+            style={{ height: 'min(100cqh, 200cqw)', aspectRatio: '1 / 2', transform: `rotateY(${view === 'back' ? 180 : 0}deg)` }}
+          >
+            {VIEWS.map((v) => (
+              <div
+                key={v}
+                className={`absolute inset-0 [backface-visibility:hidden] ${view === v ? '' : 'pointer-events-none'}`}
+                style={v === 'back' ? { transform: 'rotateY(180deg)' } : undefined}
+              >
+                <BodyAtlas view={v} selected={selected} onSelect={pick} theme={theme} label={t(`map.${v}`)} className="h-full" />
+              </div>
+            ))}
           </div>
-        )}
+        </div>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-4 sm:p-6">
           <div className={`max-w-[16rem] ${selected ? 'max-lg:invisible' : ''}`}>
@@ -77,26 +91,27 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 sm:items-start sm:p-6">
-          {webgl && (
-            <div
-              className="pointer-events-auto flex rounded-full border border-line bg-surface p-1 shadow-[var(--shadow)]"
-              role="group"
-              aria-label={t('map.pickMuscle')}
-            >
+          <div className="pointer-events-auto flex items-center gap-2">
+            <div className="flex rounded-full border border-line bg-surface p-1 shadow-[var(--shadow)]" role="group" aria-label={t('map.side')}>
               {VIEWS.map((v) => (
                 <button
                   key={v}
                   onClick={() => setCameraView(v)}
-                  aria-pressed={cameraView === v && !selected}
-                  className={`tap rounded-full px-5 text-[15px] font-medium ${
-                    cameraView === v && !selected ? 'bg-ink text-bg' : 'text-ink'
-                  }`}
+                  aria-pressed={view === v}
+                  className={`tap rounded-full px-5 text-[15px] font-medium ${view === v ? 'bg-ink text-bg' : 'text-ink'}`}
                 >
                   {t(`map.${v}`)}
                 </button>
               ))}
             </div>
-          )}
+            <button
+              onClick={flip}
+              aria-label={t('map.flip')}
+              className="tap grid size-12 place-items-center rounded-full border border-line bg-surface text-ink shadow-[var(--shadow)]"
+            >
+              <Icon name="flip" className="size-5" />
+            </button>
+          </div>
           <Legend className="pointer-events-auto justify-center rounded-xl bg-bg/70 px-3 py-1 backdrop-blur-0" />
         </div>
       </div>

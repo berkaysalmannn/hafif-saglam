@@ -1,0 +1,219 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { MUSCLES } from '../lib/muscles'
+import { LEVEL_VAR, cssVar, muscleLevel, type Level } from '../lib/muscleColor'
+
+export type AtlasView = 'front' | 'back'
+type Size = 'lg' | 'sm'
+
+/**
+ * Pre-rendered anatomy images (see src/render/renderMaps.ts). Each view has a
+ * shaded image and an id map: R = visible muscle (1-based index in MUSCLES),
+ * G = deep muscle lying under it. Recolouring only touches a muscle's pixels.
+ */
+interface Atlas {
+  w: number
+  h: number
+  base: Uint8ClampedArray
+  surface: Uint8Array
+  pixels: Map<number, Int32Array>
+  deepPixels: Map<number, Int32Array>
+}
+
+const INDEX: Record<string, number> = Object.fromEntries(MUSCLES.map((m, i) => [m.id, i + 1]))
+const cache = new Map<string, Promise<Atlas>>()
+
+async function bitmap(name: string) {
+  const res = await fetch(`${import.meta.env.BASE_URL}maps/${name}`)
+  if (!res.ok) throw new Error(`${name}: ${res.status}`)
+  return createImageBitmap(await res.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+}
+
+function pixelsOf(bm: ImageBitmap) {
+  const c = document.createElement('canvas')
+  c.width = bm.width
+  c.height = bm.height
+  const ctx = c.getContext('2d', { willReadFrequently: true })!
+  ctx.drawImage(bm, 0, 0)
+  return ctx.getImageData(0, 0, bm.width, bm.height).data
+}
+
+function group(values: Uint8Array): Map<number, Int32Array> {
+  const count = new Map<number, number>()
+  for (const v of values) if (v) count.set(v, (count.get(v) ?? 0) + 1)
+  const out = new Map<number, Int32Array>()
+  const fill = new Map<number, number>()
+  for (const [v, n] of count) {
+    out.set(v, new Int32Array(n))
+    fill.set(v, 0)
+  }
+  for (let i = 0; i < values.length; i++) {
+    const v = values[i]
+    if (!v) continue
+    const k = fill.get(v)!
+    out.get(v)![k] = i
+    fill.set(v, k + 1)
+  }
+  return out
+}
+
+function loadAtlas(view: AtlasView, size: Size): Promise<Atlas> {
+  const key = `${view}-${size}`
+  let p = cache.get(key)
+  if (!p) {
+    p = Promise.all([bitmap(`${key}.webp`), bitmap(`${key}-id.png`)]).then(([img, ids]) => {
+      const base = pixelsOf(img)
+      const idPx = pixelsOf(ids)
+      const n = img.width * img.height
+      const surface = new Uint8Array(n)
+      const deep = new Uint8Array(n)
+      for (let i = 0; i < n; i++) {
+        surface[i] = idPx[i * 4]
+        deep[i] = idPx[i * 4 + 1]
+      }
+      return { w: img.width, h: img.height, base, surface, pixels: group(surface), deepPixels: group(deep) }
+    })
+    p.catch(() => cache.delete(key))
+    cache.set(key, p)
+  }
+  return p
+}
+
+/** Resolve any CSS colour (incl. variables) to RGB. */
+function rgb(color: string): [number, number, number] {
+  const ctx = document.createElement('canvas').getContext('2d')!
+  ctx.fillStyle = color
+  const hex = ctx.fillStyle
+  if (hex.startsWith('#')) return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number]
+  const m = hex.match(/\d+(\.\d+)?/g) ?? ['0', '0', '0']
+  return [Number(m[0]), Number(m[1]), Number(m[2])]
+}
+
+function tint(out: Uint8ClampedArray, base: Uint8ClampedArray, idx: Int32Array, c: [number, number, number], amount: number) {
+  for (let k = 0; k < idx.length; k++) {
+    const o = idx[k] * 4
+    if (base[o + 3] === 0) continue
+    const lum = (base[o] * 0.3 + base[o + 1] * 0.59 + base[o + 2] * 0.11) / 255
+    // Keep the shading: dark folds stay dark, highlights lift towards white.
+    const shade = 0.22 + lum * 1.0
+    const spec = Math.max(0, lum - 0.78) * 1.6
+    for (let ch = 0; ch < 3; ch++) {
+      const v = Math.min(255, c[ch] * shade + 255 * spec)
+      out[o + ch] = out[o + ch] + (v - out[o + ch]) * amount
+    }
+  }
+}
+
+interface Props {
+  view: AtlasView
+  size?: Size
+  /** Exercise scores (1-10), coloured with the shared level rule. */
+  scores?: Record<string, number>
+  /** Explicit levels per muscle (e.g. weekly volume). */
+  levels?: Record<string, Level>
+  /** Selected muscle, drawn red. */
+  selected?: string | null
+  onSelect?: (id: string) => void
+  /** Theme name, only used to recolour when it changes. */
+  theme?: string
+  label: string
+  className?: string
+}
+
+export default function BodyAtlas({ view, size = 'lg', scores, levels, selected, onSelect, theme, label, className = '' }: Props) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const [atlas, setAtlas] = useState<Atlas | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [hover, setHover] = useState(0)
+
+  useEffect(() => {
+    let live = true
+    loadAtlas(view, size).then(
+      (a) => live && setAtlas(a),
+      () => live && setFailed(true),
+    )
+    return () => {
+      live = false
+    }
+  }, [view, size])
+
+  const resolved = useMemo(() => {
+    const out: Record<string, Level> = { ...levels }
+    if (scores) for (const [id, s] of Object.entries(scores)) out[id] = muscleLevel(s)
+    if (selected) out[selected] = 'high'
+    return out
+  }, [scores, levels, selected])
+
+  useEffect(() => {
+    const el = canvas.current
+    if (!atlas || !el) return
+    el.width = atlas.w
+    el.height = atlas.h
+    const ctx = el.getContext('2d')!
+    const img = new ImageData(new Uint8ClampedArray(atlas.base), atlas.w, atlas.h)
+    const colors: Partial<Record<Level, [number, number, number]>> = {}
+    const colorOf = (l: Level) => (colors[l] ??= rgb(cssVar(LEVEL_VAR[l])))
+    for (const [id, level] of Object.entries(resolved)) {
+      if (level === 'none' || !INDEX[id]) continue
+      const surface = atlas.pixels.get(INDEX[id])
+      if (surface) tint(img.data, atlas.base, surface, colorOf(level), 0.92)
+      // Deep muscles show through what covers them.
+      const deep = atlas.deepPixels.get(INDEX[id])
+      if (deep && MUSCLES[INDEX[id] - 1].deep) tint(img.data, atlas.base, deep, colorOf(level), 0.6)
+    }
+    if (hover && onSelect) {
+      const idx = atlas.pixels.get(hover)
+      if (idx) tint(img.data, img.data.slice(), idx, rgb(cssVar('--accent')), 0.35)
+    }
+    ctx.putImageData(img, 0, 0)
+  }, [atlas, resolved, hover, onSelect, theme])
+
+  const idAt = (e: React.PointerEvent | React.MouseEvent) => {
+    const el = canvas.current
+    if (!atlas || !el) return 0
+    const r = el.getBoundingClientRect()
+    const x = Math.floor(((e.clientX - r.left) / r.width) * atlas.w)
+    const y = Math.floor(((e.clientY - r.top) / r.height) * atlas.h)
+    if (x < 0 || y < 0 || x >= atlas.w || y >= atlas.h) return 0
+    // Forgiving taps: look a few pixels around for the nearest muscle.
+    const reach = Math.round(atlas.w / 120)
+    for (let d = 0; d <= reach; d += Math.max(1, reach >> 1))
+      for (const [dx, dy] of [[0, 0], [d, 0], [-d, 0], [0, d], [0, -d]]) {
+        const xx = x + dx
+        const yy = y + dy
+        if (xx < 0 || yy < 0 || xx >= atlas.w || yy >= atlas.h) continue
+        const v = atlas.surface[yy * atlas.w + xx]
+        if (v) return v
+      }
+    return 0
+  }
+
+  return (
+    <div className={`relative ${className}`} style={{ aspectRatio: '1 / 2' }}>
+      {!atlas && !failed && <div className="skeleton absolute inset-[8%_22%] rounded-full bg-line/40" aria-hidden />}
+      <canvas
+        ref={canvas}
+        role={onSelect ? 'img' : 'img'}
+        aria-label={label}
+        className={`block h-full w-full ${onSelect ? 'cursor-pointer' : ''} ${atlas ? '' : 'invisible'}`}
+        onClick={
+          onSelect
+            ? (e) => {
+                const v = idAt(e)
+                if (v) onSelect(MUSCLES[v - 1].id)
+              }
+            : undefined
+        }
+        onPointerMove={
+          onSelect
+            ? (e) => {
+                if (e.pointerType !== 'mouse') return
+                const v = idAt(e)
+                if (v !== hover) setHover(v)
+              }
+            : undefined
+        }
+        onPointerLeave={onSelect ? () => setHover(0) : undefined}
+      />
+    </div>
+  )
+}

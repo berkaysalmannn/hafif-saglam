@@ -10,16 +10,16 @@
     "settings": "Ayarlar"
   },
   "map": {
-    "hint": "Çevirmek için sürükle. Hangi hareketin çalıştırdığını görmek için bir kasa dokun.",
+    "hint": "Bir kasa dokun, onu çalıştıran hareketleri gör. Çevirmek için kaydır.",
     "front": "Ön",
     "back": "Arka",
-    "side": "Yan",
+    "side": "Görünüm",
     "deep": "Derin kaslar",
     "allMuscles": "Tüm kaslar",
     "pickMuscle": "Kas seç",
     "clear": "Seçimi kaldır",
-    "noWebgl": "Bu cihazda 3D açılamıyor, düz haritayı kullan. Bir kasa dokun.",
-    "legend": "Renk açıklaması"
+    "legend": "Renk açıklaması",
+    "flip": "Çevir"
   },
   "level": {
     "high": "Ana hedef",

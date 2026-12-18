@@ -6,7 +6,7 @@ export const LANGS = ['tr', 'en', 'es', 'de', 'fr', 'pt-BR'] as const
 export type Lang = (typeof LANGS)[number]
 
 interface SettingsState {
-  version: 1
+  version: 2
   lang: Lang | null
   theme: ThemePref
   setLang: (lang: Lang) => void
@@ -16,12 +16,21 @@ interface SettingsState {
 export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
-      version: 1,
+      version: 2,
       lang: null,
-      theme: 'system',
+      theme: 'dark',
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
     }),
-    { name: 'kas-atlasi-settings', version: 1 },
+    {
+      name: 'kas-atlasi-settings',
+      version: 2,
+      // v2: dark is the default look; an untouched "system" choice moves to it.
+      migrate: (old, from) => {
+        const s = old as Partial<SettingsState>
+        if (from < 2 && s.theme === 'system') s.theme = 'dark'
+        return s as SettingsState
+      },
+    },
   ),
 )
