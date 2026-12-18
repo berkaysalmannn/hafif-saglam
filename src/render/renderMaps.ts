@@ -26,6 +26,47 @@ const FIBRE_INK_SCALE = 0
 // Ortho frame relative to the camera at y = 0.87 (body spans y -0.03..1.77).
 const FRAME = { left: -0.45, right: 0.45, top: 0.9, bottom: -0.9 }
 const BODY_SCALE = new THREE.Vector3(1.07, 1, 1.07)
+/**
+ * The model's right half (x < 0) is the clean one. It is mirrored as geometry
+ * onto x > 0, so the figure can be drawn from any angle, not only head-on.
+ */
+const KEEP_RIGHT = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.0004)
+const KEEP_MIRROR = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0.0004)
+/** Camera yaw per view: turned so the figure's right side leads, as in a 3/4 plate. */
+const YAW = { front: THREE.MathUtils.degToRad(-24), back: Math.PI + THREE.MathUtils.degToRad(24) }
+
+/** World-space, float, X-mirrored copy of a mesh's geometry (winding flipped). */
+function mirroredGeometry(mesh: THREE.Mesh): THREE.BufferGeometry {
+  const src = mesh.geometry
+  const m = new THREE.Matrix4().makeScale(-1, 1, 1).multiply(mesh.matrixWorld)
+  const nm = new THREE.Matrix3().getNormalMatrix(m)
+  const pos = src.getAttribute('position')
+  const nor = src.getAttribute('normal')
+  const p = new Float32Array(pos.count * 3)
+  const n = new Float32Array(pos.count * 3)
+  const v = new THREE.Vector3()
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i).applyMatrix4(m).toArray(p, i * 3)
+    if (nor) v.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize().toArray(n, i * 3)
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3))
+  if (nor) g.setAttribute('normal', new THREE.BufferAttribute(n, 3))
+  const idx = src.getIndex()
+  const count = idx ? idx.count : pos.count
+  const out = new Uint32Array(count)
+  for (let i = 0; i < count; i += 3) {
+    const a = idx ? idx.getX(i) : i
+    const b = idx ? idx.getX(i + 1) : i + 1
+    const c = idx ? idx.getX(i + 2) : i + 2
+    out[i] = a
+    out[i + 1] = c
+    out[i + 2] = b
+  }
+  g.setIndex(new THREE.BufferAttribute(out, 1))
+  if (!nor) g.computeVertexNormals()
+  return g
+}
 
 type Kind = 'muscle' | 'base_muscle' | 'tendon' | 'bone' | 'head'
 
@@ -177,22 +218,36 @@ async function build() {
     return mat
   }
 
+  const meshes: THREE.Mesh[] = []
   body.traverse((o) => {
-    const mesh = o as THREE.Mesh
-    if (!mesh.isMesh) return
+    if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh)
+  })
+  const mirrorRoot = new THREE.Group()
+  for (const mesh of meshes) {
     const { kind, id } = classify(mesh)
     const ws = mesh.getWorldScale(new THREE.Vector3()).y || 1
     const mat = make(kind, id, mesh.geometry, mesh.matrixWorld, ws)
+    mat.clippingPlanes = [...(mat.clippingPlanes ?? []), KEEP_RIGHT]
     mesh.material = mat
     parts.push({ mesh, mat, kind, id })
-  })
+
+    const geo = mirroredGeometry(mesh)
+    const mmat = make(kind, id, geo, new THREE.Matrix4(), 1)
+    mmat.clippingPlanes = [...(mmat.clippingPlanes ?? []), KEEP_MIRROR]
+    const twin = new THREE.Mesh(geo, mmat)
+    twin.name = mesh.name
+    mirrorRoot.add(twin)
+    parts.push({ mesh: twin, mat: mmat, kind, id })
+  }
 
   const headGeo = sculptHead()
   const headMat = make('head', null, headGeo, new THREE.Matrix4(), 1)
   const head = new THREE.Mesh(headGeo, headMat)
   body.add(head)
   parts.push({ mesh: head, mat: headMat, kind: 'head', id: null })
-  return { body, parts }
+  const root = new THREE.Group()
+  root.add(body, mirrorRoot)
+  return { body: root, parts }
 }
 
 function setFlat(parts: Part[], color: (p: Part) => [number, number, number]) {
@@ -564,11 +619,12 @@ function canvas2d(w: number, h: number) {
   return [c, c.getContext('2d', { willReadFrequently: true })!] as const
 }
 
+const MIRROR_IMAGE = false
 function mirrorImageData(img: ImageData, keepLeft: boolean, alphaSrc?: Uint8ClampedArray) {
   const { width: w, height: h, data: px } = img
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      const mirrored = keepLeft ? x >= w / 2 : x < w / 2
+      const mirrored = MIRROR_IMAGE && (keepLeft ? x >= w / 2 : x < w / 2)
       const sx = mirrored ? w - 1 - x : x
       const di = (y * w + x) * 4
       const si = (y * w + sx) * 4
@@ -648,12 +704,13 @@ async function run() {
   }
 
   for (const view of ['front', 'back'] as const) {
-    const z = view === 'front' ? 5 : -5
-    camera.position.set(0, 0.87, z)
+    const yaw = YAW[view]
+    camera.position.set(5 * Math.sin(yaw), 0.87, 5 * Math.cos(yaw))
     camera.lookAt(0, 0.87, 0)
     camera.updateMatrixWorld()
-    rig.rotation.y = view === 'front' ? 0 : Math.PI
+    rig.rotation.y = yaw
     const keepLeft = view === 'front'
+    const MIRROR = false // geometry is already symmetric
 
     const hiddenSurface: THREE.Mesh[] = []
     for (const p of parts) {
@@ -693,7 +750,7 @@ async function run() {
     const ndHi = nctx.getImageData(0, 0, SW, SH)
     for (let y = 0; y < SH; y++) {
       for (let x = 0; x < SW; x++) {
-        const mirrored = keepLeft ? x >= SW / 2 : x < SW / 2
+        const mirrored = MIRROR && (keepLeft ? x >= SW / 2 : x < SW / 2)
         if (!mirrored) continue
         const sx = SW - 1 - x
         const di = (y * SW + x) * 4
@@ -723,7 +780,7 @@ async function run() {
     const kindMap = new ImageData(LW, LH)
     for (let y = 0; y < LH; y++) {
       for (let x = 0; x < LW; x++) {
-        const mirrored = keepLeft ? x >= LW / 2 : x < LW / 2
+        const mirrored = MIRROR && (keepLeft ? x >= LW / 2 : x < LW / 2)
         const sx = mirrored ? LW - 1 - x : x
         const si = ((LH - 1 - y) * LW + sx) * 4
         const di = (y * LW + x) * 4
@@ -752,7 +809,7 @@ async function run() {
     const ids = new ImageData(LW, LH)
     for (let y = 0; y < LH; y++) {
       for (let x = 0; x < LW; x++) {
-        const mirrored = keepLeft ? x >= LW / 2 : x < LW / 2
+        const mirrored = MIRROR && (keepLeft ? x >= LW / 2 : x < LW / 2)
         const sx = mirrored ? LW - 1 - x : x
         const si = ((LH - 1 - y) * LW + sx) * 4
         const di = (y * LW + x) * 4
