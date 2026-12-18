@@ -6,6 +6,16 @@ export type AtlasView = 'front' | 'back'
 type Size = 'lg' | 'sm'
 
 /**
+ * 'lg' upgrades to the 4K plate (2160x4320) on sharp, roomy screens with
+ * enough memory; small or low-memory devices keep the 1200x2400 plate.
+ */
+function resolveSize(size: Size): string {
+  if (size !== 'lg' || typeof window === 'undefined') return size
+  const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8
+  return window.devicePixelRatio * window.innerHeight >= 1800 && mem >= 4 ? 'xl' : 'lg'
+}
+
+/**
  * Pre-rendered anatomy images (see src/render/renderMaps.ts). Each view has a
  * shaded image and an id map: R = visible muscle (1-based index in MUSCLES),
  * G = deep muscle lying under it. Recolouring only touches a muscle's pixels.
@@ -57,7 +67,7 @@ function group(values: Uint8Array): Map<number, Int32Array> {
 }
 
 function loadAtlas(view: AtlasView, size: Size): Promise<Atlas> {
-  const key = `${view}-${size}`
+  const key = `${view}-${resolveSize(size)}`
   let p = cache.get(key)
   if (!p) {
     p = Promise.all([bitmap(`${key}.webp`), bitmap(`${key}-id.png`)]).then(([img, ids]) => {

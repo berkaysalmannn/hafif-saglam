@@ -18,8 +18,11 @@ import { MUSCLES } from '../lib/muscles'
 import { RENDER_MODE, applyMuscleLook, principalAxis, type MuscleLook } from './muscleShader'
 import { headClipPlane, napeClipPlane, sculptHead } from './head'
 
-const SIZES = { lg: [1200, 2400], sm: [480, 960] } as const
-const SS = 1.5 // 1800x3600 supersampled shaded + normal/depth render
+const SIZES = { xl: [2160, 4320], lg: [1200, 2400], sm: [480, 960] } as const
+const SS = 1.25 // 2700x5400 supersampled shaded + normal/depth render
+/** Clean, readable plates: fibre texture is only a hint, muscle borders carry the drawing. */
+const FIBRE_SCALE = 0.08
+const FIBRE_INK_SCALE = 0
 // Ortho frame relative to the camera at y = 0.87 (body spans y -0.03..1.77).
 const FRAME = { left: -0.45, right: 0.45, top: 0.9, bottom: -0.9 }
 const BODY_SCALE = new THREE.Vector3(1.07, 1, 1.07)
@@ -124,8 +127,8 @@ async function build() {
   const make = (kind: Kind, id: string | null, geo: THREE.BufferGeometry, worldMatrix: THREE.Matrix4, ws: number) => {
     const isMuscle = kind === 'muscle' || kind === 'base_muscle'
     const mat = new THREE.MeshPhysicalMaterial({
-      roughness: kind === 'bone' ? 0.38 : kind === 'tendon' ? 0.32 : kind === 'head' ? 0.44 : 0.40,
-      clearcoat: isMuscle ? 0.25 : kind === 'head' ? 0.14 : 0.08,
+      roughness: kind === 'bone' ? 0.55 : kind === 'tendon' ? 0.5 : kind === 'head' ? 0.55 : 0.58,
+      clearcoat: isMuscle ? 0.06 : kind === 'head' ? 0.08 : 0.04,
       clearcoatRoughness: 0.36,
       sheen: kind === 'tendon' ? 0.72 : 0.2,
       sheenRoughness: 0.42,
@@ -134,8 +137,8 @@ async function build() {
     // Rich dark charcoal-grey muscle bellies contrasting against luminous white tendons & bones.
     const c = new THREE.Color('#42474d')
     if (kind === 'base_muscle') c.set('#3d4248')
-    if (kind === 'tendon') c.set('#eaedf0')
-    if (kind === 'bone') c.set('#eff0ec')
+    if (kind === 'tendon') c.set('#a9adb1')
+    if (kind === 'bone') c.set('#9c9e9b')
     if (kind === 'head') c.set('#7a8086')
     c.offsetHSL(0, 0, tone(id))
     mat.color.copy(c)
@@ -163,8 +166,8 @@ async function build() {
       fanOrigin: spec?.fanOrigin ? new THREE.Vector3(...spec.fanOrigin) : undefined,
       fanRef: spec?.fanRef ? new THREE.Vector3(...spec.fanRef) : undefined,
       fanFreq: spec?.fanFreq,
-      fibre: kind === 'muscle' ? (spec?.fibre ?? 1.45) : kind === 'base_muscle' ? 0.85 : 0,
-      fibreInk: kind === 'muscle' ? (spec?.fibreInk ?? 0.56) : kind === 'base_muscle' ? 0.32 : 0,
+      fibre: (kind === 'muscle' ? (spec?.fibre ?? 1.45) : kind === 'base_muscle' ? 0.85 : 0) * FIBRE_SCALE,
+      fibreInk: (kind === 'muscle' ? (spec?.fibreInk ?? 0.56) : kind === 'base_muscle' ? 0.32 : 0) * FIBRE_INK_SCALE,
       edge: kind === 'muscle' ? 0.10 : kind === 'base_muscle' ? 0.14 : kind === 'head' ? 0.18 : 0.48,
       isHead: kind === 'head',
       isAbs: id === 'abs',
@@ -425,6 +428,8 @@ function stylize(
         const nb = labelAt(x + dx, y + dy)
         if (nb !== self) {
           if (nb === -1) continue
+          // Only selectable muscles get ink borders; tendon/bone/base seams stay soft.
+          if (self >= 100 && nb >= 100) continue
           // Avoid artificial jagged outline along back head/neck junction (3D shadow + AO draws it).
           if (
             view === 'back' &&
@@ -447,15 +452,16 @@ function stylize(
     }
   }
   // Two-step box blur produces a clean, tapered, anti-aliased ink stroke (~2px).
-  const smoothBorder1 = boxSum(rawBorder, w, h, 1)
-  for (let i = 0; i < n; i++) smoothBorder1[i] /= 9
-  const smoothBorder = boxSum(smoothBorder1, w, h, 1)
+  const smoothBorder1 = boxSum(rawBorder, w, h, 2)
+  for (let i = 0; i < n; i++) smoothBorder1[i] /= 25
+  const smoothBorder = boxSum(smoothBorder1, w, h, 2)
+  for (let i = 0; i < n; i++) smoothBorder[i] /= 25
 
   // 2. Outer silhouette distance for crisp rim readability + outer ink contour.
   const alphaMask = new Float32Array(n)
   for (let i = 0; i < n; i++) alphaMask[i] = data[i * 4 + 3] / 255
-  const blurAlpha1 = boxSum(alphaMask, w, h, 1)
-  const blurAlpha3 = boxSum(alphaMask, w, h, 3)
+  const blurAlpha1 = boxSum(alphaMask, w, h, 2)
+  const blurAlpha3 = boxSum(alphaMask, w, h, 5)
 
   const out = new Uint8ClampedArray(data)
 
@@ -476,8 +482,8 @@ function stylize(
       // --- High-contrast painted tonal grading per tissue ---
       if (isTendon || isBone) {
         // Luminous silvery-white tendons, aponeuroses, and bones.
-        v = sCurve(Math.min(1, v * 1.15 + 0.16), 1.32, 0.52)
-        v = 0.36 + v * 0.61
+        v = sCurve(Math.min(1, v * 1.05 + 0.06), 1.2, 0.5)
+        v = 0.26 + v * 0.42
       } else if (isHead) {
         // Classical sculpted statue greyscale: crisp dark shadows, bright brow/crown highlights.
         v = sCurve(Math.min(1, v * 1.04), 1.65, 0.44)
@@ -485,7 +491,7 @@ function stylize(
       } else if (me > 0) {
         // High-contrast muscle bellies: deep charcoal shadows, rich midtones, bright crests.
         // Smoothly preserve 3D-lit white fascia/tendon accents (high luminance) as bright silver-white.
-        const fasciaLift = THREE.MathUtils.smoothstep(v, 0.56, 0.78)
+        const fasciaLift = THREE.MathUtils.smoothstep(v, 0.72, 0.95) * 0.5
         const muscleV = 0.03 + sCurve(Math.min(1, v * 1.08), 1.82, 0.42) * 0.77
         const fasciaV = 0.34 + sCurve(Math.min(1, v * 1.15 + 0.12), 1.30, 0.52) * 0.62
         v = muscleV + (fasciaV - muscleV) * fasciaLift
@@ -515,15 +521,15 @@ function stylize(
       const depthInk = THREE.MathUtils.smoothstep(depthGrad, 0.024, 0.085)
       const formInk = Math.min(1, Math.max(normalInk * 0.78, depthInk * 0.96))
 
-      const borderInk = Math.min(1, (smoothBorder[i] / 2.6) * (isHead ? 0.30 : 0.92))
+      const borderInk = Math.min(1, smoothBorder[i] * 4.2 * (isHead ? 0.30 : 1))
 
       // Combine into crisp black illustration ink.
-      const totalInk = Math.min(0.95, Math.max(formInk * 0.90, borderInk * 0.88))
+      const totalInk = Math.min(0.96, Math.max(formInk * 0.5, borderInk * 0.96))
       v *= 1 - totalInk * 0.90
 
       // --- Crisp inner silhouette rim catchlight so dark muscles pop off #08090a ---
-      const avg1 = blurAlpha1[i] / 9
-      const avg3 = blurAlpha3[i] / 49
+      const avg1 = blurAlpha1[i] / 25
+      const avg3 = blurAlpha3[i] / 121
       const innerRim = Math.max(0, avg1 - avg3) * 2.4
       if (innerRim > 0.02 && avg1 > 0.80) {
         v = Math.min(0.90, v + innerRim * (isTendon || isBone ? 0.10 : 0.22))
@@ -577,7 +583,7 @@ function mirrorImageData(img: ImageData, keepLeft: boolean, alphaSrc?: Uint8Clam
 }
 
 async function run() {
-  const [LW, LH] = SIZES.lg
+  const [LW, LH] = SIZES.xl
   const SW = Math.round(LW * SS)
   const SH = Math.round(LH * SS)
 
@@ -586,7 +592,7 @@ async function run() {
   renderer.setSize(SW, SH, false)
   renderer.localClippingEnabled = true
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 0.88
+  renderer.toneMappingExposure = 0.8
 
   const scene = new THREE.Scene()
   const pmrem = new THREE.PMREMGenerator(renderer)
