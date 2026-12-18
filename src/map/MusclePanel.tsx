@@ -7,7 +7,8 @@ import { exerciseName, exercisesFor } from '../lib/exercises'
 import { useExerciseText } from '../lib/text'
 import { useUi } from '../store/ui'
 import { muscleLevel, LEVEL_VAR, type Level } from '../lib/muscleColor'
-import { MUSCLE_BY_ID, muscleName } from '../lib/muscles'
+import { MUSCLE_BY_ID, muscleLocal, muscleName } from '../lib/muscles'
+import { shortLatin } from '../lib/muscleLatin'
 
 const SECTIONS: Exclude<Level, 'none'>[] = ['high', 'mid', 'low']
 
@@ -27,10 +28,13 @@ export default function MusclePanel({ id, onClose }: { id: string; onClose: () =
       <header className="flex items-start gap-3 px-5 pt-4 pb-3">
         <div className="min-w-0 flex-1">
           <p className="text-sm text-muted">{t(`groups.${muscle.group}`)}</p>
-          <h2 id="muscle-title" className="display text-[2rem] text-ink">
-            {muscleName(id, lang)}
+          <h2 id="muscle-title" className="display text-[2rem] leading-none text-ink">
+            {shortLatin(muscleName(id))}
           </h2>
-          {lang !== 'en' && <p className="text-sm text-muted">{muscle.en}</p>}
+          {muscleName(id) !== shortLatin(muscleName(id)) && (
+            <p className="mt-1 text-sm text-ink/80 italic">{muscleName(id).slice(shortLatin(muscleName(id)).length).trim()}</p>
+          )}
+          <p className="mt-0.5 text-sm text-muted">{muscleLocal(id, lang)}</p>
         </div>
         <button className="tap -mr-2 grid place-items-center rounded-full text-muted hover:bg-bg" onClick={onClose} aria-label={t('panel.close')}>
           <Icon name="close" />

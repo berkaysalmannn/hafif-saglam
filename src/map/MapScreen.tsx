@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import BodyAtlas from '../components/BodyAtlas'
 import Icon from '../components/Icon'
 import Legend from '../components/Legend'
-import { MUSCLES, MUSCLE_BY_ID, MUSCLE_GROUPS, muscleName } from '../lib/muscles'
+import { MUSCLES, MUSCLE_BY_ID, MUSCLE_GROUPS, muscleLocal, muscleName } from '../lib/muscles'
+import { shortLatin } from '../lib/muscleLatin'
 import { useUi, type CameraView } from '../store/ui'
 import MusclePanel from './MusclePanel'
 
@@ -192,7 +193,10 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
                         selected === m.id ? 'bg-accent-soft' : 'hover:bg-bg'
                       }`}
                     >
-                      <span className="flex-1">{muscleName(m.id, i18n.language)}</span>
+                      <span className="flex min-w-0 flex-1 flex-col py-1 leading-tight">
+                        <span>{shortLatin(muscleName(m.id))}</span>
+                        <span className="text-sm text-muted">{muscleLocal(m.id, i18n.language)}</span>
+                      </span>
                       {m.deep && (
                         <span className="flex items-center gap-1 text-sm text-muted">
                           <Icon name="layers" className="size-4" />

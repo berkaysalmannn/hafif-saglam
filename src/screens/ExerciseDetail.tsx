@@ -6,7 +6,8 @@ import BodyAtlas from '../components/BodyAtlas'
 import { EXERCISE_BY_ID, VARIATIONS, musclesOf } from '../lib/data'
 import { exerciseName, localName, type Exercise } from '../lib/exercises'
 import { muscleColor } from '../lib/muscleColor'
-import { muscleName } from '../lib/muscles'
+import { muscleLocal, muscleName } from '../lib/muscles'
+import { shortLatin } from '../lib/muscleLatin'
 import { useExerciseText } from '../lib/text'
 import { useUi } from '../store/ui'
 import { useSettings } from '../store/settings'
@@ -78,7 +79,10 @@ export default function ExerciseDetail({ id, actions }: { id: string; actions?: 
               {musclesOf(ex).map(([m, s]) => (
                 <li key={m} className="flex min-h-11 items-center gap-3">
                   <span className="size-3 shrink-0 rounded-full" style={{ background: muscleColor(s) }} aria-hidden />
-                  <span className="min-w-0 flex-1">{muscleName(m, lang)}</span>
+                  <span className="flex min-w-0 flex-1 flex-col py-1 leading-tight">
+                    <span>{shortLatin(muscleName(m))}</span>
+                    <span className="text-sm text-muted">{muscleLocal(m, lang)}</span>
+                  </span>
                   <LevelBar score={s} />
                 </li>
               ))}

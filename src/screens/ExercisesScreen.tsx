@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { BASES, EQUIPMENT, EXERCISES, EXERCISE_BY_ID, VARIATIONS, musclesOf } from '../lib/data'
 import { exerciseName, type Exercise, type TextBundle } from '../lib/exercises'
 import { muscleColor } from '../lib/muscleColor'
-import { MUSCLES, MUSCLE_GROUPS, muscleName } from '../lib/muscles'
+import { MUSCLES, MUSCLE_GROUPS, muscleLocal, muscleName } from '../lib/muscles'
+import { shortLatin } from '../lib/muscleLatin'
 import { buildIndex, search } from '../lib/search'
 import { useExerciseText } from '../lib/text'
 import { useUi } from '../store/ui'
@@ -22,14 +23,14 @@ function matchesFilters(e: Exercise, f: Filters) {
   return true
 }
 
-function MuscleDots({ e, lang }: { e: Exercise; lang: string }) {
+function MuscleDots({ e }: { e: Exercise }) {
   const top = musclesOf(e).slice(0, 3)
   return (
     <span className="flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-muted">
       {top.map(([m, s]) => (
         <span key={m} className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full" style={{ background: muscleColor(s) }} aria-hidden />
-          {muscleName(m, lang)}
+          {shortLatin(muscleName(m))}
         </span>
       ))}
     </span>
@@ -50,7 +51,7 @@ function Row({ e, lang, text, sub, nested }: { e: Exercise; lang: string; text: 
         <span>{t(`eq.${e.eq}`)}</span>
         <span>{t(`lv.${e.lv}`)}</span>
       </span>
-      <MuscleDots e={e} lang={lang} />
+      <MuscleDots e={e} />
     </button>
   )
 }
@@ -89,7 +90,7 @@ export default function ExercisesScreen() {
           ...(e.k ?? []),
           ...musclesOf(e)
             .filter(([, s]) => s >= 7)
-            .flatMap(([m]) => [muscleName(m, lang), muscleName(m, 'en')]),
+            .flatMap(([m]) => [muscleName(m), muscleLocal(m, lang), muscleLocal(m, 'en')]),
         ],
       ),
     [lang, text],
@@ -146,7 +147,7 @@ export default function ExercisesScreen() {
                 <optgroup key={g} label={t(`groups.${g}`)}>
                   {MUSCLES.filter((m) => m.group === g).map((m) => (
                     <option key={m.id} value={m.id}>
-                      {muscleName(m.id, lang)}
+                      {shortLatin(muscleName(m.id))} ({muscleLocal(m.id, lang)})
                     </option>
                   ))}
                 </optgroup>

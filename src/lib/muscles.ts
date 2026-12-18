@@ -1,4 +1,5 @@
 import raw from '../data/muscles.json'
+import { LATIN } from './muscleLatin'
 
 export type View = 'front' | 'back'
 export interface Muscle {
@@ -17,8 +18,13 @@ export const MUSCLE_IDS = new Set(MUSCLES.map((m) => m.id))
 export const DEEP_MUSCLES = MUSCLES.filter((m) => m.deep)
 export const MUSCLE_GROUPS = [...new Set(MUSCLES.map((m) => m.group))]
 
-/** Muscle name in the given language, falling back to English. */
-export function muscleName(id: string, lang: string): string {
+/** Scientific (Latin) name: the main label everywhere. */
+export function muscleName(id: string): string {
+  return LATIN[id] ?? MUSCLE_BY_ID[id]?.en ?? id
+}
+
+/** Everyday name in the given language, falling back to English; shown under the Latin name. */
+export function muscleLocal(id: string, lang: string): string {
   const m = MUSCLE_BY_ID[id]
   if (!m) return id
   const key = lang.split('-')[0]

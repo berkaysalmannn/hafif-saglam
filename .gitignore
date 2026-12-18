@@ -7,3 +7,6 @@ android/app/build
 android/.gradle
 android/local.properties
 .claude/settings.local.json
+
+# Third-party style references: local only, never commit
+docs/reference/
