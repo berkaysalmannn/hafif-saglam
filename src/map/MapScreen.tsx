@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import BodyAtlas from '../components/BodyAtlas'
 import Icon from '../components/Icon'
@@ -10,6 +10,8 @@ import MusclePanel from './MusclePanel'
 const VIEWS: CameraView[] = ['front', 'back']
 /** Horizontal drag (px) that flips the body. */
 const SWIPE = 60
+/** Duration (ms) matching the CSS flip animation. */
+const FLIP_MS = 640
 
 export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
   const { t, i18n } = useTranslation()
@@ -19,9 +21,23 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
   const setCameraView = useUi((s) => s.setCameraView)
   const dialog = useRef<HTMLDialogElement>(null)
   const swipe = useRef<{ x: number; y: number } | null>(null)
+  const prevView = useRef<CameraView>(cameraView)
   const [dragged, setDragged] = useState(false)
+  const [turnNonce, setTurnNonce] = useState(0)
+  const [turning, setTurning] = useState(false)
   const view = cameraView
   const flip = () => setCameraView(view === 'front' ? 'back' : 'front')
+  const turnClass = turning ? (turnNonce % 2 === 0 ? 'is-turning-a' : 'is-turning-b') : ''
+
+  // Trigger the depth/scale/shadow turn motion only when the view actually changes.
+  useEffect(() => {
+    if (prevView.current === view) return
+    prevView.current = view
+    setTurnNonce((n) => n + 1)
+    setTurning(true)
+    const timer = window.setTimeout(() => setTurning(false), FLIP_MS)
+    return () => window.clearTimeout(timer)
+  }, [view])
 
   const pick = (id: string) => {
     select(id)
@@ -36,12 +52,9 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
 
   return (
     <div className="relative flex h-full min-h-0 flex-col lg:flex-row">
-      <div className="relative min-h-0 min-w-0 flex-1">
+      <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
         <div
-          className={`absolute inset-0 grid place-items-center px-4 pt-28 pb-32 transition-[padding] duration-300 [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24 ${
-            selected ? 'max-lg:pt-20 max-lg:pb-[58%]' : ''
-          }`}
-          style={{ perspective: '1800px' }}
+          className="atlas-flip-stage absolute inset-0 grid place-items-center px-4 pt-28 pb-32 [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24"
           onPointerDown={(e) => {
             swipe.current = { x: e.clientX, y: e.clientY }
             setDragged(false)
@@ -60,29 +73,49 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
             if (dragged) e.stopPropagation()
           }}
         >
+          {/* Mobile sheet offset uses GPU transform only (60 fps on phones). */}
           <div
-            className="relative transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)] [transform-style:preserve-3d]"
-            style={{ height: 'min(100cqh, 200cqw)', aspectRatio: '1 / 2', transform: `rotateY(${view === 'back' ? 180 : 0}deg)` }}
+            className={`relative transition-transform duration-300 ease-[var(--ease)] will-change-transform ${
+              selected ? 'max-lg:-translate-y-[26%] max-lg:scale-[0.68]' : ''
+            }`}
+            style={{ height: 'min(100cqh, 200cqw)', aspectRatio: '1 / 2' }}
           >
-            {VIEWS.map((v) => (
+            {/* Subtle floor shadow that tightens and deepens during the 3D turn. */}
+            <div
+              aria-hidden
+              className={`atlas-turn-shadow pointer-events-none absolute -bottom-2 left-1/2 h-5 w-[64%] -translate-x-1/2 rounded-full ${turnClass}`}
+            />
+
+            {/* Depth + slight scale dip during the flip (transform only, never unmounts children). */}
+            <div className={`atlas-flip-depth relative h-full w-full ${turnClass}`}>
               <div
-                key={v}
-                className={`absolute inset-0 [backface-visibility:hidden] ${view === v ? '' : 'pointer-events-none'}`}
-                style={v === 'back' ? { transform: 'rotateY(180deg)' } : undefined}
+                className="atlas-flip-card relative h-full w-full"
+                style={{ transform: `rotateY(${view === 'back' ? 180 : 0}deg)` }}
               >
-                <BodyAtlas view={v} selected={selected} onSelect={pick} theme={theme} label={t(`map.${v}`)} className="h-full" />
+                {VIEWS.map((v) => (
+                  <div
+                    key={v}
+                    className={`absolute inset-0 [backface-visibility:hidden] ${view === v ? '' : 'pointer-events-none'}`}
+                    style={v === 'back' ? { transform: 'rotateY(180deg)' } : undefined}
+                  >
+                    <BodyAtlas view={v} selected={selected} onSelect={pick} theme={theme} label={t(`map.${v}`)} className="h-full" />
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Subtle turning shadow veil across the figure at the midpoint of the turn. */}
+            <div aria-hidden className={`atlas-turn-veil pointer-events-none absolute inset-0 rounded-full ${turnClass}`} />
           </div>
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-4 sm:p-6">
-          <div className={`max-w-[16rem] ${selected ? 'max-lg:invisible' : ''}`}>
+          <div className={`max-w-[16rem] transition-opacity duration-200 ${selected ? 'max-lg:pointer-events-none max-lg:opacity-0' : 'opacity-100'}`}>
             <h1 className="display text-[2.5rem] text-ink sm:text-[3.25rem]">{t('app.name')}</h1>
             <p className="mt-1 text-[15px] text-muted">{t('map.hint')}</p>
           </div>
           <button
-            className="tap pointer-events-auto flex items-center gap-2 rounded-full border border-line bg-surface px-4 text-[15px] shadow-[var(--shadow)]"
+            className="tap pointer-events-auto flex items-center gap-2 rounded-full border border-line bg-surface px-4 text-[15px] shadow-[var(--shadow)] transition-transform duration-150 active:scale-95"
             onClick={() => dialog.current?.showModal()}
           >
             <Icon name="list" className="size-5" />
@@ -98,7 +131,9 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
                   key={v}
                   onClick={() => setCameraView(v)}
                   aria-pressed={view === v}
-                  className={`tap rounded-full px-5 text-[15px] font-medium ${view === v ? 'bg-ink text-bg' : 'text-ink'}`}
+                  className={`tap rounded-full px-5 text-[15px] font-medium transition-transform duration-150 active:scale-95 ${
+                    view === v ? 'bg-ink text-bg' : 'text-ink'
+                  }`}
                 >
                   {t(`map.${v}`)}
                 </button>
@@ -107,9 +142,14 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
             <button
               onClick={flip}
               aria-label={t('map.flip')}
-              className="tap grid size-12 place-items-center rounded-full border border-line bg-surface text-ink shadow-[var(--shadow)]"
+              className="tap grid size-12 place-items-center rounded-full border border-line bg-surface text-ink shadow-[var(--shadow)] transition-transform duration-150 active:scale-95"
             >
-              <Icon name="flip" className="size-5" />
+              <span
+                className="inline-flex transition-transform duration-500 ease-[var(--ease)]"
+                style={{ transform: `rotate(${view === 'back' ? 180 : 0}deg)` }}
+              >
+                <Icon name="flip" className="size-5" />
+              </span>
             </button>
           </div>
           <Legend className="pointer-events-auto justify-center rounded-xl bg-bg/70 px-3 py-1 backdrop-blur-0" />
@@ -118,11 +158,12 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
 
       {selected && (
         <aside
-          key={selected}
-          className="sheet-enter absolute inset-x-0 bottom-0 z-10 max-h-[56%] rounded-t-[var(--radius-m)] border-t border-line bg-surface shadow-[var(--shadow)] lg:static lg:max-h-none lg:w-[400px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-l lg:shadow-none"
+          className="sheet-enter absolute inset-x-0 bottom-0 z-10 flex max-h-[56%] flex-col rounded-t-[var(--radius-m)] border-t border-line bg-surface shadow-[var(--shadow)] lg:static lg:max-h-none lg:w-[400px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-l lg:shadow-none"
         >
-          <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-line lg:hidden" aria-hidden />
-          <MusclePanel id={selected} onClose={() => select(null)} />
+          <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line lg:hidden" aria-hidden />
+          <div key={selected} className="panel-content-enter h-full min-h-0 flex-1">
+            <MusclePanel id={selected} onClose={() => select(null)} />
+          </div>
         </aside>
       )}
 

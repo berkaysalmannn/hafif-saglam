@@ -93,9 +93,9 @@ function tint(out: Uint8ClampedArray, base: Uint8ClampedArray, idx: Int32Array, 
     const o = idx[k] * 4
     if (base[o + 3] === 0) continue
     const lum = (base[o] * 0.3 + base[o + 1] * 0.59 + base[o + 2] * 0.11) / 255
-    // Keep the shading: dark folds stay dark, highlights lift towards white.
-    const shade = 0.22 + lum * 1.0
-    const spec = Math.max(0, lum - 0.78) * 1.6
+    // Keep high-contrast fibre & crevice shading while keeping active colours vivid.
+    const shade = 0.18 + lum * 1.28
+    const spec = Math.max(0, lum - 0.74) * 1.35
     for (let ch = 0; ch < 3; ch++) {
       const v = Math.min(255, c[ch] * shade + 255 * spec)
       out[o + ch] = out[o + ch] + (v - out[o + ch]) * amount
@@ -121,9 +121,11 @@ interface Props {
 
 export default function BodyAtlas({ view, size = 'lg', scores, levels, selected, onSelect, theme, label, className = '' }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const glowCanvas = useRef<HTMLCanvasElement>(null)
   const [atlas, setAtlas] = useState<Atlas | null>(null)
   const [failed, setFailed] = useState(false)
   const [hover, setHover] = useState(0)
+  const [hasGlow, setHasGlow] = useState(false)
 
   useEffect(() => {
     let live = true
@@ -166,6 +168,60 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
     }
     ctx.putImageData(img, 0, 0)
   }, [atlas, resolved, hover, onSelect, theme])
+
+  // Draw a static pixel-accurate glow silhouette for the selected muscle once on selection;
+  // CSS animates only opacity + transform on this overlay canvas for 60 fps on phones.
+  useEffect(() => {
+    const gl = glowCanvas.current
+    if (!atlas || !gl) return
+    const id = selected ? INDEX[selected] : 0
+    const surfaceIdx = id ? atlas.pixels.get(id) : undefined
+    const deepIdx = id && MUSCLES[id - 1].deep ? atlas.deepPixels.get(id) : undefined
+    const activeIdx = surfaceIdx?.length ? surfaceIdx : deepIdx
+    if (!activeIdx?.length) {
+      const gctx = gl.getContext('2d')
+      gctx?.clearRect(0, 0, gl.width, gl.height)
+      setHasGlow(false)
+      return
+    }
+    const scale = atlas.w > 600 ? 2 : 1
+    const gw = Math.round(atlas.w / scale)
+    const gh = Math.round(atlas.h / scale)
+    gl.width = gw
+    gl.height = gh
+
+    const mask = document.createElement('canvas')
+    mask.width = gw
+    mask.height = gh
+    const mctx = mask.getContext('2d')!
+    const mImg = mctx.createImageData(gw, gh)
+    const [r, g, b] = rgb(cssVar(LEVEL_VAR.high))
+    const aVal = surfaceIdx?.length ? 220 : 165
+    for (let k = 0; k < activeIdx.length; k++) {
+      const p = activeIdx[k]
+      const x = (p % atlas.w) / scale
+      const y = ((p / atlas.w) | 0) / scale
+      const o = (((y | 0) * gw) + (x | 0)) * 4
+      mImg.data[o] = r
+      mImg.data[o + 1] = g
+      mImg.data[o + 2] = b
+      mImg.data[o + 3] = aVal
+    }
+    mctx.putImageData(mImg, 0, 0)
+
+    const gctx = gl.getContext('2d')!
+    gctx.clearRect(0, 0, gw, gh)
+    // Soft outer halo + tighter luminous bloom around the selected muscle.
+    gctx.save()
+    gctx.filter = `blur(${scale === 2 ? 12 : 7}px)`
+    gctx.globalAlpha = 0.65
+    gctx.drawImage(mask, 0, 0)
+    gctx.filter = `blur(${scale === 2 ? 3 : 2}px)`
+    gctx.globalAlpha = 0.35
+    gctx.drawImage(mask, 0, 0)
+    gctx.restore()
+    setHasGlow(true)
+  }, [atlas, selected, theme])
 
   const idAt = (e: React.PointerEvent | React.MouseEvent) => {
     const el = canvas.current
@@ -213,6 +269,12 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
             : undefined
         }
         onPointerLeave={onSelect ? () => setHover(0) : undefined}
+      />
+      <canvas
+        ref={glowCanvas}
+        key={selected ?? 'none'}
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 block h-full w-full ${hasGlow ? 'muscle-glow' : 'invisible'}`}
       />
     </div>
   )
