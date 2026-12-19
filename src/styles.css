@@ -411,3 +411,12 @@ dialog[open] {
 .map2d.interactive .muscle {
   cursor: pointer;
 }
+
+/* Quiet scrollbars in the theme's own colours; none on swipeable chip rows. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.no-bar {
+  scrollbar-width: none;
+}

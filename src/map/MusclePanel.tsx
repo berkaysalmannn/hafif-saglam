@@ -42,7 +42,7 @@ export default function MusclePanel({ id, onClose }: { id: string; onClose: () =
       </header>
 
       {equipment.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto px-5 pb-3" role="group" aria-label={t('panel.equipment')}>
+        <div className="flex gap-2 no-bar overflow-x-auto px-5 pb-3" role="group" aria-label={t('panel.equipment')}>
           {[null, ...equipment].map((e) => (
             <button
               key={e ?? 'all'}
