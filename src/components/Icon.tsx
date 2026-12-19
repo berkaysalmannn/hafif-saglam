@@ -6,6 +6,11 @@ const PATHS = {
   close: 'M6 6l12 12M18 6 6 18',
   flip: 'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4',
   layers: 'M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  check: 'm5 12.5 4.5 4.5L19 7.5',
+  down: 'm6 9 6 6 6-6',
+  grip: 'M5 9h14M5 15h14',
   list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
 } as const
 

@@ -3,7 +3,7 @@ import { useAppliedTheme } from './lib/theme'
 import MapScreen from './map/MapScreen'
 import SettingsScreen from './screens/SettingsScreen'
 import ExercisesScreen from './screens/ExercisesScreen'
-import SoonScreen from './screens/SoonScreen'
+import ProgramScreen from './screens/ProgramScreen'
 import { useUi } from './store/ui'
 
 export default function App() {
@@ -18,7 +18,7 @@ export default function App() {
           <MapScreen theme={theme} />
         </div>
         {tab === 'exercises' && <ExercisesScreen />}
-        {tab === 'program' && <SoonScreen which="program" />}
+        {tab === 'program' && <ProgramScreen />}
         {tab === 'settings' && <div className="h-full overflow-y-auto"><SettingsScreen /></div>}
       </main>
     </div>

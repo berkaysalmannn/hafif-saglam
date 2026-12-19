@@ -9,10 +9,11 @@ import { muscleColor } from '../lib/muscleColor'
 import { muscleLocal, muscleName } from '../lib/muscles'
 import { shortLatin } from '../lib/muscleLatin'
 import { useExerciseText } from '../lib/text'
+import AddToProgram from '../program/AddToProgram'
 import { useUi } from '../store/ui'
 import { useSettings } from '../store/settings'
 
-export default function ExerciseDetail({ id, actions }: { id: string; actions?: React.ReactNode }) {
+export default function ExerciseDetail({ id }: { id: string }) {
   const { t, i18n } = useTranslation()
   const theme = useSettings((s) => s.theme)
   const lang = i18n.language
@@ -56,7 +57,9 @@ export default function ExerciseDetail({ id, actions }: { id: string; actions?: 
             <span>{t(`eq.${ex.eq}`)}</span>
             <span>{t(`lv.${ex.lv}`)}</span>
           </p>
-          {actions && <div className="mt-4">{actions}</div>}
+          <div className="mt-4">
+            <AddToProgram key={ex.id} exId={ex.id} />
+          </div>
         </header>
 
         <section className="mt-8 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-labelledby="worked">

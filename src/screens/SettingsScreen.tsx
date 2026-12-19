@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { setLanguage } from '../i18n'
+import DataSettings from './DataSettings'
 import { LANGS, useSettings, type Lang, type ThemePref } from '../store/settings'
 
 const LANG_NAMES: Record<Lang, string> = {
@@ -58,6 +59,7 @@ export default function SettingsScreen() {
       <section className="mt-8 border-t border-line pt-6">
         <h2 className="font-semibold">{t('settings.data')}</h2>
         <p className="text-muted">{t('settings.dataNote')}</p>
+        <DataSettings />
       </section>
 
       <section className="mt-8 border-t border-line pt-6">

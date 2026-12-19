@@ -44,6 +44,8 @@ interface ProgramsState {
   removeItem: (id: string, day: number, uid: string) => void
   moveItem: (id: string, day: number, from: number, to: number) => void
   replaceAll: (programs: Program[]) => void
+  /** Adds imported programs next to the existing ones and opens the first. */
+  addAll: (programs: Program[]) => void
 }
 
 function mapProgram(s: ProgramsState, id: string, fn: (p: Program) => Program) {
@@ -111,6 +113,7 @@ export const usePrograms = create<ProgramsState>()(
             }),
           ),
         ),
+      addAll: (added) => set((s) => ({ programs: [...s.programs, ...added], activeId: added[0]?.id ?? s.activeId })),
       replaceAll: (programs) => set({ programs, activeId: programs[0]?.id ?? null }),
     }),
     { name: 'kas-atlasi-programs', version: SCHEMA_VERSION },
@@ -155,7 +158,7 @@ export function parsePrograms(json: unknown, knownExercise: (id: string) => bool
             exId: String(it.exId),
             sets: num(it.sets, 1, 20, 3),
             repMin: num(it.repMin, 1, 100, 8),
-            repMax: num(it.repMax, 1, 100, 12),
+            repMax: Math.max(num(it.repMin, 1, 100, 8), num(it.repMax, 1, 100, 12)),
             restSec: num(it.restSec, 0, 900, 90),
             note: String(it.note ?? '').slice(0, 200),
           })),

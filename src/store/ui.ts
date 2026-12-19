@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { todayIndex } from '../lib/week'
 
 export type Tab = 'map' | 'exercises' | 'program' | 'settings'
 export type CameraView = 'front' | 'back'
@@ -9,6 +10,11 @@ interface UiState {
   cameraView: CameraView
   cameraNonce: number
   exerciseId: string | null
+  /** Tab to go back to when an exercise opened from elsewhere is closed. */
+  returnTab: Tab | null
+  /** Open day on the program screen, Monday = 0. */
+  programDay: number
+  setProgramDay: (day: number) => void
   openExercise: (id: string | null) => void
   setTab: (tab: Tab) => void
   select: (id: string | null) => void
@@ -21,8 +27,16 @@ export const useUi = create<UiState>()((set) => ({
   cameraView: 'front',
   cameraNonce: 0,
   exerciseId: null,
-  openExercise: (exerciseId) => set(exerciseId ? { exerciseId, tab: 'exercises' } : { exerciseId }),
-  setTab: (tab) => set({ tab }),
+  returnTab: null,
+  programDay: todayIndex(),
+  setProgramDay: (programDay) => set({ programDay }),
+  openExercise: (exerciseId) => 
+    set((s) =>
+      exerciseId
+        ? { exerciseId, tab: 'exercises', returnTab: s.tab === 'exercises' ? s.returnTab : s.tab }
+        : { exerciseId, tab: s.returnTab ?? s.tab, returnTab: null },
+    ),
+  setTab: (tab) => set({ tab, returnTab: null }),
   select: (selected) => set({ selected }),
   setCameraView: (cameraView) => set((s) => ({ cameraView, cameraNonce: s.cameraNonce + 1 })),
 }))
