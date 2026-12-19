@@ -1,6 +1,6 @@
 # Kas Atlası
 
-A muscle map, 307 exercises and a weekly training plan. Runs in the browser and on Android, works offline, no account and no server.
+A muscle map, 355 exercises and a weekly training plan. Runs in the browser and on Android, works offline, no account and no server.
 
 <p>
   <img src="docs/screens/map.png" width="24%" alt="Body map with the chest selected" />
@@ -16,7 +16,7 @@ A muscle map, 307 exercises and a weekly training plan. Runs in the browser and 
 - Turkish, English, Spanish, German, French and Brazilian Portuguese.
 - Light and dark themes. Programs and workouts back up to a JSON file.
 
-Muscle scores (1-10) are editorial estimates, not measurements, and nothing here is medical advice.
+Muscle scores (1-10) are editorial estimates, not measurements, and nothing here is medical advice. See [how they were checked](docs/SCORES.md).
 
 ## Development
 
