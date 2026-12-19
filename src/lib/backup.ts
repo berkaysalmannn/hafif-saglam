@@ -1,8 +1,9 @@
 import { EXERCISE_BY_ID } from './data'
 import { isNative } from './native'
+import { parseWorkouts, type Workout } from '../store/logs'
 import { SCHEMA_VERSION, parsePrograms, type Program } from '../store/programs'
 
-const MAX_BYTES = 5_000_000
+const MAX_BYTES = 20_000_000
 
 /** Android's WebView ignores downloads, so hand the file to the share sheet (Drive, Files, mail...). */
 async function shareFile(name: string, data: string) {
@@ -13,10 +14,10 @@ async function shareFile(name: string, data: string) {
   await Share.share({ files: [uri] }).catch(() => undefined)
 }
 
-/** Saves programs as a JSON file that readPrograms() can load again. */
-export function downloadPrograms(programs: Program[], fileName: string) {
+/** Saves programs, and workouts for a full backup, as a JSON file that readBackup() can load again. */
+export function downloadPrograms(programs: Program[], fileName: string, workouts?: Workout[]) {
   const name = `${fileName.replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-+|-+$/g, '') || 'kas-atlasi'}.json`
-  const data = JSON.stringify({ app: 'kas-atlasi', version: SCHEMA_VERSION, programs }, null, 2)
+  const data = JSON.stringify({ app: 'kas-atlasi', version: SCHEMA_VERSION, programs, workouts }, null, 2)
   if (isNative) {
     void shareFile(name, data)
     return
@@ -32,10 +33,18 @@ export function downloadPrograms(programs: Program[], fileName: string) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 
+export interface Backup {
+  programs: Program[]
+  /** null when the file has no workout history. */
+  workouts: Workout[] | null
+}
+
 /** Reads an exported file. Throws when it is not one. */
-export async function readPrograms(file: File): Promise<Program[]> {
+export async function readBackup(file: File): Promise<Backup> {
   if (file.size > MAX_BYTES) throw new Error('size')
-  return parsePrograms(JSON.parse(await file.text()), (id) => Object.prototype.hasOwnProperty.call(EXERCISE_BY_ID, id))
+  const json: unknown = JSON.parse(await file.text())
+  const known = (id: string) => Object.prototype.hasOwnProperty.call(EXERCISE_BY_ID, id)
+  return { programs: parsePrograms(json, known), workouts: parseWorkouts(json, known) }
 }
 
 /** Opens the file picker and resolves with the chosen file, if any. */

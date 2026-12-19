@@ -14,8 +14,8 @@ export function goBack() {
   // Dialogs close themselves on "cancel", the same event the Escape key sends.
   if (dialog) {
     if (dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) dialog.close()
-  }
-  else if (s.tab === 'exercises' && s.exerciseId) s.openExercise(null)
+  } else if (s.tab === 'exercises' && s.exerciseId) s.openExercise(null)
+  else if (s.tab === 'program' && s.programView !== 'plan') s.setProgramView('plan')
   else if (s.tab !== 'map') s.setTab('map')
   else s.select(null)
 }

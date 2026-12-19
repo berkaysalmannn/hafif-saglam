@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { setLanguage } from '../i18n'
 import DataSettings from './DataSettings'
-import { LANGS, useSettings, type Lang, type ThemePref } from '../store/settings'
+import { LANGS, useSettings, type Lang, type ThemePref, type WeightUnit } from '../store/settings'
 
 const LANG_NAMES: Record<Lang, string> = {
   tr: 'Türkçe', en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', 'pt-BR': 'Português (Brasil)',
 }
+const UNITS: WeightUnit[] = ['kg', 'lb']
 const THEMES: ThemePref[] = ['system', 'light', 'dark']
 const THEME_KEY: Record<ThemePref, string> = { system: 'themeSystem', light: 'themeLight', dark: 'themeDark' }
 
@@ -31,6 +32,8 @@ export default function SettingsScreen() {
   const { t, i18n } = useTranslation()
   const theme = useSettings((s) => s.theme)
   const setTheme = useSettings((s) => s.setTheme)
+  const unit = useSettings((s) => s.unit)
+  const setUnit = useSettings((s) => s.setUnit)
   const setLang = useSettings((s) => s.setLang)
   const current = (LANGS as readonly string[]).includes(i18n.language) ? (i18n.language as Lang) : 'en'
 
@@ -54,6 +57,11 @@ export default function SettingsScreen() {
       <section className="mt-8">
         <h2 className="mb-3 font-semibold">{t('settings.theme')}</h2>
         <Choice value={theme} label={t('settings.theme')} options={THEMES.map((v) => ({ v, text: t(`settings.${THEME_KEY[v]}`) }))} onChange={setTheme} />
+      </section>
+
+      <section className="mt-8">
+        <h2 className="mb-3 font-semibold">{t('settings.unit')}</h2>
+        <Choice value={unit} label={t('settings.unit')} options={UNITS.map((v) => ({ v, text: v }))} onChange={setUnit} />
       </section>
 
       <section className="mt-8 border-t border-line pt-6">

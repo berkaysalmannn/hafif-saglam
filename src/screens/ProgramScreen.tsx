@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Confirm } from '../components/Dialog'
 import Icon from '../components/Icon'
-import { downloadPrograms, pickFile, readPrograms } from '../lib/backup'
+import { downloadPrograms, pickFile, readBackup } from '../lib/backup'
 import { weekdays } from '../lib/week'
 import DayList from '../program/DayList'
 import ExercisePicker from '../program/ExercisePicker'
 import WeekVolume from '../program/WeekVolume'
 import { usePrograms } from '../store/programs'
 import { useUi } from '../store/ui'
+import StartRow from '../workout/StartRow'
 
 const field =
   'rounded-[var(--radius-s)] border border-transparent bg-transparent text-ink placeholder:text-muted hover:border-line focus:border-line focus:bg-surface-2'
@@ -27,7 +28,7 @@ export default function ProgramScreen() {
     const file = await pickFile()
     if (!file) return
     try {
-      const list = await readPrograms(file)
+      const { programs: list } = await readBackup(file)
       addAll(list)
       setMessage(t('prog.imported', { count: list.length }))
     } catch {
@@ -56,6 +57,7 @@ export default function ProgramScreen() {
           </button>
         </div>
         {status}
+        <StartRow />
       </div>
     )
   }
@@ -150,6 +152,8 @@ export default function ProgramScreen() {
                 {t('prog.restDay')}
               </label>
             </div>
+
+            <StartRow day={!d.rest && d.items.length ? d : undefined} name={d.name || long[day]} />
 
             {d.rest ? (
               <p className="py-6 text-muted">{t('prog.restBody')}</p>
