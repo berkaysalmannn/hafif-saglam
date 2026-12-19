@@ -12,7 +12,7 @@ export default function TabBar() {
   return (
     <nav
       aria-label={t('app.name')}
-      className="z-20 flex shrink-0 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:w-24 lg:flex-col lg:gap-1 lg:border-t-0 lg:border-r lg:pt-4 lg:pb-0"
+      className="z-20 flex shrink-0 border-t border-line bg-surface pb-[var(--safe-bottom)] lg:w-24 lg:flex-col lg:gap-1 lg:border-t-0 lg:border-r lg:pt-4 lg:pb-0"
     >
       {TABS.map((id) => {
         const active = tab === id

@@ -1,15 +1,31 @@
 import { EXERCISE_BY_ID } from './data'
+import { isNative } from './native'
 import { SCHEMA_VERSION, parsePrograms, type Program } from '../store/programs'
 
 const MAX_BYTES = 5_000_000
 
+/** Android's WebView ignores downloads, so hand the file to the share sheet (Drive, Files, mail...). */
+async function shareFile(name: string, data: string) {
+  const { Directory, Encoding, Filesystem } = await import('@capacitor/filesystem')
+  const { Share } = await import('@capacitor/share')
+  const { uri } = await Filesystem.writeFile({ path: name, data, directory: Directory.Cache, encoding: Encoding.UTF8 })
+  // Share rejects when the person closes the sheet, which is not an error here.
+  await Share.share({ files: [uri] }).catch(() => undefined)
+}
+
 /** Saves programs as a JSON file that readPrograms() can load again. */
 export function downloadPrograms(programs: Program[], fileName: string) {
-  const blob = new Blob([JSON.stringify({ app: 'kas-atlasi', version: SCHEMA_VERSION, programs }, null, 2)], { type: 'application/json' })
+  const name = `${fileName.replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-+|-+$/g, '') || 'kas-atlasi'}.json`
+  const data = JSON.stringify({ app: 'kas-atlasi', version: SCHEMA_VERSION, programs }, null, 2)
+  if (isNative) {
+    void shareFile(name, data)
+    return
+  }
+  const blob = new Blob([data], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `${fileName.replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-+|-+$/g, '') || 'kas-atlasi'}.json`
+  a.download = name
   document.body.append(a)
   a.click()
   a.remove()

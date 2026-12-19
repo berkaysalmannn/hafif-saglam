@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { styleSystemBars } from './native'
 import { useSettings } from '../store/settings'
 
 const media = () => window.matchMedia('(prefers-color-scheme: dark)')
@@ -16,6 +17,8 @@ export function useAppliedTheme(): 'light' | 'dark' {
   const resolved = pref === 'system' ? (systemDark ? 'dark' : 'light') : pref
   useEffect(() => {
     document.documentElement.dataset.theme = resolved
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim())
+    styleSystemBars(resolved)
   }, [resolved])
   return resolved
 }

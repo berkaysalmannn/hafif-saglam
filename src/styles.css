@@ -7,6 +7,10 @@
   --m-mid: #ff8a1f;
   --m-low: #ffd23f;
 
+  /* Capacitor sets its own variables where the Android WebView reports no insets. */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+
   --radius-s: 8px;
   --radius-m: 14px;
   --font: 'Archivo Variable', system-ui, sans-serif;

@@ -33,6 +33,8 @@ const INDEX: Record<string, number> = Object.fromEntries(MUSCLES.map((m, i) => [
 /** Deep muscles that only show through certain muscles; on others they would look like that muscle working. */
 const SHOWS_THROUGH: Record<number, Set<number>> = {
   [INDEX.deep_core]: new Set([INDEX.abs, INDEX.obliques]),
+  [INDEX.rhomboids]: new Set([INDEX.mid_traps, INDEX.lower_traps, INDEX.lats]),
+  [INDEX.rotator_cuff]: new Set([INDEX.rear_delts, INDEX.mid_traps, INDEX.lower_traps, INDEX.lats, INDEX.teres_major]),
 }
 const cache = new Map<string, Promise<Atlas>>()
 

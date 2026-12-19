@@ -12,7 +12,7 @@ export default function App() {
   return (
     <div className="flex h-full flex-col-reverse lg:flex-row">
       <TabBar />
-      <main className="relative min-h-0 flex-1 overflow-hidden">
+      <main className="relative min-h-0 flex-1 overflow-hidden pt-[var(--safe-top)]">
         {/* The map stays mounted so the 3D scene is not rebuilt on every tab switch. */}
         <div className={tab === 'map' ? 'h-full' : 'hidden'}>
           <MapScreen theme={theme} />

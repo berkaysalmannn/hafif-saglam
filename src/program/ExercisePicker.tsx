@@ -79,7 +79,7 @@ export default function ExercisePicker({ title, onAdd, onClose }: { title: strin
           </li>
         ))}
       </ul>
-      <div className="flex items-center justify-between gap-3 border-t border-line px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="flex items-center justify-between gap-3 border-t border-line px-5 pt-3 pb-[max(0.75rem,var(--safe-bottom))]">
         <span className="text-muted" aria-live="polite">
           {total > 0 && t('prog.addedCount', { count: total })}
         </span>
