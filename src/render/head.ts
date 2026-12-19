@@ -1,7 +1,6 @@
 import * as THREE from 'three'
 
 /** Tilted clip plane that removes the raw skull/jaw while keeping neck and upper traps intact. */
-export const HEAD_CUT_Y = 1.53
 export function headClipPlane(): THREE.Plane {
   const normal = new THREE.Vector3(0, -1, -0.26).normalize()
   const point = new THREE.Vector3(0, 1.514, 0.05)
@@ -13,161 +12,153 @@ export function napeClipPlane(): THREE.Plane {
   return new THREE.Plane(new THREE.Vector3(0, -1, 0), 1.552)
 }
 
-const CENTER = new THREE.Vector3(0, 1.609, 0.046)
-const R = new THREE.Vector3(0.0725, 0.1065, 0.106)
+/** Head origin (between the ears) in body space, metres. */
+const ORIGIN = new THREE.Vector3(0, 1.612, 0.03)
 
-const gauss = (d2: number, w: number) => Math.exp(-d2 / (w * w))
-const smooth = THREE.MathUtils.smoothstep
+type V3 = [number, number, number]
+const ss = THREE.MathUtils.smoothstep
+
+const ellipsoid = (p: V3, c: V3, r: V3) => {
+  const x = (p[0] - c[0]) / r[0]
+  const y = (p[1] - c[1]) / r[1]
+  const z = (p[2] - c[2]) / r[2]
+  const k0 = Math.hypot(x, y, z)
+  const k1 = Math.hypot(x / r[0], y / r[1], z / r[2])
+  return k1 < 1e-9 ? -Math.min(...r) : (k0 * (k0 - 1)) / k1
+}
+const capsule = (p: V3, a: V3, b: V3, ra: number, rb: number) => {
+  const d: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
+  const q: V3 = [p[0] - a[0], p[1] - a[1], p[2] - a[2]]
+  const t = Math.max(0, Math.min(1, (q[0] * d[0] + q[1] * d[1] + q[2] * d[2]) / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2)))
+  return Math.hypot(q[0] - d[0] * t, q[1] - d[1] * t, q[2] - d[2] * t) - (ra + (rb - ra) * t)
+}
+const smin = (a: number, b: number, k: number) => {
+  const h = Math.max(k - Math.abs(a - b), 0) / k
+  return Math.min(a, b) - h * h * k * 0.25
+}
+const smax = (a: number, b: number, k: number) => -smin(-a, -b, k)
+
+/** Signed distance to the head, symmetric in x. +y up, +z face. */
+function headSdf(x: number, y: number, z: number): number {
+  const p: V3 = [Math.abs(x), y, z]
+  // Skull and face mass.
+  let d = ellipsoid(p, [0, 0.036, -0.012], [0.074, 0.078, 0.094])
+  d = smin(d, ellipsoid(p, [0, 0.004, 0.03], [0.06, 0.078, 0.058]), 0.03)
+  d = smin(d, ellipsoid(p, [0, -0.056, 0.032], [0.046, 0.052, 0.052]), 0.03)
+  // Jaw line, chin, cheekbone.
+  d = smin(d, capsule(p, [0.056, -0.012, -0.006], [0.05, -0.06, 0.0], 0.011, 0.011), 0.024)
+  d = smin(d, capsule(p, [0.05, -0.06, 0.0], [0.014, -0.1, 0.066], 0.011, 0.012), 0.02)
+  d = smin(d, ellipsoid(p, [0, -0.1, 0.07], [0.021, 0.015, 0.017]), 0.016)
+  d = smin(d, capsule(p, [0.062, -0.016, 0.02], [0.037, -0.024, 0.07], 0.009, 0.011), 0.02)
+  // Brow ridge, then the eye sockets below it.
+  d = smin(d, capsule(p, [0.008, 0.017, 0.084], [0.046, 0.021, 0.062], 0.008, 0.007), 0.014)
+  d = smax(d, -ellipsoid(p, [0.031, -0.001, 0.094], [0.018, 0.0115, 0.019]), 0.011)
+  d = smin(d, ellipsoid(p, [0.0305, -0.002, 0.0665], [0.0145, 0.0125, 0.0125]), 0.003)
+  // Nose.
+  d = smin(d, capsule(p, [0, 0.012, 0.084], [0, -0.034, 0.104], 0.0065, 0.0085), 0.009)
+  d = smin(d, ellipsoid(p, [0, -0.037, 0.104], [0.0095, 0.0085, 0.0105]), 0.006)
+  d = smin(d, ellipsoid(p, [0.0115, -0.041, 0.092], [0.007, 0.007, 0.0095]), 0.005)
+  // Mouth.
+  d = smin(d, ellipsoid(p, [0, -0.0625, 0.079], [0.021, 0.0062, 0.0105]), 0.008)
+  d = smin(d, ellipsoid(p, [0, -0.0735, 0.0775], [0.0175, 0.0068, 0.0105]), 0.007)
+  d = smax(d, -ellipsoid(p, [0, -0.068, 0.093], [0.023, 0.0016, 0.008]), 0.003)
+  // Ear: raised shell with a hollow.
+  const ez = z + 0.016 + (y + 0.01) * 0.22
+  d = smin(d, ellipsoid([p[0] + ez * 0.35, y, ez], [0.0745, -0.006, 0], [0.0115, 0.032, 0.0185]), 0.009)
+  d = smax(d, -ellipsoid([p[0] + ez * 0.35, y, ez], [0.0875, -0.003, 0.002], [0.0065, 0.022, 0.0115]), 0.004)
+  // Nape, so the skull runs into the neck.
+  d = smin(d, capsule(p, [0.014, -0.02, -0.034], [0.014, -0.115, -0.036], 0.036, 0.038), 0.022)
+  return d
+}
+
+/** Soft stroke around a polyline in the front (x, y) plane; 1 on the line. */
+const stroke = (x: number, y: number, pts: [number, number, number][]) => {
+  let best = 0
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [ax, ay, aw] = pts[i]
+    const [bx, by, bw] = pts[i + 1]
+    const dx = bx - ax
+    const dy = by - ay
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+    const w = aw + (bw - aw) * t
+    const dist = Math.hypot(x - ax - dx * t, y - ay - dy * t)
+    best = Math.max(best, 1 - ss(dist, w * 0.75, w * 1.25))
+  }
+  return best
+}
 
 /**
- * Realistic, sculpted bald anatomical head (classical athletic écorché / statue style):
- * - Classical human proportions (eyes at midline, strong brow, broader calm mouth & jaw)
- * - Clean cranial dome with flat athletic temples and full rounded occiput
- * - Sleek, close-set human ears (rounded upper helix, recessed concha, tapered lobe)
- * - Smooth occipital-nuchal collar joining posterior neck/traps with zero gap
- *
- * Stores `aHeadUnit` (unit sphere coordinates before displacement) so the fragment
- * shader renders razor-sharp, anti-aliased facial & cranial ink at full pixel precision.
+ * Painted detail for the plate: [ink, light, temporalis].
+ * Ink = brows, lid lines, lips and nostrils; light = the blank eyes; the third channel is the
+ * darker fan of the temporalis muscle (0..0.5), or 1 on the nape.
  */
-export function sculptHead(): THREE.BufferGeometry {
-  const geo = new THREE.SphereGeometry(1, 200, 160)
-  const p = geo.getAttribute('position')
-  const units = new Float32Array(p.count * 3)
-  const v = new THREE.Vector3()
-
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i) // unit sphere: +x right, +y up, +z front
-    const { x, y, z } = v
-    units[i * 3] = x
-    units[i * 3 + 1] = y
-    units[i * 3 + 2] = z
-
-    const ax = Math.abs(x)
-    const front = smooth(z, -0.05, 0.35)
-    const back = smooth(-z, -0.05, 0.42)
-
-    // --- 1. Cranial & facial base proportions ---
-    let sx = 1.0
-    const sy = 1.0
-    let sz = 1.0
-
-    // Rounded parietal dome slightly wider above the temples.
-    const parietal = gauss((y - 0.38) ** 2 * 2.5 + (z + 0.10) ** 2 * 1.6, 0.72)
-    sx *= 1 + 0.04 * parietal
-
-    // Athletic temporal planes on upper sides of forehead.
-    const temple = gauss((ax - 0.84) ** 2 * 6.0 + (y - 0.22) ** 2 * 4.8 + (z - 0.22) ** 2 * 3.8, 0.56)
-    sx *= 1 - 0.09 * temple
-
-    // Lower face: sculpted masculine jawline with defined jaw corner and strong chin.
-    if (y < 0.02) {
-      const t = smooth(-y, 0.02, 0.96)
-      const jawAngle = gauss((y + 0.48) ** 2 * 6.2 + (z - 0.08) ** 2 * 3.5, 0.42)
-      sx *= 1 - 0.39 * t + 0.085 * jawAngle
-      if (z > 0) {
-        sz *= 1 - 0.05 * t
-      } else {
-        const napeT = smooth(-y, 0.22, 0.96)
-        sz *= 1 - 0.19 * napeT
-      }
+function paintAt(x: number, y: number, z: number): V3 {
+  const ax = Math.abs(x)
+  let ink = 0
+  let light = 0
+  if (z > 0.03) {
+    ink = Math.max(ink, stroke(ax, y, [[0.011, 0.0155, 0.003], [0.02, 0.0185, 0.0034], [0.032, 0.0205, 0.003], [0.042, 0.0192, 0.002], [0.051, 0.0155, 0.0009]]))
+    const lidTop = 0.0048 * (1 - ((ax - 0.031) / 0.0135) ** 2)
+    const inEye = Math.abs(ax - 0.031) < 0.0135
+    if (inEye) {
+      const v = y + 0.0025
+      light = ss(lidTop - v, 0, 0.0008) * ss(v + lidTop * 0.8, 0, 0.0008)
     }
-
-    // Full rounded occiput at the rear of the skull.
-    const occiput = gauss((y - 0.08) ** 2 * 2.5 + (z + 0.84) ** 2 * 1.8, 0.68)
-    sz *= 1 + 0.085 * occiput
-
-    let px = x * R.x * sx
-    let py = y * R.y * sy
-    let pz = z * R.z * sz
-
-    // Smooth occipital-nuchal transition downward into the back of the neck (eliminates gap).
-    if (y < -0.48 && z < 0.12) {
-      const collar = smooth(-y, 0.48, 0.96) * smooth(0.12 - z, 0, 0.42)
-      py -= 0.015 * collar
-      pz -= 0.014 * collar * smooth(-z, 0.0, 0.55)
-    }
-
-    // --- 2. Sculpted facial anatomy (front, true human proportions: eyes near midline) ---
-    if (z > -0.1) {
-      // Prominent supraorbital brow ridge + glabella.
-      const browY = y - 0.14 + 0.05 * ax * ax
-      const brow = gauss(browY * browY * 44 + ax * ax * 2.2, 0.52) * front
-      const glabella = gauss(ax * ax * 46 + (y - 0.10) ** 2 * 40, 0.44) * front
-      pz += 0.011 * brow - 0.004 * glabella
-
-      // Recessed orbital eye sockets (centered near y = 0.005, x = ±0.35).
-      const eyeX = ax - 0.35
-      const eyeY = y - 0.005
-      const socket = gauss(eyeX * eyeX * 22 + eyeY * eyeY * 34, 0.50) * front
-      pz -= 0.0145 * socket
-
-      // Eyeball & sculpted eyelids.
-      const globe = gauss(eyeX * eyeX * 56 + (eyeY + 0.004) ** 2 * 95, 0.36) * front
-      const upperLid = gauss(eyeX * eyeX * 42 + (eyeY - 0.036 + 0.15 * eyeX * eyeX) ** 2 * 320, 0.28) * front
-      const lowerLid = gauss(eyeX * eyeX * 48 + (eyeY + 0.042 - 0.10 * eyeX * eyeX) ** 2 * 360, 0.28) * front
-      pz += 0.0074 * globe + 0.005 * upperLid + 0.003 * lowerLid
-
-      // Sculpted masculine nose: strong bridge, dorsum, tip, alar wings, nostrils.
-      const noseLen = smooth(y, -0.35, -0.20) * (1 - smooth(y, 0.05, 0.16))
-      const bridgeW = 0.10 + 0.055 * smooth(-y, -0.02, 0.28)
-      const bridge = gauss((ax / bridgeW) ** 2, 1.0) * noseLen * front
-      const noseTip = gauss(ax * ax * 64 + (y + 0.255) ** 2 * 72, 0.36) * front
-      const alae = gauss((ax - 0.14) ** 2 * 85 + (y + 0.278) ** 2 * 110, 0.32) * front
-      const nostril = gauss((ax - 0.095) ** 2 * 220 + (y + 0.312) ** 2 * 260, 0.24) * front
-      pz += 0.0185 * bridge + 0.0165 * noseTip + 0.0078 * alae - 0.0055 * nostril
-      py -= 0.0034 * noseTip
-
-      // Prominent zygomatic cheekbones & sculpted buccal cheek hollows.
-      const zygoma = gauss((ax - 0.56) ** 2 * 14 + (y + 0.12) ** 2 * 18 + (z - 0.48) ** 2 * 4, 0.52) * front
-      const hollow = gauss((ax - 0.48) ** 2 * 14 + (y + 0.40) ** 2 * 14, 0.50) * front
-      px += Math.sign(x) * 0.0058 * zygoma - Math.sign(x) * 0.0048 * hollow
-      pz += 0.0055 * zygoma - 0.005 * hollow
-
-      // Philtrum, broader masculine mouth, lips, mentolabial crease, strong chin.
-      const philtrum = gauss(ax * ax * 165 + (y + 0.39) ** 2 * 85, 0.32) * front
-      pz -= 0.0024 * philtrum
-
-      const mouthMask = gauss(ax * ax * 10.5, 0.74) * front
-      const bow = 0.015 * Math.cos(Math.min(1, ax / 0.22) * Math.PI)
-      const upperLip = gauss((y + 0.488 - bow) ** 2 * 280, 0.34) * mouthMask
-      const mouthLine = gauss((y + 0.526) ** 2 * 900, 0.25) * gauss(ax * ax * 11.5, 0.70) * front
-      const lowerLip = gauss((y + 0.568) ** 2 * 235, 0.36) * gauss(ax * ax * 14, 0.70) * front
-      const mentoLabial = gauss((y + 0.655) ** 2 * 140 + ax * ax * 12, 0.38) * front
-      const chin = gauss(ax * ax * 12 + (y + 0.79) ** 2 * 20, 0.50) * front
-      pz += 0.0076 * upperLip - 0.005 * mouthLine + 0.007 * lowerLip - 0.0046 * mentoLabial + 0.0135 * chin
-
-      // Subtle mandibular corner ridge.
-      const jawRidge = gauss((ax - 0.60) ** 2 * 20 + (y + 0.49) ** 2 * 16 + (z - 0.14) ** 2 * 8, 0.45)
-      px += Math.sign(x) * 0.0042 * jawRidge
-    }
-
-    // --- 3. Sleek, close-set human ears (aligned between brow-line and nose-base) ---
-    const earSide = smooth(ax, 0.89, 0.975)
-    const earU = (y + 0.12) / 0.18
-    const earZCenter = -0.075 - 0.035 * earU
-    const earZWidth = 0.105 * (0.76 + 0.24 * smooth(earU, -0.8, 0.5))
-    const earV = (z - earZCenter) / earZWidth
-    const earR2 = earU * earU + earV * earV
-    const earBody = Math.max(0, 1 - smooth(earR2, 0.40, 1.02)) * earSide
-    const earProfile = 0.68 + 0.32 * Math.cos(Math.max(-1, Math.min(1, earU)) * Math.PI * 0.5)
-    const earConcha = Math.max(0, 1 - smooth((earU + 0.05) ** 2 / 0.35 + (earV - 0.18) ** 2 / 0.40, 0.32, 0.95)) * earSide
-    const earHelix = Math.max(0, earBody - earConcha * 0.85)
-    px += Math.sign(x) * (0.0068 * earHelix * earProfile + 0.0014 * earConcha)
-    pz -= 0.0028 * earHelix
-
-    // --- 4. Occipital/nuchal subtle geometry (back) ---
-    if (z < 0.08) {
-      const nuchalY = y + 0.38 - 0.10 * Math.cos(Math.min(1, ax / 0.55) * Math.PI)
-      const nuchalRidge = gauss(nuchalY * nuchalY * 160, 0.30) * smooth(0.60 - ax, 0, 0.22) * back
-      const occipGroove = gauss(ax * ax * 200 + (y + 0.52) ** 2 * 16, 0.36) * back
-      pz -= 0.0025 * nuchalRidge
-      pz += 0.0032 * occipGroove
-    }
-
-    p.setXYZ(i, px + CENTER.x, py + CENTER.y, pz + CENTER.z)
+    ink = Math.max(ink, stroke(ax, y, [[0.0175, -0.004, 0.0009], [0.024, 0.0012, 0.0014], [0.032, 0.0026, 0.0017], [0.04, 0.0008, 0.0014], [0.0455, -0.003, 0.0009]]))
+    ink = Math.max(ink, 0.55 * stroke(ax, y, [[0.021, -0.0052, 0.0006], [0.031, -0.0068, 0.0008], [0.042, -0.0048, 0.0006]]))
+    ink = Math.max(ink, stroke(ax, y, [[0, -0.0675, 0.0019], [0.012, -0.0677, 0.0015], [0.022, -0.069, 0.0008]]))
+    ink = Math.max(ink, 0.4 * ss(0.021 - ax, 0, 0.006) * ss(y + 0.0672, 0, 0.001) * ss(-0.0585 - ax * 0.12 - y, 0, 0.001))
+    ink = Math.max(ink, 0.35 * stroke(ax, y, [[0, -0.0825, 0.0011], [0.009, -0.0815, 0.0006]]))
+    ink = Math.max(ink, 0.85 * stroke(ax, y, [[0.0045, -0.0462, 0.0014], [0.0095, -0.0455, 0.0012]]))
   }
+  // Ear contour and folds, drawn in the side plane.
+  const ez = z + 0.016 + (y + 0.01) * 0.22
+  if (ax > 0.066) {
+    const rim = Math.hypot(ez / 0.02, (y + 0.006) / 0.0345)
+    ink = Math.max(ink, 0.9 * (1 - ss(Math.abs(rim - 1), 0.02, 0.06)) * ss(0.009 - ez + Math.max(0, y - 0.012), 0, 0.004))
+    const fold = Math.hypot((ez - 0.002) / 0.0125, (y + 0.002) / 0.0235)
+    if (ez < 0.006 || y > 0.008) ink = Math.max(ink, 0.8 * (1 - ss(Math.abs(fold - 1), 0.04, 0.1)))
+    ink = Math.max(ink, 0.6 * (1 - ss(Math.hypot((ez - 0.005) / 0.0055, (y + 0.006) / 0.011), 0.7, 1.1)))
+  }
+  // Back of the neck belongs to the trapezius (value 1 in the third channel).
+  const nape = ss(-0.034 - y - 0.35 * Math.max(0, ax - 0.02), 0, 0.0008) * ss(-0.012 - z, 0, 0.0008)
+  if (nape > 0.5) return [0, 0, 1]
+  const tx = (z - 0.006) / 0.05
+  const ty = (y - 0.042) / 0.04
+  const r = (Math.abs(tx) ** 2.6 + Math.abs(ty) ** 2.6) ** (1 / 2.6)
+  const clearOfEar = ss(Math.hypot(ez / 0.02, (y + 0.006) / 0.0345), 1.1, 1.2)
+  const temporal = ax > 0.04 ? ss(1.05 - r, 0, 0.09) * ss(y, 0.004, 0.009) * clearOfEar : 0
+  return [ink, light, temporal * 0.5]
+}
 
-  geo.setAttribute('aHeadUnit', new THREE.BufferAttribute(units, 3))
-  geo.computeVertexNormals()
+/** Bald athletic head, ray-cast from a smooth distance field; `kasPaint` carries the drawn detail. */
+export function sculptHead(): THREE.BufferGeometry {
+  const geo = new THREE.SphereGeometry(1, 720, 540)
+  const pos = geo.getAttribute('position')
+  const nor = geo.getAttribute('normal')
+  const paint = new Float32Array(pos.count * 3)
+  const e = 0.0006
+  for (let i = 0; i < pos.count; i++) {
+    const dx = pos.getX(i)
+    const dy = pos.getY(i)
+    const dz = pos.getZ(i)
+    let r = 0.2
+    for (let s = 0; s < 60; s++) {
+      const d = headSdf(dx * r, dy * r, dz * r)
+      if (d < 0.00004) break
+      r -= d * 0.7
+    }
+    const x = dx * r
+    const y = dy * r
+    const z = dz * r
+    const nx = headSdf(x + e, y, z) - headSdf(x - e, y, z)
+    const ny = headSdf(x, y + e, z) - headSdf(x, y - e, z)
+    const nz = headSdf(x, y, z + e) - headSdf(x, y, z - e)
+    const l = Math.hypot(nx, ny, nz) || 1
+    pos.setXYZ(i, x + ORIGIN.x, y + ORIGIN.y, z + ORIGIN.z)
+    nor.setXYZ(i, nx / l, ny / l, nz / l)
+    paint.set(paintAt(x, y, z), i * 3)
+  }
+  geo.setAttribute('kasPaint', new THREE.BufferAttribute(paint, 3))
   return geo
 }

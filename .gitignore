@@ -10,3 +10,4 @@ android/local.properties
 
 # Third-party style references: local only, never commit
 docs/reference/
+docs/ref/

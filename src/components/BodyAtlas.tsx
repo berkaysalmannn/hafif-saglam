@@ -113,6 +113,28 @@ function tint(out: Uint8ClampedArray, base: Uint8ClampedArray, idx: Int32Array, 
   }
 }
 
+/**
+ * Draws a large plate at the screen's real resolution. Browsers shrink an oversized canvas with a
+ * cheap filter, which leaves jagged lines, so halve it step by step first.
+ */
+function drawSmooth(el: HTMLCanvasElement, src: HTMLCanvasElement, width: number) {
+  const w = Math.min(src.width, Math.max(1, Math.round(width * window.devicePixelRatio)))
+  const h = Math.round((w * src.height) / src.width)
+  let from = src
+  while (from.width / 2 >= w) {
+    const half = document.createElement('canvas')
+    half.width = from.width >> 1
+    half.height = from.height >> 1
+    half.getContext('2d')!.drawImage(from, 0, 0, half.width, half.height)
+    from = half
+  }
+  el.width = w
+  el.height = h
+  const ctx = el.getContext('2d')!
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(from, 0, 0, w, h)
+}
+
 interface Props {
   view: AtlasView
   size?: Size
@@ -136,6 +158,16 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
   const [failed, setFailed] = useState(false)
   const [hover, setHover] = useState(0)
   const [hasGlow, setHasGlow] = useState(false)
+  const [width, setWidth] = useState(0)
+
+  useEffect(() => {
+    const el = canvas.current
+    if (!el) return
+    // Layout width, so the flip transform does not trigger redraws.
+    const ro = new ResizeObserver(() => setWidth(el.clientWidth))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   useEffect(() => {
     let live = true
@@ -157,10 +189,7 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
 
   useEffect(() => {
     const el = canvas.current
-    if (!atlas || !el) return
-    el.width = atlas.w
-    el.height = atlas.h
-    const ctx = el.getContext('2d')!
+    if (!atlas || !el || !width) return
     const img = new ImageData(new Uint8ClampedArray(atlas.base), atlas.w, atlas.h)
     const colors: Partial<Record<Level, [number, number, number]>> = {}
     const colorOf = (l: Level) => (colors[l] ??= rgb(cssVar(LEVEL_VAR[l])))
@@ -176,8 +205,12 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
       const idx = atlas.pixels.get(hover)
       if (idx) tint(img.data, img.data.slice(), idx, rgb(cssVar('--accent')), 0.35)
     }
-    ctx.putImageData(img, 0, 0)
-  }, [atlas, resolved, hover, onSelect, theme])
+    const full = document.createElement('canvas')
+    full.width = atlas.w
+    full.height = atlas.h
+    full.getContext('2d')!.putImageData(img, 0, 0)
+    drawSmooth(el, full, width)
+  }, [atlas, resolved, hover, onSelect, theme, width])
 
   // Draw a static pixel-accurate glow silhouette for the selected muscle once on selection;
   // CSS animates only opacity + transform on this overlay canvas for 60 fps on phones.
