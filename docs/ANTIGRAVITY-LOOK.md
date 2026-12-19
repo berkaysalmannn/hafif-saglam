@@ -10,3 +10,14 @@ Open `http://localhost:5174/render.html` while the dev server runs. It writes `p
 
 The `-id.png` maps come from the same regions, so taps match the drawn borders. Front and back
 together must contain all 34 muscle ids.
+
+## Painted plates
+
+The plates in `public/maps/` are no longer the raw render. Our render is the template, an image model
+repaints it one muscle group at a time, and the parts are blended back. Work files live in `.art/` (ignored by git).
+Saving from `render.html` overwrites the painted plates; copy its `*-xl*` output to `.art/src/` and rerun the steps.
+
+1. `node scripts/plates/warp.mjs`: athletic proportions, applied to the plate and the muscle ids together.
+2. `node scripts/plates/crops.mjs`: one template per muscle group in `.art/in/`.
+3. Repaint each crop into `.art/out/` with the same file name. A missing part falls back to our render.
+4. `node scripts/plates/compose.mjs`, then `node scripts/plates/export.mjs`.
