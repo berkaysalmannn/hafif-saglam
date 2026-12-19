@@ -114,7 +114,7 @@ export default function ProgramScreen() {
           {status}
         </header>
 
-        <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
           <section aria-label={long[day]}>
             <div role="group" aria-label={t('prog.days')} className="grid grid-cols-7 gap-1">
               {program.days.map((x, i) => (
@@ -176,7 +176,7 @@ export default function ProgramScreen() {
         </div>
       </div>
 
-      {picking && <ExercisePicker title={t('prog.addToDay', { day: long[day] })} onAdd={(id) => addItem(program.id, day, id)} onClose={() => setPicking(false)} />}
+      {picking && <ExercisePicker title={t('prog.addToDay', { day: weekdays(i18n.language, 'long', false)[day] })} onAdd={(id) => addItem(program.id, day, id)} onClose={() => setPicking(false)} />}
       {deleting && (
         <Confirm
           title={t('prog.deleteTitle')}

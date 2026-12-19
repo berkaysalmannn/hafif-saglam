@@ -22,6 +22,23 @@ if (existsSync(exFile)) {
   console.log('exercises.json not present yet (phase 2)')
 }
 
+// Every interface language needs the same keys and placeholders as English.
+const localeDir = join(root, '..', 'i18n', 'locales')
+const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${p}${k}.`) : [[p + k, v]]))
+const slots = (s) => (s.match(/{{\w+}}/g) ?? []).sort().join()
+const readLocale = (l) => new Map(flat(JSON.parse(readFileSync(join(localeDir, `${l}.json`), 'utf8'))))
+const base = readLocale('en')
+const names = JSON.parse(readFileSync(join(root, 'muscle-names.json'), 'utf8'))
+for (const lang of ['tr', 'es', 'de', 'fr', 'pt-BR']) {
+  const loc = readLocale(lang)
+  for (const [k, v] of base) {
+    if (!loc.get(k)) errors.push(`locale ${lang}: missing ${k}`)
+    else if (slots(loc.get(k)) !== slots(v)) errors.push(`locale ${lang}: placeholders differ in ${k}`)
+  }
+  for (const k of loc.keys()) if (!base.has(k)) errors.push(`locale ${lang}: unknown key ${k}`)
+  if (lang !== 'tr') for (const id of ids) if (!names[lang]?.[id]) errors.push(`muscle-names ${lang}: missing ${id}`)
+}
+
 if (errors.length) {
   console.error(errors.slice(0, 40).join('\n'))
   console.error(`\n${errors.length} data error(s)`)

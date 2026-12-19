@@ -6,7 +6,7 @@ const EQUIPMENT = new Set(['barbell', 'dumbbell', 'cable', 'machine', 'bodyweigh
 const MIN_TOTAL = 300
 const MIN_PER_MUSCLE = 8
 const SMALL_MUSCLES = new Set(['deep_core', 'serratus', 'tibialis', 'neck', 'rotator_cuff'])
-const TEXT_LANGS = ['en', 'tr']
+const TEXT_LANGS = ['tr', 'en', 'es', 'de', 'fr', 'pt-BR']
 
 export function checkExercises({ root, exFile, muscleIds, errors }) {
   const list = JSON.parse(readFileSync(exFile, 'utf8'))

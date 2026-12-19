@@ -1,7 +1,10 @@
 import raw from '../data/muscles.json'
+import extra from '../data/muscle-names.json'
 import { LATIN } from './muscleLatin'
 
 export type View = 'front' | 'back'
+/** Everyday names for the languages muscles.json does not cover. */
+const NAMES: Record<string, Record<string, string>> = extra
 export interface Muscle {
   id: string
   group: string
@@ -28,6 +31,6 @@ export function muscleLocal(id: string, lang: string): string {
   const m = MUSCLE_BY_ID[id]
   if (!m) return id
   const key = lang.split('-')[0]
-  const local = m[lang] ?? m[key]
+  const local = m[lang] ?? m[key] ?? NAMES[lang]?.[id] ?? NAMES[key]?.[id]
   return typeof local === 'string' ? local : m.en
 }
