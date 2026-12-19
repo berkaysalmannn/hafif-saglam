@@ -30,6 +30,10 @@ interface Atlas {
 }
 
 const INDEX: Record<string, number> = Object.fromEntries(MUSCLES.map((m, i) => [m.id, i + 1]))
+/** Deep muscles that only show through certain muscles; on others they would look like that muscle working. */
+const SHOWS_THROUGH: Record<number, Set<number>> = {
+  [INDEX.deep_core]: new Set([INDEX.abs, INDEX.obliques]),
+}
 const cache = new Map<string, Promise<Atlas>>()
 
 async function bitmap(name: string) {
@@ -78,7 +82,8 @@ function loadAtlas(view: AtlasView, size: Size): Promise<Atlas> {
       const deep = new Uint8Array(n)
       for (let i = 0; i < n; i++) {
         surface[i] = idPx[i * 4]
-        deep[i] = idPx[i * 4 + 1]
+        const d = idPx[i * 4 + 1]
+        deep[i] = SHOWS_THROUGH[d] && !SHOWS_THROUGH[d].has(surface[i]) ? 0 : d
       }
       return { w: img.width, h: img.height, base, surface, pixels: group(surface), deepPixels: group(deep) }
     })
@@ -199,7 +204,11 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
       if (surface) tint(img.data, atlas.base, surface, colorOf(level), 0.92)
       // Deep muscles show through what covers them.
       const deep = atlas.deepPixels.get(INDEX[id])
-      if (deep && MUSCLES[INDEX[id] - 1].deep) tint(img.data, atlas.base, deep, colorOf(level), 0.6)
+      if (deep && MUSCLES[INDEX[id] - 1].deep) {
+        // A muscle that is itself working keeps its own colour.
+        const free = id === selected ? deep : deep.filter((i) => (resolved[MUSCLES[atlas.surface[i] - 1]?.id] ?? 'none') === 'none')
+        tint(img.data, atlas.base, free, colorOf(level), 0.6)
+      }
     }
     if (hover && onSelect) {
       const idx = atlas.pixels.get(hover)
