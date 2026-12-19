@@ -106,9 +106,7 @@
     "muscle": "Muskel",
     "anyMuscle": "Alle Muskeln",
     "equipment": "Geräte",
-    "anyEquipment": "Alle Geräte",
     "level": "Niveau",
-    "anyLevel": "Jedes Niveau",
     "clear": "Filter löschen",
     "none": "Keine Übung passt. Versuch es mit weniger Wörtern oder lösch die Filter.",
     "variations_one": "{{count}} Variante",
@@ -123,7 +121,8 @@
     "difference": "Was sich ändert",
     "main": "Hauptübung",
     "front": "Vorn",
-    "back2": "Hinten"
+    "back2": "Hinten",
+    "any": "Alle"
   },
   "lv": {
     "1": "Einsteiger",
@@ -182,7 +181,9 @@
     "idle": "Diese Woche nicht trainiert:",
     "addTo": "Zum Programm",
     "whichDay": "Welcher Tag?",
-    "added": "Hinzugefügt"
+    "added": "Hinzugefügt",
+    "newTitle": "Neues Programm",
+    "blank": "Mit leerer Woche beginnen"
   },
   "volume": {
     "high": "10 Sätze oder mehr",
@@ -229,6 +230,38 @@
     "total": "{{value}} bewegt",
     "delete": "Training löschen",
     "deleteTitle": "Dieses Training löschen?",
-    "deleteBody": "Es wird endgültig aus deinem Verlauf entfernt. Das lässt sich nicht rückgängig machen."
+    "deleteBody": "Es wird endgültig aus deinem Verlauf entfernt. Das lässt sich nicht rückgängig machen.",
+    "records": "Deine Werte",
+    "best": "Bester Satz:"
+  },
+  "tpl": {
+    "title": "Fertige Programme",
+    "note": "Wähle eines aus, um es zu deinen Programmen hinzuzufügen. Du kannst alles ändern.",
+    "perWeek_one": "{{count}} Tag pro Woche",
+    "perWeek_other": "{{count}} Tage pro Woche",
+    "full3": {
+      "name": "Ganzkörper, 3 Tage",
+      "body": "Jeder Muskel dreimal pro Woche. Der beste Einstieg im Studio."
+    },
+    "home3": {
+      "name": "Zu Hause, 3 Tage",
+      "body": "Nur Körpergewicht. Du brauchst einen Stuhl und einen stabilen Tisch oder eine Stange."
+    },
+    "ul4": {
+      "name": "Oberkörper / Unterkörper, 4 Tage",
+      "body": "Je zwei Tage für oben und unten: erst schwer, dann mehr Wiederholungen."
+    },
+    "ppl6": {
+      "name": "Push / Pull / Beine, 6 Tage",
+      "body": "Jeder Muskel zweimal pro Woche. Für alle, die schon regelmäßig trainieren."
+    },
+    "day": {
+      "full": "Ganzkörper {{n}}",
+      "upper": "Oberkörper {{n}}",
+      "lower": "Unterkörper {{n}}",
+      "push": "Push {{n}}",
+      "pull": "Pull {{n}}",
+      "legs": "Beine {{n}}"
+    }
   }
 }

@@ -106,9 +106,7 @@
     "muscle": "Músculo",
     "anyMuscle": "Todos los músculos",
     "equipment": "Equipo",
-    "anyEquipment": "Todo el equipo",
     "level": "Nivel",
-    "anyLevel": "Cualquier nivel",
     "clear": "Quitar filtros",
     "none": "Ningún ejercicio coincide. Prueba con menos palabras o quita los filtros.",
     "variations_one": "{{count}} variación",
@@ -123,7 +121,8 @@
     "difference": "Qué cambia",
     "main": "Movimiento principal",
     "front": "Delante",
-    "back2": "Detrás"
+    "back2": "Detrás",
+    "any": "Todos"
   },
   "lv": {
     "1": "Principiante",
@@ -182,7 +181,9 @@
     "idle": "Sin trabajar esta semana:",
     "addTo": "Añadir al programa",
     "whichDay": "¿Qué día?",
-    "added": "Añadido"
+    "added": "Añadido",
+    "newTitle": "Nuevo programa",
+    "blank": "Empezar con una semana vacía"
   },
   "volume": {
     "high": "10 series o más",
@@ -229,6 +230,38 @@
     "total": "{{value}} levantados",
     "delete": "Eliminar entrenamiento",
     "deleteTitle": "¿Eliminar este entrenamiento?",
-    "deleteBody": "Se borrará de tu historial para siempre. No se puede deshacer."
+    "deleteBody": "Se borrará de tu historial para siempre. No se puede deshacer.",
+    "records": "Tus registros",
+    "best": "Mejor serie:"
+  },
+  "tpl": {
+    "title": "Programas listos",
+    "note": "Elige uno para añadirlo a tus programas. Puedes cambiarlo todo.",
+    "perWeek_one": "{{count}} día por semana",
+    "perWeek_other": "{{count}} días por semana",
+    "full3": {
+      "name": "Cuerpo completo, 3 días",
+      "body": "Cada músculo tres veces por semana. La mejor forma de empezar en el gimnasio."
+    },
+    "home3": {
+      "name": "En casa, 3 días",
+      "body": "Solo peso corporal. Necesitas una silla y una mesa firme o una barra."
+    },
+    "ul4": {
+      "name": "Torso / Pierna, 4 días",
+      "body": "Dos días de torso y dos de pierna: primero pesado, luego más repeticiones."
+    },
+    "ppl6": {
+      "name": "Empuje / Tirón / Pierna, 6 días",
+      "body": "Cada músculo dos veces por semana. Para quien ya entrena con regularidad."
+    },
+    "day": {
+      "full": "Cuerpo completo {{n}}",
+      "upper": "Torso {{n}}",
+      "lower": "Tren inferior {{n}}",
+      "push": "Empuje {{n}}",
+      "pull": "Tirón {{n}}",
+      "legs": "Pierna {{n}}"
+    }
   }
 }

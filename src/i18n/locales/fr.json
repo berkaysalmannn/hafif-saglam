@@ -106,9 +106,7 @@
     "muscle": "Muscle",
     "anyMuscle": "Tous les muscles",
     "equipment": "Matériel",
-    "anyEquipment": "Tout le matériel",
     "level": "Niveau",
-    "anyLevel": "Tous niveaux",
     "clear": "Effacer les filtres",
     "none": "Aucun exercice ne correspond. Essaie avec moins de mots ou efface les filtres.",
     "variations_one": "{{count}} variante",
@@ -123,7 +121,8 @@
     "difference": "Ce qui change",
     "main": "Mouvement principal",
     "front": "Avant",
-    "back2": "Arrière"
+    "back2": "Arrière",
+    "any": "Tous"
   },
   "lv": {
     "1": "Débutant",
@@ -182,7 +181,9 @@
     "idle": "Pas travaillés cette semaine :",
     "addTo": "Ajouter au programme",
     "whichDay": "Quel jour ?",
-    "added": "Ajouté"
+    "added": "Ajouté",
+    "newTitle": "Nouveau programme",
+    "blank": "Commencer avec une semaine vide"
   },
   "volume": {
     "high": "10 séries ou plus",
@@ -229,6 +230,38 @@
     "total": "{{value}} soulevés",
     "delete": "Supprimer la séance",
     "deleteTitle": "Supprimer cette séance ?",
-    "deleteBody": "Elle sera retirée définitivement de ton historique. Cette action est irréversible."
+    "deleteBody": "Elle sera retirée définitivement de ton historique. Cette action est irréversible.",
+    "records": "Tes records",
+    "best": "Meilleure série :"
+  },
+  "tpl": {
+    "title": "Programmes prêts à l’emploi",
+    "note": "Choisis-en un pour l’ajouter à tes programmes. Tu peux tout modifier.",
+    "perWeek_one": "{{count}} jour par semaine",
+    "perWeek_other": "{{count}} jours par semaine",
+    "full3": {
+      "name": "Corps entier, 3 jours",
+      "body": "Chaque muscle trois fois par semaine. Idéal pour débuter en salle."
+    },
+    "home3": {
+      "name": "À la maison, 3 jours",
+      "body": "Au poids du corps. Il faut une chaise et une table solide ou une barre."
+    },
+    "ul4": {
+      "name": "Haut / Bas du corps, 4 jours",
+      "body": "Deux jours pour le haut et deux pour le bas : d’abord lourd, puis plus de répétitions."
+    },
+    "ppl6": {
+      "name": "Poussée / Tirage / Jambes, 6 jours",
+      "body": "Chaque muscle deux fois par semaine. Pour ceux qui s’entraînent déjà régulièrement."
+    },
+    "day": {
+      "full": "Corps entier {{n}}",
+      "upper": "Haut du corps {{n}}",
+      "lower": "Bas du corps {{n}}",
+      "push": "Poussée {{n}}",
+      "pull": "Tirage {{n}}",
+      "legs": "Jambes {{n}}"
+    }
   }
 }

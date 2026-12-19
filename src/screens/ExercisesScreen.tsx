@@ -49,7 +49,7 @@ function Select({ label, value, onChange, children }: { label: string; value: st
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`tap w-full rounded-[var(--radius-s)] border bg-surface-2 px-3 text-base text-ink ${value ? 'border-accent' : 'border-line'}`}
+        className={`tap select w-full truncate rounded-[var(--radius-s)] border bg-surface-2 pl-3 text-base text-ink ${value ? 'border-accent' : 'border-line'}`}
       >
         {children}
       </select>
@@ -115,7 +115,7 @@ export default function ExercisesScreen() {
           />
           <div className="mt-3 flex gap-2">
             <Select label={t('ex.muscle')} value={filters.muscle} onChange={(muscle) => setFilters({ ...filters, muscle })}>
-              <option value="">{t('ex.anyMuscle')}</option>
+              <option value="">{t('ex.any')}</option>
               {MUSCLE_GROUPS.map((g) => (
                 <optgroup key={g} label={t(`groups.${g}`)}>
                   {MUSCLES.filter((m) => m.group === g).map((m) => (
@@ -127,7 +127,7 @@ export default function ExercisesScreen() {
               ))}
             </Select>
             <Select label={t('ex.equipment')} value={filters.eq} onChange={(eq) => setFilters({ ...filters, eq })}>
-              <option value="">{t('ex.anyEquipment')}</option>
+              <option value="">{t('ex.any')}</option>
               {EQUIPMENT.map((e) => (
                 <option key={e} value={e}>
                   {t(`eq.${e}`)}
@@ -135,7 +135,7 @@ export default function ExercisesScreen() {
               ))}
             </Select>
             <Select label={t('ex.level')} value={filters.lv} onChange={(lv) => setFilters({ ...filters, lv })}>
-              <option value="">{t('ex.anyLevel')}</option>
+              <option value="">{t('ex.any')}</option>
               {[1, 2, 3].map((l) => (
                 <option key={l} value={l}>
                   {t(`lv.${l}`)}

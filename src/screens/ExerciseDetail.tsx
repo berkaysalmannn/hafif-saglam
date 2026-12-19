@@ -12,6 +12,7 @@ import { useExerciseText } from '../lib/text'
 import AddToProgram from '../program/AddToProgram'
 import { useUi } from '../store/ui'
 import { useSettings } from '../store/settings'
+import ExerciseRecords from '../workout/ExerciseRecords'
 
 export default function ExerciseDetail({ id }: { id: string }) {
   const { t, i18n } = useTranslation()
@@ -93,6 +94,8 @@ export default function ExerciseDetail({ id }: { id: string }) {
             <p className="mt-3 text-sm text-muted">{t('panel.estimate')}</p>
           </div>
         </section>
+
+        <ExerciseRecords id={ex.id} />
 
         {ex.base && own?.d && (
           <section className="mt-8">

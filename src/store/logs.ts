@@ -63,6 +63,22 @@ export function lastSets(history: Workout[], exId: string): LogSet[] {
   return []
 }
 
+/** Every workout that has this exercise, newest first. */
+export function sessionsOf(history: Workout[], exId: string): { start: number; sets: LogSet[] }[] {
+  return history
+    .map((w) => ({ start: w.start, sets: w.items.filter((it) => it.exId === exId).flatMap((it) => it.sets) }))
+    .filter((s) => s.sets.length > 0)
+}
+
+/** The heaviest set; with equal weight, the one with more reps. */
+export function bestSet(sets: LogSet[]): LogSet | undefined {
+  return sets.reduce<LogSet | undefined>((a, b) => {
+    if (!a) return b
+    const kg = (b.kg ?? 0) - (a.kg ?? 0)
+    return kg > 0 || (kg === 0 && (b.reps ?? 0) > (a.reps ?? 0)) ? b : a
+  }, undefined)
+}
+
 /**
  * Suggested values for an empty set. Follows last time's set with the same number,
  * unless the weight was already changed on the set before.

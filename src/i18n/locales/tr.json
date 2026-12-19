@@ -106,9 +106,7 @@
     "muscle": "Kas",
     "anyMuscle": "Tüm kaslar",
     "equipment": "Ekipman",
-    "anyEquipment": "Tüm ekipmanlar",
     "level": "Seviye",
-    "anyLevel": "Her seviye",
     "clear": "Filtreleri temizle",
     "none": "Eşleşen hareket yok. Daha az kelime dene ya da filtreleri temizle.",
     "variations_one": "{{count}} varyasyon",
@@ -123,7 +121,8 @@
     "difference": "Fark",
     "main": "Ana hareket",
     "front": "Ön",
-    "back2": "Arka"
+    "back2": "Arka",
+    "any": "Tümü"
   },
   "lv": {
     "1": "Başlangıç",
@@ -182,7 +181,9 @@
     "idle": "Bu hafta çalışmayanlar:",
     "addTo": "Programa ekle",
     "whichDay": "Hangi güne?",
-    "added": "Eklendi"
+    "added": "Eklendi",
+    "newTitle": "Yeni program",
+    "blank": "Boş haftayla başla"
   },
   "volume": {
     "high": "10 set ve üstü",
@@ -229,6 +230,38 @@
     "total": "Toplam {{value}}",
     "delete": "Antrenmanı sil",
     "deleteTitle": "Antrenman silinsin mi?",
-    "deleteBody": "Geçmişinden kalıcı olarak silinecek. Bu geri alınamaz."
+    "deleteBody": "Geçmişinden kalıcı olarak silinecek. Bu geri alınamaz.",
+    "records": "Kayıtların",
+    "best": "En iyi set:"
+  },
+  "tpl": {
+    "title": "Hazır programlar",
+    "note": "Birini seç, programlarına eklensin. İçindeki her şeyi değiştirebilirsin.",
+    "perWeek_one": "Haftada {{count}} gün",
+    "perWeek_other": "Haftada {{count}} gün",
+    "full3": {
+      "name": "Tüm Vücut, 3 Gün",
+      "body": "Her kas haftada üç kez çalışır. Salona yeni başlayanlar için en iyi başlangıç."
+    },
+    "home3": {
+      "name": "Evde, 3 Gün",
+      "body": "Yalnız vücut ağırlığı. Bir sandalye ve sağlam bir masa ya da bar yeter."
+    },
+    "ul4": {
+      "name": "Üst / Alt Vücut, 4 Gün",
+      "body": "İki üst, iki alt vücut günü. Önce ağır, sonra daha çok tekrar."
+    },
+    "ppl6": {
+      "name": "İtiş / Çekiş / Bacak, 6 Gün",
+      "body": "Her kas haftada iki kez çalışır. Düzenli antrenman yapanlar için."
+    },
+    "day": {
+      "full": "Tüm Vücut {{n}}",
+      "upper": "Üst Vücut {{n}}",
+      "lower": "Alt Vücut {{n}}",
+      "push": "İtiş {{n}}",
+      "pull": "Çekiş {{n}}",
+      "legs": "Bacak {{n}}"
+    }
   }
 }

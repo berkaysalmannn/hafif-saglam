@@ -42,7 +42,7 @@ export default function ExercisePicker({ title, onAdd, onClose }: { title: strin
           value={muscle}
           onChange={(e) => setMuscle(e.target.value)}
           aria-label={t('ex.muscle')}
-          className={`tap w-full rounded-[var(--radius-s)] border bg-surface-2 px-3 text-base text-ink ${muscle ? 'border-accent' : 'border-line'}`}
+          className={`tap w-full rounded-[var(--radius-s)] border bg-surface-2 select pl-3 text-base text-ink ${muscle ? 'border-accent' : 'border-line'}`}
         >
           <option value="">{t('ex.anyMuscle')}</option>
           {MUSCLE_GROUPS.map((g) => (

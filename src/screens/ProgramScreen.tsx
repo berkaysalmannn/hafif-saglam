@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Confirm } from '../components/Dialog'
+import Dialog, { Confirm } from '../components/Dialog'
 import Icon from '../components/Icon'
 import { downloadPrograms, pickFile, readBackup } from '../lib/backup'
 import { weekdays } from '../lib/week'
 import DayList from '../program/DayList'
 import ExercisePicker from '../program/ExercisePicker'
+import TemplateList from '../program/TemplateList'
 import WeekVolume from '../program/WeekVolume'
 import { usePrograms } from '../store/programs'
 import { useUi } from '../store/ui'
@@ -21,6 +22,7 @@ export default function ProgramScreen() {
   const setDay = useUi((s) => s.setProgramDay)
   const [picking, setPicking] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [adding, setAdding] = useState(false)
   const [message, setMessage] = useState('')
   const program = programs.find((p) => p.id === activeId) ?? programs[0]
 
@@ -45,7 +47,8 @@ export default function ProgramScreen() {
 
   if (!program) {
     return (
-      <div className="mx-auto max-w-xl px-4 pt-8 sm:px-6">
+      <div className="h-full overflow-y-auto">
+      <div className="mx-auto max-w-xl px-4 pt-8 pb-12 sm:px-6">
         <h1 className="display text-[2.5rem]">{t('tabs.program')}</h1>
         <p className="mt-4 text-muted">{t('prog.empty')}</p>
         <div className="mt-6 flex flex-wrap gap-2">
@@ -57,7 +60,11 @@ export default function ProgramScreen() {
           </button>
         </div>
         {status}
+        <h2 className="mt-10 text-lg font-semibold">{t('tpl.title')}</h2>
+        <p className="mt-1 mb-4 text-muted">{t('tpl.note')}</p>
+        <TemplateList />
         <StartRow />
+      </div>
       </div>
     )
   }
@@ -86,7 +93,7 @@ export default function ProgramScreen() {
               <select
                 value={program.id}
                 onChange={(e) => setActive(e.target.value)}
-                className="tap mt-1 w-full rounded-[var(--radius-s)] border border-line bg-surface-2 px-3 text-base text-ink"
+                className="tap select mt-1 w-full rounded-[var(--radius-s)] border border-line bg-surface-2 pl-3 text-base text-ink"
               >
                 {programs.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -97,7 +104,7 @@ export default function ProgramScreen() {
             </label>
           )}
           <div className="mt-1 -ml-3 flex flex-wrap">
-            <button className={action} onClick={() => create(t('prog.defaultName'))}>
+            <button className={action} onClick={() => setAdding(true)}>
               {t('prog.new')}
             </button>
             <button className={action} onClick={() => duplicate(program.id, t('prog.copyName', { name }).slice(0, 80))}>
@@ -181,6 +188,23 @@ export default function ProgramScreen() {
       </div>
 
       {picking && <ExercisePicker title={t('prog.addToDay', { day: weekdays(i18n.language, 'long', false)[day] })} onAdd={(id) => addItem(program.id, day, id)} onClose={() => setPicking(false)} />}
+      {adding && (
+        <Dialog title={t('prog.newTitle')} onClose={() => setAdding(false)}>
+          <div className="overflow-y-auto px-5 pb-5">
+            <button
+              className="tap mb-5 w-full rounded-full bg-accent px-6 font-medium text-accent-ink"
+              onClick={() => {
+                create(t('prog.defaultName'))
+                setAdding(false)
+              }}
+            >
+              {t('prog.blank')}
+            </button>
+            <h3 className="mb-3 font-semibold">{t('tpl.title')}</h3>
+            <TemplateList onPicked={() => setAdding(false)} />
+          </div>
+        </Dialog>
+      )}
       {deleting && (
         <Confirm
           title={t('prog.deleteTitle')}

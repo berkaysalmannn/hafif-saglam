@@ -38,7 +38,7 @@ export default function SettingsScreen() {
   const current = (LANGS as readonly string[]).includes(i18n.language) ? (i18n.language as Lang) : 'en'
 
   return (
-    <div className="mx-auto max-w-xl overflow-y-auto p-6 pt-10">
+    <div className="mx-auto max-w-xl px-4 pt-8 pb-12 sm:px-6">
       <h1 className="display text-[2.5rem]">{t('settings.title')}</h1>
 
       <section className="mt-8">

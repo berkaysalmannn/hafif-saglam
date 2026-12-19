@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { fromKg, parseAmount, toKg } from '../lib/weight'
-import { countDone, lastSets, parseWorkouts, tonnage, useLogs } from './logs'
+import { bestSet, countDone, lastSets, parseWorkouts, tonnage, useLogs } from './logs'
 
 const day = { name: 'Push', rest: false, items: [{ uid: 'a', exId: 'bench_press', sets: 3, repMin: 6, repMax: 10, restSec: 120, note: '' }] }
 const logs = () => useLogs.getState()
@@ -58,6 +58,15 @@ describe('workout log', () => {
     expect(parsed).toHaveLength(1)
     expect(lastSets(parsed, 'bench_press')).toEqual(good.items[0].sets)
     expect(parseWorkouts({ programs: [] }, () => true)).toBeNull()
+  })
+})
+
+describe('bestSet', () => {
+  it('prefers weight, then reps', () => {
+    const s = (kg: number | null, reps: number) => ({ kg, reps, done: true })
+    expect(bestSet([s(60, 10), s(80, 5), s(80, 6), s(null, 20)])).toEqual(s(80, 6))
+    expect(bestSet([s(null, 8), s(null, 11)])).toEqual(s(null, 11))
+    expect(bestSet([])).toBeUndefined()
   })
 })
 

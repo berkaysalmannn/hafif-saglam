@@ -1,0 +1,26 @@
+[
+  { "id": "full3", "lv": 1, "days": [
+    { "d": 0, "n": "full", "k": 1, "x": [["back_squat",3,6,10,120],["bench_press",3,6,10,120],["seated_cable_row",3,8,12,90],["lying_leg_curl",2,10,15,75],["lateral_raise",2,12,15,60],["dead_bug",3,8,12,60]] },
+    { "d": 2, "n": "full", "k": 2, "x": [["romanian_deadlift",3,8,10,120],["overhead_press",3,6,10,120],["lat_pulldown",3,8,12,90],["leg_press",3,10,15,90],["dumbbell_curl",2,10,15,60],["standing_calf_raise",3,10,15,60]] },
+    { "d": 4, "n": "full", "k": 3, "x": [["goblet_squat",3,8,12,90],["incline_dumbbell_press",3,8,12,90],["barbell_row",3,8,10,120],["hip_thrust",3,8,12,90],["triceps_pushdown",2,10,15,60],["crunch",3,12,20,60]] }
+  ] },
+  { "id": "home3", "lv": 1, "days": [
+    { "d": 0, "n": "full", "k": 1, "x": [["push_up",3,8,15,90],["inverted_row",3,8,12,90],["lunge",3,10,15,75],["superman",3,12,15,60],["crunch",3,12,20,60]] },
+    { "d": 2, "n": "full", "k": 2, "x": [["bulgarian_split_squat",3,8,12,90],["pike_push_up",3,6,12,90],["inverted_row",3,8,12,90],["bench_dip",3,8,15,75],["standing_calf_raise",3,15,20,60],["dead_bug",3,10,12,60]] },
+    { "d": 4, "n": "full", "k": 3, "x": [["push_up",3,8,15,90],["step_up",3,10,15,75],["pike_push_up",3,6,12,90],["superman",3,12,15,60],["jump_squat",3,8,12,75],["mountain_climber",3,20,30,60]] }
+  ] },
+  { "id": "ul4", "lv": 2, "days": [
+    { "d": 0, "n": "upper", "k": 1, "x": [["bench_press",4,5,8,150],["barbell_row",4,6,8,120],["overhead_press",3,6,10,120],["lat_pulldown",3,8,12,90],["lateral_raise",3,12,15,60],["triceps_pushdown",3,10,15,60],["barbell_curl",3,8,12,60]] },
+    { "d": 1, "n": "lower", "k": 1, "x": [["back_squat",4,5,8,150],["romanian_deadlift",3,6,10,120],["leg_press",3,10,12,90],["lying_leg_curl",3,10,15,75],["standing_calf_raise",4,10,15,60],["hanging_leg_raise",3,8,15,60]] },
+    { "d": 3, "n": "upper", "k": 2, "x": [["incline_dumbbell_press",4,8,12,90],["pull_up",4,5,10,120],["machine_chest_press",3,10,12,90],["seated_cable_row",3,10,12,90],["rear_delt_fly",3,12,15,60],["overhead_triceps_extension",3,10,15,60],["hammer_curl",3,10,12,60]] },
+    { "d": 4, "n": "lower", "k": 2, "x": [["hip_thrust",4,8,12,120],["bulgarian_split_squat",3,8,12,90],["leg_extension",3,12,15,60],["lying_leg_curl",3,10,15,75],["seated_calf_raise",4,12,20,60],["pallof_press",3,10,12,60]] }
+  ] },
+  { "id": "ppl6", "lv": 3, "days": [
+    { "d": 0, "n": "push", "k": 1, "x": [["bench_press",4,5,8,150],["overhead_press",3,6,10,120],["incline_dumbbell_press",3,8,12,90],["lateral_raise",4,12,15,60],["triceps_pushdown",3,10,15,60]] },
+    { "d": 1, "n": "pull", "k": 1, "x": [["deadlift",3,4,6,180],["lat_pulldown",3,8,12,90],["seated_cable_row",3,8,12,90],["face_pull",3,12,20,60],["barbell_curl",3,8,12,60]] },
+    { "d": 2, "n": "legs", "k": 1, "x": [["back_squat",4,5,8,150],["leg_press",3,10,12,90],["lying_leg_curl",4,10,15,75],["standing_calf_raise",4,10,15,60],["hanging_leg_raise",3,8,15,60]] },
+    { "d": 3, "n": "push", "k": 2, "x": [["incline_bench_press",4,6,10,120],["dumbbell_shoulder_press",3,8,12,90],["cable_crossover",3,12,15,60],["lateral_raise",4,12,15,60],["overhead_triceps_extension",3,10,15,60]] },
+    { "d": 4, "n": "pull", "k": 2, "x": [["pull_up",4,5,10,120],["barbell_row",4,6,10,120],["rear_delt_fly",3,12,15,60],["hammer_curl",3,10,12,60],["reverse_curl",2,12,15,60]] },
+    { "d": 5, "n": "legs", "k": 2, "x": [["romanian_deadlift",4,6,10,120],["bulgarian_split_squat",3,8,12,90],["hip_thrust",3,8,12,120],["leg_extension",3,12,15,60],["seated_calf_raise",4,12,20,60],["cable_woodchop",3,12,15,60]] }
+  ] }
+]

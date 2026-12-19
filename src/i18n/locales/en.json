@@ -106,9 +106,7 @@
     "muscle": "Muscle",
     "anyMuscle": "All muscles",
     "equipment": "Equipment",
-    "anyEquipment": "All equipment",
     "level": "Level",
-    "anyLevel": "Any level",
     "clear": "Clear filters",
     "none": "No exercises match. Try fewer words or clear the filters.",
     "variations_one": "{{count}} variation",
@@ -123,7 +121,8 @@
     "difference": "What changes",
     "main": "Main movement",
     "front": "Front",
-    "back2": "Back"
+    "back2": "Back",
+    "any": "All"
   },
   "lv": {
     "1": "Beginner",
@@ -182,7 +181,9 @@
     "idle": "Not trained this week:",
     "addTo": "Add to program",
     "whichDay": "Which day?",
-    "added": "Added"
+    "added": "Added",
+    "newTitle": "New program",
+    "blank": "Start from a blank week"
   },
   "volume": {
     "high": "10 sets or more",
@@ -229,6 +230,38 @@
     "total": "{{value}} lifted",
     "delete": "Delete workout",
     "deleteTitle": "Delete this workout?",
-    "deleteBody": "It will be removed from your history for good. This cannot be undone."
+    "deleteBody": "It will be removed from your history for good. This cannot be undone.",
+    "records": "Your records",
+    "best": "Best set:"
+  },
+  "tpl": {
+    "title": "Ready-made programs",
+    "note": "Pick one to add it to your programs. You can change everything in it.",
+    "perWeek_one": "{{count}} day a week",
+    "perWeek_other": "{{count}} days a week",
+    "full3": {
+      "name": "Full Body, 3 Days",
+      "body": "Every muscle three times a week. The best place to start in a gym."
+    },
+    "home3": {
+      "name": "Home, 3 Days",
+      "body": "Bodyweight only. You need a chair and a sturdy table or bar."
+    },
+    "ul4": {
+      "name": "Upper / Lower, 4 Days",
+      "body": "Two upper-body and two lower-body days, heavy first, then more reps."
+    },
+    "ppl6": {
+      "name": "Push / Pull / Legs, 6 Days",
+      "body": "Each muscle twice a week. For people who already train regularly."
+    },
+    "day": {
+      "full": "Full Body {{n}}",
+      "upper": "Upper Body {{n}}",
+      "lower": "Lower Body {{n}}",
+      "push": "Push {{n}}",
+      "pull": "Pull {{n}}",
+      "legs": "Legs {{n}}"
+    }
   }
 }

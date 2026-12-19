@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import BodyAtlas from '../components/BodyAtlas'
 import Icon from '../components/Icon'
-import Legend from '../components/Legend'
 import { MUSCLES, MUSCLE_BY_ID, MUSCLE_GROUPS, muscleLocal, muscleName } from '../lib/muscles'
 import { shortLatin } from '../lib/muscleLatin'
 import { useUi, type CameraView } from '../store/ui'
@@ -55,7 +54,7 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
     <div className="relative flex h-full min-h-0 flex-col lg:flex-row">
       <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
         <div
-          className="atlas-flip-stage absolute inset-0 grid place-items-center px-4 pt-28 pb-32 [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24"
+          className="atlas-flip-stage absolute inset-0 grid place-items-center px-4 pt-[6.75rem] pb-[5.5rem] [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24"
           onPointerDown={(e) => {
             swipe.current = { x: e.clientX, y: e.clientY }
             setDragged(false)
@@ -153,7 +152,6 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
               </span>
             </button>
           </div>
-          <Legend className="pointer-events-auto justify-center rounded-xl bg-bg/70 px-3 py-1 backdrop-blur-0" />
         </div>
       </div>
 

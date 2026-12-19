@@ -38,7 +38,7 @@ export default function AddToProgram({ exId }: { exId: string }) {
                     setActive(e.target.value)
                     setAdded([])
                   }}
-                  className="tap mt-1 w-full rounded-[var(--radius-s)] border border-line bg-surface-2 px-3 text-base text-ink"
+                  className="tap mt-1 w-full rounded-[var(--radius-s)] border border-line bg-surface-2 select pl-3 text-base text-ink"
                 >
                   {programs.map((p) => (
                     <option key={p.id} value={p.id}>
