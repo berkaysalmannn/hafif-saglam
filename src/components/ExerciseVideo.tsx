@@ -14,7 +14,7 @@ export default function ExerciseVideo({ id, name }: { id: string; name: string }
         {t('video.title')}
       </h2>
       <button
-        className="relative block aspect-video w-full overflow-hidden rounded-[var(--radius-m)] border border-line bg-[var(--video-bg)]"
+        className="relative block aspect-video w-full [@media(max-height:500px)]:max-w-[26rem] overflow-hidden rounded-[var(--radius-m)] border border-line bg-[var(--video-bg)]"
         aria-label={t(playing ? 'video.pause' : 'video.play', { name })}
         onClick={() => setPlaying(!playing)}
       >
