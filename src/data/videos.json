@@ -1,8 +1,11 @@
 [
   "barbell_curl",
   "bench_press",
+  "crunch",
   "lat_pulldown",
   "lateral_raise",
   "leg_extension",
-  "lying_leg_curl"
+  "lying_leg_curl",
+  "seated_cable_row",
+  "triceps_pushdown"
 ]

@@ -40,4 +40,5 @@ Saving from `render.html` overwrites the painted plates; copy its `*-xl*` output
 Clips are made one by one with Gemini's video tool (grey anatomical mannequin, black studio, fixed camera, one exercise).
 Each clip is checked frame by frame before it goes in: full range of motion, still torso, straight bar, two arms, two legs.
 `node scripts/make-video.mjs <clip.mp4> <exercise_id>` cuts one clean repetition and adds it to the app.
-Rejected so far: Back Squat (twice) and Romanian Deadlift stop too high, Overhead Press does not lock out, Triceps Pushdown has a second loose cable.
+Rejected so far: Back Squat (twice) and Romanian Deadlift stop too high, Overhead Press does not lock out, Standing Calf Raise stays on a flat floor, Hip Thrust sits upright, Pull Up never straightens the arms.
+Fixed by hand: Seated Cable Row lost its colour because the chest glowed, Crunch is the first part of a clip that went too high, played forwards and back.
