@@ -111,7 +111,7 @@ export default function ExercisesScreen() {
       <div className="mx-auto max-w-3xl px-4 pt-8 pb-10 sm:px-6">
         <h1 className="display text-[2.5rem]">{t('ex.title')}</h1>
 
-        <div className="sticky top-0 z-10 -mx-4 mt-4 [@media(max-height:500px)]:static bg-bg px-4 pt-2 pb-3 sm:-mx-6 sm:px-6">
+        <div className="sticky top-0 z-10 -mx-4 mt-4 [@media(max-height:700px)]:static bg-bg px-4 pt-2 pb-3 sm:-mx-6 sm:px-6">
           <label className="sr-only" htmlFor="ex-search">
             {t('ex.searchLabel')}
           </label>
