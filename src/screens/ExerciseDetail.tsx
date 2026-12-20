@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import LevelBar from '../components/LevelBar'
 import Legend from '../components/Legend'
 import BodyAtlas from '../components/BodyAtlas'
-import { EXERCISE_BY_ID, VARIATIONS, musclesOf } from '../lib/data'
+import ExerciseVideo from '../components/ExerciseVideo'
+import { EXERCISE_BY_ID, VARIATIONS, WITH_VIDEO, musclesOf } from '../lib/data'
 import { exerciseName, localName, type Exercise } from '../lib/exercises'
 import { muscleColor } from '../lib/muscleColor'
 import { muscleLocal, muscleName } from '../lib/muscles'
@@ -62,6 +63,8 @@ export default function ExerciseDetail({ id }: { id: string }) {
             <AddToProgram key={ex.id} exId={ex.id} />
           </div>
         </header>
+
+        {WITH_VIDEO.has(ex.id) && <ExerciseVideo key={ex.id} id={ex.id} name={name(ex)} />}
 
         <section className="mt-8 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-labelledby="worked">
           <div>

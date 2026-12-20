@@ -43,11 +43,12 @@ async function light(art, shape) {
   })
 }
 for (const v of ['front', 'back']) {
-  // The latest stage wins: 6 = physique.mjs, 5 = hands-turn.mjs, 4 = balance.mjs, 3 = legs.mjs, 2 = layer2.mjs, else compose.mjs
-  const two = [6, 5, 4, 3, 2].find((n) => fs.existsSync(`${A}/${v}-comp${n}.png`)) ?? ''
+  // The latest stage wins: 7 = repaint.mjs, 6 = physique.mjs, 5 = hands-turn.mjs, 4 = balance.mjs, 3 = legs.mjs, 2 = layer2.mjs, else compose.mjs
+  const two = [7, 6, 5, 4, 3, 2].find((n) => fs.existsSync(`${A}/${v}-comp${n}.png`)) ?? ''
   const art = await sharp(`${A}/${v}-comp${two}.png`).greyscale().raw().toBuffer()
   const shape = await sharp(two ? `${A}/${v}-shape${two}.png` : `${A}/${v}-base.png`).extractChannel(two ? 0 : 3).raw().toBuffer()
-  const lit = await light(await calmLines(art, shape), shape)
+  // The repainted figure already has its final light and lines
+  const lit = two === 7 ? art : await light(await calmLines(art, shape), shape)
   const out = Buffer.alloc(W * H * 4)
   for (let i = 0; i < W * H; i++) {
     const g = lit[i], o = i * 4

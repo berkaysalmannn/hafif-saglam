@@ -268,5 +268,12 @@
       "pull": "Puxar {{n}}",
       "legs": "Pernas {{n}}"
     }
+  },
+  "video": {
+    "title": "Vídeo",
+    "play": "Reproduzir o vídeo de {{name}}",
+    "pause": "Pausar o vídeo de {{name}}",
+    "filter": "Com vídeo",
+    "note": "Demonstração de uma repetição feita por computador. Siga os passos escritos para os detalhes."
   }
 }

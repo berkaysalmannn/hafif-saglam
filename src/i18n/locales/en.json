@@ -268,5 +268,12 @@
       "pull": "Pull {{n}}",
       "legs": "Legs {{n}}"
     }
+  },
+  "video": {
+    "title": "Video",
+    "play": "Play the {{name}} video",
+    "pause": "Pause the {{name}} video",
+    "filter": "With video",
+    "note": "Computer-made demonstration of one repetition. Follow the written steps for the details."
   }
 }

@@ -268,5 +268,12 @@
       "pull": "Tirage {{n}}",
       "legs": "Jambes {{n}}"
     }
+  },
+  "video": {
+    "title": "Vidéo",
+    "play": "Lire la vidéo de {{name}}",
+    "pause": "Mettre en pause la vidéo de {{name}}",
+    "filter": "Avec vidéo",
+    "note": "Démonstration d'une répétition créée par ordinateur. Suivez les étapes écrites pour les détails."
   }
 }

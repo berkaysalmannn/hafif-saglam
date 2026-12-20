@@ -268,5 +268,12 @@
       "pull": "Çekiş {{n}}",
       "legs": "Bacak {{n}}"
     }
+  },
+  "video": {
+    "title": "Video",
+    "play": "{{name}} videosunu oynat",
+    "pause": "{{name}} videosunu durdur",
+    "filter": "Videolu hareketler",
+    "note": "Bilgisayarla hazırlanmış bir tekrarlık gösterim. Ayrıntılar için yazılı adımlara bak."
   }
 }

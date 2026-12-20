@@ -1,7 +1,8 @@
 import { useDeferredValue, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import Icon from '../components/Icon'
 import { MuscleDots, useExerciseIndex } from '../components/exerciseParts'
-import { BASES, EQUIPMENT, EXERCISE_BY_ID, VARIATIONS } from '../lib/data'
+import { BASES, EQUIPMENT, EXERCISE_BY_ID, VARIATIONS, WITH_VIDEO } from '../lib/data'
 import { exerciseName, type Exercise, type TextBundle } from '../lib/exercises'
 import { MUSCLES, MUSCLE_GROUPS, muscleLocal, muscleName } from '../lib/muscles'
 import { shortLatin } from '../lib/muscleLatin'
@@ -14,12 +15,16 @@ interface Filters {
   muscle: string
   eq: string
   lv: string
+  video: boolean
 }
+
+const NO_FILTERS: Filters = { muscle: '', eq: '', lv: '', video: false }
 
 function matchesFilters(e: Exercise, f: Filters) {
   if (f.muscle && !(e.m[f.muscle] >= 4)) return false
   if (f.eq && e.eq !== f.eq) return false
   if (f.lv && String(e.lv) !== f.lv) return false
+  if (f.video && !WITH_VIDEO.has(e.id)) return false
   return true
 }
 
@@ -36,6 +41,12 @@ function Row({ e, lang, text, sub, nested }: { e: Exercise; lang: string; text: 
       <span className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
         <span>{t(`eq.${e.eq}`)}</span>
         <span>{t(`lv.${e.lv}`)}</span>
+        {WITH_VIDEO.has(e.id) && (
+          <span className="flex items-center gap-1 text-accent">
+            <Icon name="play" className="size-4" />
+            {t('video.title')}
+          </span>
+        )}
       </span>
       <MuscleDots e={e} />
     </button>
@@ -64,7 +75,7 @@ export default function ExercisesScreen() {
   const exerciseId = useUi((s) => s.exerciseId)
   const [query, setQuery] = useState('')
   const deferred = useDeferredValue(query)
-  const [filters, setFilters] = useState<Filters>({ muscle: '', eq: '', lv: '' })
+  const [filters, setFilters] = useState<Filters>(NO_FILTERS)
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
 
   const index = useExerciseIndex(lang)
@@ -91,7 +102,7 @@ export default function ExercisesScreen() {
   }, [filters, searching, lang, text])
 
   const total = searching ? results.length : groups.reduce((n, g) => n + (g.baseOk ? 1 : 0) + g.vars.length, 0)
-  const active = filters.muscle || filters.eq || filters.lv
+  const active = filters.muscle || filters.eq || filters.lv || filters.video
 
   if (exerciseId && EXERCISE_BY_ID[exerciseId]) return <ExerciseDetail id={exerciseId} />
 
@@ -100,7 +111,7 @@ export default function ExercisesScreen() {
       <div className="mx-auto max-w-3xl px-4 pt-8 pb-10 sm:px-6">
         <h1 className="display text-[2.5rem]">{t('ex.title')}</h1>
 
-        <div className="sticky top-0 z-10 -mx-4 mt-4 bg-bg px-4 pt-2 pb-3 sm:-mx-6 sm:px-6">
+        <div className="sticky top-0 z-10 -mx-4 mt-4 [@media(max-height:500px)]:static bg-bg px-4 pt-2 pb-3 sm:-mx-6 sm:px-6">
           <label className="sr-only" htmlFor="ex-search">
             {t('ex.searchLabel')}
           </label>
@@ -143,10 +154,18 @@ export default function ExercisesScreen() {
               ))}
             </Select>
           </div>
+          <button
+            className={`tap mt-3 flex items-center gap-2 rounded-full border px-4 ${filters.video ? 'border-accent bg-accent-soft text-accent' : 'border-line text-ink'}`}
+            aria-pressed={filters.video}
+            onClick={() => setFilters({ ...filters, video: !filters.video })}
+          >
+            <Icon name="play" className="size-4" />
+            {t('video.filter')}
+          </button>
           <div className="mt-2 flex min-h-8 items-center justify-between text-sm text-muted">
             <span aria-live="polite">{t('ex.count', { count: total })}</span>
             {active && (
-              <button className="tap -my-2 px-2 font-medium text-accent" onClick={() => setFilters({ muscle: '', eq: '', lv: '' })}>
+              <button className="tap -my-2 px-2 font-medium text-accent" onClick={() => setFilters(NO_FILTERS)}>
                 {t('ex.clear')}
               </button>
             )}

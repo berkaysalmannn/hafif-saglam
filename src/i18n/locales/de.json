@@ -268,5 +268,12 @@
       "pull": "Pull {{n}}",
       "legs": "Beine {{n}}"
     }
+  },
+  "video": {
+    "title": "Video",
+    "play": "Video zu {{name}} abspielen",
+    "pause": "Video zu {{name}} anhalten",
+    "filter": "Mit Video",
+    "note": "Am Computer erstellte Vorführung einer Wiederholung. Einzelheiten stehen in den Schritten."
   }
 }

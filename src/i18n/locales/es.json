@@ -268,5 +268,12 @@
       "pull": "Tirón {{n}}",
       "legs": "Pierna {{n}}"
     }
+  },
+  "video": {
+    "title": "Vídeo",
+    "play": "Reproducir el vídeo de {{name}}",
+    "pause": "Pausar el vídeo de {{name}}",
+    "filter": "Con vídeo",
+    "note": "Demostración de una repetición creada por ordenador. Sigue los pasos escritos para los detalles."
   }
 }

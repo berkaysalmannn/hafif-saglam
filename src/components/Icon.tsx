@@ -10,6 +10,8 @@ const PATHS = {
   minus: 'M5 12h14',
   check: 'm5 12.5 4.5 4.5L19 7.5',
   down: 'm6 9 6 6 6-6',
+  play: 'M8 5.5v13l10.5-6.5L8 5.5Z',
+  pause: 'M8.5 6v12M15.5 6v12',
   grip: 'M5 9h14M5 15h14',
   list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
 } as const

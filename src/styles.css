@@ -15,6 +15,7 @@
 
 /* Muscle colours live here and only here. Never reuse them for anything else. */
 :root {
+  --video-bg: #000; /* the clips are filmed on black */
   --m-high: #e5252a;
   --m-mid: #ff8a1f;
   --m-low: #ffd23f;

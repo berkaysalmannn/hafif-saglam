@@ -22,6 +22,13 @@ if (existsSync(exFile)) {
   console.log('exercises.json not present yet (phase 2)')
 }
 
+// Every listed video needs its moving and still picture, and a known exercise
+const exerciseIds = new Set(JSON.parse(readFileSync(join(root, 'exercises.json'), 'utf8')).map((e) => e.id))
+for (const id of JSON.parse(readFileSync(join(root, 'videos.json'), 'utf8'))) {
+  if (!exerciseIds.has(id)) errors.push(`videos: unknown exercise ${id}`)
+  for (const end of ['', '-still']) if (!existsSync(join(root, '..', '..', 'public', 'videos', `${id}${end}.webp`))) errors.push(`videos: missing ${id}${end}.webp`)
+}
+
 // Every interface language needs the same keys and placeholders as English.
 const localeDir = join(root, '..', 'i18n', 'locales')
 const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? flat(v, `${p}${k}.`) : [[p + k, v]]))
