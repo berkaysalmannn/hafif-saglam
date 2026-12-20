@@ -474,10 +474,6 @@ dialog[open] {
   --from: 34px;
 }
 
-.welcome-body {
-  mask-image: linear-gradient(to bottom, black 45%, transparent 96%);
-}
-
 /* The name rises once the plates are on. */
 .intro-name {
   animation: intro-name 420ms 480ms var(--ease) both;

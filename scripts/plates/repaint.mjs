@@ -2,13 +2,22 @@
 // muscle ids of stage 6 still fit; only the rim is taken from the new picture.
 import sharp from 'sharp'
 const A = '.art/work', W = 2160, H = 4320, N = W * H
+const HAND_L = 567, HAND_R = 1449 // the gaps between hands and thighs
 const raw = { raw: { width: W, height: H, channels: 1 } }
 const soft = (b, sigma) => sharp(b, raw).blur(sigma).toColourspace('b-w').raw().toBuffer()
 for (const v of ['front', 'back']) {
-  const art = await sharp(`.art/out8/${v}.jpeg`).greyscale().resize({ height: H, kernel: 'lanczos3' })
+  const load = (name) => sharp(`.art/out8/${name}.jpeg`).greyscale().resize({ height: H, kernel: 'lanczos3' })
     .extract({ left: Math.round((H * 1512) / 2688 / 2 - W / 2), top: 0, width: W, height: H }).toColourspace('b-w').raw().toBuffer()
+  const art = await load(v), hands = await load(`${v}-hands`)
+  // The hands were redrawn on their own: take them, from just above the wrist bands down, and leave the body alone
+  for (let y = 1930; y < 2620; y++) for (let x = 0; x < W; x++) {
+    const k = Math.min(1, (y - 1930) / 40) * Math.min(1, Math.max(0, (HAND_L - x) / 6, (x - HAND_R) / 6))
+    if (k) art[y * W + x] = Math.round(art[y * W + x] * (1 - k) + hands[y * W + x] * k)
+  }
   const old = await sharp(`${A}/${v}-shape6.png`).extractChannel(0).raw().toBuffer()
   const near = await soft(old, 14)
+  // The new hands have another outline than the old ones, so only the picture counts there
+  for (let y = 2060; y < 2620; y++) for (let x = 0; x < W; x++) if (x < HAND_L || x > HAND_R) near[y * W + x] = 100
   // Flood the black background from the corner; it may not enter the core of the old figure
   const flat = await soft(art, 1.6), bg = new Uint8Array(N), q = new Int32Array(N)
   let n = 0
