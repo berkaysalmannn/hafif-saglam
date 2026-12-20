@@ -56,8 +56,8 @@ export default defineConfig({
       },
       manifest: {
         id: './',
-        name: 'Kas Atlası',
-        short_name: 'Kas Atlası',
+        name: 'Hafif Sağlam',
+        short_name: 'Hafif Sağlam',
         description: 'Muscle map, 300+ exercises and a weekly training plan. Works offline.',
         display: 'standalone',
         start_url: './',

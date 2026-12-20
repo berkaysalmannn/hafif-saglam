@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Atlas muscular",
+    "name": "Hafif Sağlam",
     "loading": "Carregando o modelo do corpo"
   },
   "tabs": {
@@ -145,7 +145,7 @@
     "import": "Importar",
     "imported_one": "{{count}} programa carregado.",
     "imported_other": "{{count}} programas carregados.",
-    "importFailed": "Não foi possível ler o arquivo. Escolha um arquivo JSON exportado do Kas Atlası.",
+    "importFailed": "Não foi possível ler o arquivo. Escolha um arquivo JSON exportado do Hafif Sağlam.",
     "days": "Dias da semana",
     "dayName": "Nome do dia, por exemplo Dia de empurrar",
     "restDay": "Descanso",

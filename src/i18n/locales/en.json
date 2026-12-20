@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Muscle Atlas",
+    "name": "Hafif Sağlam",
     "loading": "Loading the body model"
   },
   "tabs": {
@@ -145,7 +145,7 @@
     "import": "Import",
     "imported_one": "{{count}} program loaded.",
     "imported_other": "{{count}} programs loaded.",
-    "importFailed": "That file could not be read. Pick a JSON file exported from Kas Atlası.",
+    "importFailed": "That file could not be read. Pick a JSON file exported from Hafif Sağlam.",
     "days": "Days of the week",
     "dayName": "Day name, for example Push Day",
     "restDay": "Rest day",

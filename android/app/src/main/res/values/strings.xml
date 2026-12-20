@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Kas Atlası</string>
-    <string name="title_activity_main">Kas Atlası</string>
+    <string name="app_name">Hafif Sağlam</string>
+    <string name="title_activity_main">Hafif Sağlam</string>
     <string name="package_name">com.kasatlasi.app</string>
     <string name="custom_url_scheme">com.kasatlasi.app</string>
 </resources>

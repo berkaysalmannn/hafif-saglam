@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Kas Atlası",
+    "name": "Hafif Sağlam",
     "loading": "Vücut modeli yükleniyor"
   },
   "tabs": {
@@ -145,7 +145,7 @@
     "import": "İçe aktar",
     "imported_one": "{{count}} program yüklendi.",
     "imported_other": "{{count}} program yüklendi.",
-    "importFailed": "Bu dosya okunamadı. Kas Atlası'ndan dışa aktarılmış bir JSON dosyası seç.",
+    "importFailed": "Bu dosya okunamadı. Hafif Sağlam'dan dışa aktarılmış bir JSON dosyası seç.",
     "days": "Haftanın günleri",
     "dayName": "Günün adı, örneğin İtiş Günü",
     "restDay": "Dinlenme günü",

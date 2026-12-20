@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Muskelatlas",
+    "name": "Hafif Sağlam",
     "loading": "Körpermodell wird geladen"
   },
   "tabs": {
@@ -145,7 +145,7 @@
     "import": "Importieren",
     "imported_one": "{{count}} Programm geladen.",
     "imported_other": "{{count}} Programme geladen.",
-    "importFailed": "Die Datei konnte nicht gelesen werden. Wähle eine JSON-Datei, die aus Kas Atlası exportiert wurde.",
+    "importFailed": "Die Datei konnte nicht gelesen werden. Wähle eine JSON-Datei, die aus Hafif Sağlam exportiert wurde.",
     "days": "Wochentage",
     "dayName": "Name des Tages, zum Beispiel Push-Tag",
     "restDay": "Ruhetag",

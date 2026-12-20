@@ -38,7 +38,7 @@ export default function DataSettings() {
   return (
     <>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button className={btn} disabled={!programs.length && !history.length} onClick={() => downloadPrograms(programs, `kas-atlasi-${new Date().toISOString().slice(0, 10)}`, history)}>
+        <button className={btn} disabled={!programs.length && !history.length} onClick={() => downloadPrograms(programs, `hafif-saglam-${new Date().toISOString().slice(0, 10)}`, history)}>
           {t('settings.backup')}
         </button>
         <button className={btn} onClick={choose}>
