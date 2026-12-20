@@ -78,7 +78,7 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
               Mobile sheet offset uses GPU transform only (60 fps on phones). */}
           <div
             className={`relative transition-transform duration-300 ease-[var(--ease)] will-change-transform ${
-              selected ? 'below:-translate-y-[39%] below:scale-[0.55] [@media(min-height:1000px)]:below:-translate-y-[35%] [@media(max-height:700px)]:below:-translate-y-[51%]' : ''
+              selected ? 'below:-translate-y-[39%] below:scale-[0.55] [@media(min-height:1000px)]:below:-translate-y-[37.5%] [@media(min-height:1000px)]:below:scale-[0.52] [@media(max-height:700px)]:below:-translate-y-[51%]' : ''
             }`}
             style={{ height: 'min(100cqh, 200cqw)', aspectRatio: '1 / 2' }}
           >
