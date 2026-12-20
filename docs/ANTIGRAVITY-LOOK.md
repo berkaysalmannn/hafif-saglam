@@ -21,3 +21,6 @@ Saving from `render.html` overwrites the painted plates; copy its `*-xl*` output
 2. `node scripts/plates/crops.mjs`: one template per muscle group in `.art/in/`.
 3. Repaint each crop into `.art/out/` with the same file name. A missing part falls back to our render.
 4. `node scripts/plates/compose.mjs`, then `node scripts/plates/export.mjs`.
+5. Optional second round for parts that need another pass (hands, abs): `crops2.mjs` cuts them into `.art/in2/`, the repainted
+   files go to `.art/out2/`, `palm.mjs` builds the front-left palm from the mirrored right one, `layer2.mjs` lays them over the
+   blend (hands bring their own outline), then run `export.mjs` again.

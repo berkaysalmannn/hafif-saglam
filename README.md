@@ -11,8 +11,8 @@ A muscle map, 355 exercises and a weekly training plan. Runs in the browser and 
 
 - Tap a muscle, front or back, to see the exercises that train it.
 - Every exercise has steps, common mistakes, variations and a coloured muscle map.
-- Log workouts: weight and reps per set, a rest timer, last time's numbers and your history.
-- Plan a week, reorder by dragging, and see how many sets each muscle gets.
+- Log workouts: weight and reps per set, a rest timer, last time's numbers, your history and your best set per exercise.
+- Start from a ready-made program (full body, home, upper/lower, push/pull/legs) or plan your own week, reorder by dragging, and see how many sets each muscle gets.
 - Turkish, English, Spanish, German, French and Brazilian Portuguese.
 - Light and dark themes. Programs and workouts back up to a JSON file.
 

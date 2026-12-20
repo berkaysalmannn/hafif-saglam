@@ -1,5 +1,6 @@
 // Turns the blended plates into the sizes the app loads. Outline and muscle ids come from our own template.
 import sharp from 'sharp'
+import fs from 'node:fs'
 const A = '.art/work', W = 2160, H = 4320
 const SIZES = { xl: [2160, 4320, 90], lg: [1200, 2400, 90], sm: [480, 960, 88] }
 // Deep blacks, bright silver highlights
@@ -8,19 +9,20 @@ const curve = Float32Array.from({ length: 256 }, (_, i) => {
   return 255 * (x * 0.45 + x * x * (3 - 2 * x) * 0.55)
 })
 for (const v of ['front', 'back']) {
-  const art = await sharp(`${A}/${v}-comp.png`).greyscale().raw().toBuffer()
-  const shape = await sharp(`${A}/${v}-base.png`).ensureAlpha().raw().toBuffer()
+  const two = fs.existsSync(`${A}/${v}-comp2.png`) // written by layer2.mjs
+  const art = await sharp(`${A}/${v}-comp${two ? 2 : ''}.png`).greyscale().raw().toBuffer()
+  const shape = await sharp(two ? `${A}/${v}-shape2.png` : `${A}/${v}-base.png`).extractChannel(two ? 0 : 3).raw().toBuffer()
   const out = Buffer.alloc(W * H * 4)
   for (let i = 0; i < W * H; i++) {
     const g = curve[art[i]], o = i * 4
     out[o] = g * 0.975; out[o + 1] = g * 0.985; out[o + 2] = Math.min(255, g * 1.01)
-    out[o + 3] = shape[o + 3]
+    out[o + 3] = shape[i]
   }
   for (const [size, [w, h, quality]] of Object.entries(SIZES)) {
     const raw = { raw: { width: W, height: H, channels: 4 } }
     let img = sharp(out, raw).resize(w, h, { kernel: 'lanczos3' })
     if (size !== 'xl') img = img.sharpen({ sigma: 0.6 })
     await img.webp({ quality, alphaQuality: 100, effort: 6 }).toFile(`public/maps/${v}-${size}.webp`)
-    await sharp(`${A}/${v}-id.png`).resize(w, h, { kernel: 'nearest' }).png({ compressionLevel: 9 }).toFile(`public/maps/${v}-${size}-id.png`)
+    await sharp(`${A}/${v}-id${two ? 2 : ''}.png`).resize(w, h, { kernel: 'nearest' }).png({ compressionLevel: 9 }).toFile(`public/maps/${v}-${size}-id.png`)
   }
 }
