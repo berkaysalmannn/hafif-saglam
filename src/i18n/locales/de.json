@@ -3,6 +3,11 @@
     "name": "Hafif Sağlam",
     "loading": "Körpermodell wird geladen"
   },
+  "welcome": {
+    "lead": "Muskel wählen, Übung finden, Fortschritt verfolgen.",
+    "note": "355 Übungen. Kein Konto, kein Internet nötig.",
+    "start": "Loslegen"
+  },
   "tabs": {
     "map": "Karte",
     "exercises": "Übungen",

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import BodyAtlas from '../components/BodyAtlas'
+import Logo from '../components/Logo'
 import Icon from '../components/Icon'
 import { MUSCLES, MUSCLE_BY_ID, MUSCLE_GROUPS, muscleLocal, muscleName } from '../lib/muscles'
 import { shortLatin } from '../lib/muscleLatin'
@@ -111,7 +112,10 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-4 sm:p-6">
           <div className={`max-w-[16rem] transition-opacity duration-200 ${selected ? 'max-lg:pointer-events-none max-lg:opacity-0' : 'opacity-100'}`}>
-            <h1 className="display text-[2.5rem] text-ink sm:text-[3.25rem]">{t('app.name')}</h1>
+            <h1 className="display flex items-center gap-2 text-[2.125rem] whitespace-nowrap text-ink sm:text-[3.25rem]">
+              <Logo className="size-9 shrink-0 sm:size-12" />
+              {t('app.name')}
+            </h1>
             <p className="mt-1 text-[15px] text-muted">{t('map.hint')}</p>
           </div>
           <button

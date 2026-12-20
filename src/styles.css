@@ -430,3 +430,51 @@ dialog[open] {
   background-size: 0.32rem 0.32rem;
   background-repeat: no-repeat;
 }
+
+/* Logo: shown while the app loads, then the plates slide onto the bar on the welcome screen. */
+.boot {
+  position: fixed;
+  inset: 0;
+  width: 6rem;
+  height: 6rem;
+  margin: auto;
+  fill: var(--accent);
+}
+
+.logo-load .logo-bar {
+  transform-origin: 50px 50px;
+  animation: logo-bar 420ms var(--ease) both;
+}
+
+.logo-load .logo-left,
+.logo-load .logo-right {
+  --from: -34px;
+  animation: logo-plate 520ms 260ms var(--ease) both;
+}
+
+.logo-load .logo-right {
+  --from: 34px;
+}
+
+.welcome-body {
+  mask-image: linear-gradient(to bottom, black 45%, transparent 96%);
+}
+
+@keyframes logo-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes logo-plate {
+  from {
+    transform: translateX(var(--from));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-load * {
+    animation: none !important;
+  }
+}

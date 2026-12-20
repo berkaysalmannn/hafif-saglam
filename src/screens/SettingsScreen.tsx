@@ -1,11 +1,10 @@
+import Logo from '../components/Logo'
+import { LANG_NAMES } from '../i18n/names'
 import { useTranslation } from 'react-i18next'
 import { setLanguage } from '../i18n'
 import DataSettings from './DataSettings'
 import { LANGS, useSettings, type Lang, type ThemePref, type WeightUnit } from '../store/settings'
 
-const LANG_NAMES: Record<Lang, string> = {
-  tr: 'Türkçe', en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français', 'pt-BR': 'Português (Brasil)',
-}
 const UNITS: WeightUnit[] = ['kg', 'lb']
 const THEMES: ThemePref[] = ['system', 'light', 'dark']
 const THEME_KEY: Record<ThemePref, string> = { system: 'themeSystem', light: 'themeLight', dark: 'themeDark' }
@@ -71,6 +70,10 @@ export default function SettingsScreen() {
       </section>
 
       <section className="mt-8 border-t border-line pt-6">
+        <div className="mb-6 flex items-center gap-3">
+          <Logo className="size-12" />
+          <p className="display text-[1.75rem]">{t('app.name')}</p>
+        </div>
         <h2 className="font-semibold">{t('settings.credits')}</h2>
         <p className="text-muted">{t('settings.creditsBody')}</p>
         <p className="mt-4 text-muted">{t('settings.medical')}</p>

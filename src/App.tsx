@@ -4,7 +4,9 @@ import MapScreen from './map/MapScreen'
 import SettingsScreen from './screens/SettingsScreen'
 import ExercisesScreen from './screens/ExercisesScreen'
 import ProgramScreen from './screens/ProgramScreen'
+import WelcomeScreen from './screens/WelcomeScreen'
 import { useLogs } from './store/logs'
+import { useSettings } from './store/settings'
 import { useUi } from './store/ui'
 import HistoryScreen from './workout/HistoryScreen'
 import WorkoutBar from './workout/WorkoutBar'
@@ -20,6 +22,8 @@ function ProgramTab() {
 export default function App() {
   const theme = useAppliedTheme()
   const tab = useUi((s) => s.tab)
+  const welcomed = useSettings((s) => s.welcomed)
+  if (!welcomed) return <WelcomeScreen />
   return (
     <div className="flex h-full flex-col-reverse lg:flex-row">
       <TabBar />

@@ -3,6 +3,11 @@
     "name": "Hafif Sağlam",
     "loading": "Chargement du modèle du corps"
   },
+  "welcome": {
+    "lead": "Choisis un muscle, trouve l’exercice, suis tes progrès.",
+    "note": "355 exercices. Sans compte ni internet.",
+    "start": "Commencer"
+  },
   "tabs": {
     "map": "Carte",
     "exercises": "Exercices",

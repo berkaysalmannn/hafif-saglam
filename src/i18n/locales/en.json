@@ -3,6 +3,11 @@
     "name": "Hafif Sağlam",
     "loading": "Loading the body model"
   },
+  "welcome": {
+    "lead": "Pick a muscle, find the exercise, track your progress.",
+    "note": "355 exercises. No account, no internet needed.",
+    "start": "Start"
+  },
   "tabs": {
     "map": "Map",
     "exercises": "Exercises",

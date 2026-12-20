@@ -11,9 +11,12 @@ interface SettingsState {
   lang: Lang | null
   theme: ThemePref
   unit: WeightUnit
+  /** The welcome screen has been passed. */
+  welcomed: boolean
   setLang: (lang: Lang) => void
   setTheme: (theme: ThemePref) => void
   setUnit: (unit: WeightUnit) => void
+  setWelcomed: () => void
 }
 
 export const useSettings = create<SettingsState>()(
@@ -23,9 +26,11 @@ export const useSettings = create<SettingsState>()(
       lang: null,
       theme: 'dark',
       unit: 'kg',
+      welcomed: false,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setUnit: (unit) => set({ unit }),
+      setWelcomed: () => set({ welcomed: true }),
     }),
     {
       name: 'kas-atlasi-settings',

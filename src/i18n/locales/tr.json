@@ -3,6 +3,11 @@
     "name": "Hafif Sağlam",
     "loading": "Vücut modeli yükleniyor"
   },
+  "welcome": {
+    "lead": "Kasını seç, hareketini bul, gelişimini takip et.",
+    "note": "355 hareket. Hesap ve internet gerekmez.",
+    "start": "Başla"
+  },
   "tabs": {
     "map": "Harita",
     "exercises": "Egzersizler",
