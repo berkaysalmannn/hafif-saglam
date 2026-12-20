@@ -2,5 +2,7 @@
   "barbell_curl",
   "bench_press",
   "lat_pulldown",
-  "lateral_raise"
+  "lateral_raise",
+  "leg_extension",
+  "lying_leg_curl"
 ]
