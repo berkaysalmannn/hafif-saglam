@@ -10,7 +10,8 @@
 Changes: structures regrouped into 34 training muscles, left and right merged, fasciae and
 bursae removed, the oblique aponeurosis opened over the rectus abdominis, the right pectoral
 mirrored to the left, meshes simplified, 2D silhouettes traced from the same model. The plates and icons are
-rendered from the model with a new head, outlines and muscle shading.
+rendered from the model with a new head, outlines and muscle shading, then repainted with Google Gemini.
+The form videos in `videos/` were made with Google Gemini.
 
 All of these images and models are licensed under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 The application source code is licensed separately.

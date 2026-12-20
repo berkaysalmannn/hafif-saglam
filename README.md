@@ -10,6 +10,7 @@ A muscle map, 355 exercises and a weekly training plan. Runs in the browser and 
 </p>
 
 - Tap a muscle, front or back, to see the exercises that train it.
+- Form videos for the main lifts, more are added over time.
 - Every exercise has steps, common mistakes, variations and a coloured muscle map.
 - Log workouts: weight and reps per set, a rest timer, last time's numbers, your history and your best set per exercise.
 - Start from a ready-made program (full body, home, upper/lower, push/pull/legs) or plan your own week, reorder by dragging, and see how many sets each muscle gets.
@@ -33,7 +34,8 @@ npm run check    # types, data validation, tests, production build
 | `src/data/exercises.json` | Exercises and muscle scores |
 | `src/data/text/<lang>.json` | Steps, mistakes and variation notes |
 | `src/i18n/locales/<lang>.json` | Interface texts |
-| `public/maps/` | Body plates, rendered from the 3D model by `render.html` (dev server only) |
+| `public/maps/` | Body plates and muscle id maps, built with `scripts/plates/` |
+| `public/videos/` | Looping form videos, added with `scripts/make-video.mjs` |
 | `scripts/make-icons.mjs` | Builds the web and Android icons from the plates |
 
 **Web:** `.github/workflows/pages.yml` deploys every push to `main`. Set *Settings > Pages > Source* to *GitHub Actions* first.
@@ -42,4 +44,4 @@ npm run check    # types, data validation, tests, production build
 
 ## Licence
 
-Code: [MIT](LICENSE). Body model, plates, icons and screenshots: CC BY-SA 4.0, adapted from Z-Anatomy and BodyParts3D; see [ATTRIBUTION](public/ATTRIBUTION.md).
+Code: [MIT](LICENSE). Body model, plates, icons and screenshots: CC BY-SA 4.0, adapted from Z-Anatomy and BodyParts3D; see [ATTRIBUTION](public/ATTRIBUTION.md). The body plates were repainted and the form videos made with Google Gemini.
