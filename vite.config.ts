@@ -2,8 +2,38 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { createHash } from 'node:crypto'
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+
+/** Build only: the page may load and contact nothing but itself, so injected code has nowhere to run or send data. */
+function contentSecurityPolicy(): Plugin {
+  return {
+    name: 'kas-csp',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+          (m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`,
+        )
+        const policy = [
+          "default-src 'self'",
+          `script-src 'self' ${hashes.join(' ')}`,
+          "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data: blob:",
+          "font-src 'self' data:",
+          "connect-src 'self' data: blob:",
+          "worker-src 'self'",
+          "object-src 'none'",
+          "base-uri 'none'",
+          "form-action 'none'",
+        ].join('; ')
+        return html.replace('<meta charset="UTF-8" />', `$&\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`)
+      },
+    },
+  }
+}
 
 /** Dev only: lets the map renderer page (?render-maps) save its images into public/maps. */
 function saveMaps(): Plugin {
@@ -43,6 +73,7 @@ function dropModel(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [
+    contentSecurityPolicy(),
     react(),
     tailwindcss(),
     saveMaps(),

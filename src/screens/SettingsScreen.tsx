@@ -74,6 +74,14 @@ export default function SettingsScreen() {
           <Logo className="size-12" />
           <p className="display text-[1.75rem]">{t('app.name')}</p>
         </div>
+        <a
+          href="https://berkaysalmannn.github.io/hafif-saglam/privacy.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mb-4 inline-flex min-h-12 items-center text-accent underline underline-offset-4"
+        >
+          {t('settings.privacy')}
+        </a>
         <h2 className="font-semibold">{t('settings.credits')}</h2>
         <p className="text-muted">{t('settings.creditsBody')}</p>
         <p className="mt-4 text-muted">{t('settings.medical')}</p>
