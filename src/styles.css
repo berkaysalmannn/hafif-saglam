@@ -460,6 +460,18 @@ dialog[open] {
   mask-image: linear-gradient(to bottom, black 45%, transparent 96%);
 }
 
+/* The name rises once the plates are on. */
+.intro-name {
+  animation: intro-name 420ms 480ms var(--ease) both;
+}
+
+@keyframes intro-name {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
 @keyframes logo-bar {
   from {
     transform: scaleX(0);
@@ -474,6 +486,7 @@ dialog[open] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .intro-name,
   .logo-load * {
     animation: none !important;
   }

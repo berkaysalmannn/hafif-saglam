@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import Intro from './components/Intro'
 import TabBar from './components/TabBar'
 import { useAppliedTheme } from './lib/theme'
 import MapScreen from './map/MapScreen'
@@ -23,9 +25,12 @@ export default function App() {
   const theme = useAppliedTheme()
   const tab = useUi((s) => s.tab)
   const welcomed = useSettings((s) => s.welcomed)
+  const [returning] = useState(welcomed)
   if (!welcomed) return <WelcomeScreen />
   return (
     <div className="flex h-full flex-col-reverse lg:flex-row">
+      {/* Returning visitors only; right after the welcome screen it would be a repeat. */}
+      {returning && <Intro />}
       <TabBar />
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <main className="relative min-h-0 flex-1 overflow-hidden pt-[var(--safe-top)]">

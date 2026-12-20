@@ -8,8 +8,8 @@ import sharp from 'sharp'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BG = '#08090a'
 const INK = '#3fc2b3'
-const MARK = `<rect x="3" y="44" width="94" height="12" rx="4"/><rect x="11" y="30" width="10" height="40" rx="4"/>
-<rect x="24" y="14" width="15" height="72" rx="5"/><rect x="61" y="14" width="15" height="72" rx="5"/><rect x="79" y="30" width="10" height="40" rx="4"/>`
+const MARK = `<g transform="translate(2 0) skewX(-8)"><rect x="8" y="44" width="94" height="12" rx="3"/><rect x="16" y="30" width="10" height="40" rx="3"/>
+<rect x="29" y="12" width="16" height="76" rx="4"/><rect x="65" y="12" width="16" height="76" rx="4"/><rect x="84" y="30" width="10" height="40" rx="3"/></g>`
 
 /** The mark centred on a square, `part` of its width. */
 function icon(size, part, { bg = BG, round = false } = {}) {
