@@ -9,9 +9,10 @@ const curve = Float32Array.from({ length: 256 }, (_, i) => {
   return 255 * (x * 0.45 + x * x * (3 - 2 * x) * 0.55)
 })
 for (const v of ['front', 'back']) {
-  const two = fs.existsSync(`${A}/${v}-comp2.png`) // written by layer2.mjs
-  const art = await sharp(`${A}/${v}-comp${two ? 2 : ''}.png`).greyscale().raw().toBuffer()
-  const shape = await sharp(two ? `${A}/${v}-shape2.png` : `${A}/${v}-base.png`).extractChannel(two ? 0 : 3).raw().toBuffer()
+  // The latest stage wins: 3 = legs.mjs, 2 = layer2.mjs, else compose.mjs
+  const two = [3, 2].find((n) => fs.existsSync(`${A}/${v}-comp${n}.png`)) ?? ''
+  const art = await sharp(`${A}/${v}-comp${two}.png`).greyscale().raw().toBuffer()
+  const shape = await sharp(two ? `${A}/${v}-shape${two}.png` : `${A}/${v}-base.png`).extractChannel(two ? 0 : 3).raw().toBuffer()
   const out = Buffer.alloc(W * H * 4)
   for (let i = 0; i < W * H; i++) {
     const g = curve[art[i]], o = i * 4
@@ -23,6 +24,6 @@ for (const v of ['front', 'back']) {
     let img = sharp(out, raw).resize(w, h, { kernel: 'lanczos3' })
     if (size !== 'xl') img = img.sharpen({ sigma: 0.6 })
     await img.webp({ quality, alphaQuality: 100, effort: 6 }).toFile(`public/maps/${v}-${size}.webp`)
-    await sharp(`${A}/${v}-id${two ? 2 : ''}.png`).resize(w, h, { kernel: 'nearest' }).png({ compressionLevel: 9 }).toFile(`public/maps/${v}-${size}-id.png`)
+    await sharp(`${A}/${v}-id${two}.png`).resize(w, h, { kernel: 'nearest' }).png({ compressionLevel: 9 }).toFile(`public/maps/${v}-${size}-id.png`)
   }
 }

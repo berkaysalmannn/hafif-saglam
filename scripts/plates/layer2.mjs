@@ -2,6 +2,7 @@
 // Reads {view}-comp|base|id.png, writes {view}-comp2|shape2|id2.png, which export.mjs prefers when present.
 import sharp from 'sharp'
 import fs from 'node:fs'
+import { spread } from './spread.mjs'
 const A = '.art/work', OUT = '.art/out2', W = 2160, H = 4320
 const C = JSON.parse(fs.readFileSync(`${A}/crops2.json`))
 const raw1 = { raw: { width: W, height: H, channels: 1 } }
@@ -22,19 +23,6 @@ function flood(label, open, w, h) {
     q = n
   }
   return label
-}
-
-// Grows (on = 1) or shrinks (on = 0) a 0/1 mask by r pixels
-function spread(m, w, h, r, on) {
-  for (const [du, n, len, line] of [[1, h, w, w], [w, w, h, 1]]) {
-    const o = m.slice()
-    for (let a = 0; a < n; a++) for (let b = 0; b < len; b++) {
-      const i = a * line + b * du
-      if (m[i] === on) for (let c = Math.max(0, b - r); c <= Math.min(len - 1, b + r); c++) o[a * line + c * du] = on
-    }
-    m = o
-  }
-  return m
 }
 
 for (const v of ['front', 'back']) {

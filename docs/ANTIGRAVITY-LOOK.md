@@ -24,3 +24,7 @@ Saving from `render.html` overwrites the painted plates; copy its `*-xl*` output
 5. Optional second round for parts that need another pass (hands, abs): `crops2.mjs` cuts them into `.art/in2/`, the repainted
    files go to `.art/out2/`, `palm.mjs` builds the front-left palm from the mirrored right one, `layer2.mjs` lays them over the
    blend (hands bring their own outline), then run `export.mjs` again.
+6. Legs (`.art/out3`, `.art/out4`): both legs are redrawn as one picture per view, so joints and proportions stay right.
+   `legs-in.mjs` cuts the input, `legs-detail.mjs` scales the chosen drawing and lays the detail repaints over it,
+   `legs-marks.mjs` holds hand-placed lines per muscle, `legs.mjs` grows them to the contour lines (muscle map) and blends
+   the legs under the trunk. `export.mjs` uses the latest stage it finds.
