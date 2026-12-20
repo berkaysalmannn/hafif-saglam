@@ -28,3 +28,5 @@ Saving from `render.html` overwrites the painted plates; copy its `*-xl*` output
    `legs-in.mjs` cuts the input, `legs-detail.mjs` scales the chosen drawing and lays the detail repaints over it,
    `legs-marks.mjs` holds hand-placed lines per muscle, `legs.mjs` grows them to the contour lines (muscle map) and blends
    the legs under the trunk. `export.mjs` uses the latest stage it finds.
+7. `balance.mjs` sets the proportions (narrower trunk, bigger legs) and `hands-turn.mjs` turns the hands to a relaxed stance.
+   Both move art, outline and muscle ids together.
