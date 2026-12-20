@@ -6,12 +6,14 @@ export type AtlasView = 'front' | 'back'
 type Size = 'lg' | 'sm'
 
 /**
- * 'lg' upgrades to the 4K plate (2160x4320) on sharp, roomy screens with
- * enough memory; small or low-memory devices keep the 1200x2400 plate.
+ * 'lg' upgrades to the 4K plate (2160x4320) on sharp, large screens with enough memory.
+ * Phones keep the 1200x2400 plate: it already covers their pixels, and the 4K one can
+ * run past a mobile browser's canvas memory, which would leave the body blank.
  */
 function resolveSize(size: Size): string {
   if (size !== 'lg' || typeof window === 'undefined') return size
   const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8
+  if (Math.min(window.innerWidth, window.innerHeight) < 700) return size
   return window.devicePixelRatio * window.innerHeight >= 1800 && mem >= 4 ? 'xl' : 'lg'
 }
 
@@ -38,13 +40,22 @@ const SHOWS_THROUGH: Record<number, Set<number>> = {
 }
 const cache = new Map<string, Promise<Atlas>>()
 
-async function bitmap(name: string) {
-  const res = await fetch(`${import.meta.env.BASE_URL}maps/${name}`)
-  if (!res.ok) throw new Error(`${name}: ${res.status}`)
-  return createImageBitmap(await res.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+async function bitmap(name: string): Promise<ImageBitmap | HTMLImageElement> {
+  const url = `${import.meta.env.BASE_URL}maps/${name}`
+  try {
+    const res = await fetch(url)
+    if (!res.ok) throw new Error(`${name}: ${res.status}`)
+    return await createImageBitmap(await res.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+  } catch {
+    // Some mobile browsers refuse the options above or the request itself; a plain image still works
+    const img = new Image()
+    img.src = url
+    await img.decode()
+    return img
+  }
 }
 
-function pixelsOf(bm: ImageBitmap) {
+function pixelsOf(bm: ImageBitmap | HTMLImageElement) {
   const c = document.createElement('canvas')
   c.width = bm.width
   c.height = bm.height
@@ -72,8 +83,15 @@ function group(values: Uint8Array): Map<number, Int32Array> {
   return out
 }
 
+/** Falls back to a smaller plate when a device cannot handle the larger one. */
 function loadAtlas(view: AtlasView, size: Size): Promise<Atlas> {
-  const key = `${view}-${resolveSize(size)}`
+  const first = resolveSize(size)
+  const sizes = ['xl', 'lg', 'sm']
+  return sizes.slice(sizes.indexOf(first) + 1).reduce((p, s) => p.catch(() => loadPlate(view, s)), loadPlate(view, first))
+}
+
+function loadPlate(view: AtlasView, size: string): Promise<Atlas> {
+  const key = `${view}-${size}`
   let p = cache.get(key)
   if (!p) {
     p = Promise.all([bitmap(`${key}.webp`), bitmap(`${key}-id.png`)]).then(([img, ids]) => {
