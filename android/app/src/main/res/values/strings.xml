@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">MuscleDex</string>
     <string name="title_activity_main">MuscleDex</string>
-    <string name="package_name">com.kasatlasi.app</string>
-    <string name="custom_url_scheme">com.kasatlasi.app</string>
+    <string name="package_name">com.gridfoxstudio.muscledex</string>
+    <string name="custom_url_scheme">com.gridfoxstudio.muscledex</string>
 </resources>

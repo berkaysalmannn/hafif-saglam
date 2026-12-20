@@ -1,4 +1,4 @@
-package com.kasatlasi.app;
+package com.gridfoxstudio.muscledex;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

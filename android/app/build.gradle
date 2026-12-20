@@ -7,11 +7,16 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// Upload key details, kept out of git (see docs/ANDROID.md). Without the file the release bundle is unsigned.
+def keyFile = rootProject.file("keystore.properties")
+def keyProps = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+
 android {
-    namespace = "com.kasatlasi.app"
+    namespace = "com.gridfoxstudio.muscledex"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.kasatlasi.app"
+        applicationId "com.gridfoxstudio.muscledex"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 13
         versionName "1.7.0"
@@ -22,8 +27,19 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile file(keyProps.getProperty("storeFile"))
+                storePassword keyProps.getProperty("storePassword")
+                keyAlias keyProps.getProperty("keyAlias")
+                keyPassword keyProps.getProperty("keyPassword")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (keyFile.exists()) signingConfig signingConfigs.release
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

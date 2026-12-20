@@ -28,36 +28,19 @@ before each release; the requirement usually rises every August.
 
 ## Before the first upload
 
-The application id `com.kasatlasi.app` can never change after the first Play upload. To change it, edit
+The application id `com.gridfoxstudio.muscledex` can never change after the first Play upload. To change it, edit
 `appId` in `capacitor.config.ts`, then `namespace` and `applicationId` in `android/app/build.gradle`,
 `package_name` and `custom_url_scheme` in `strings.xml`, and the package of `MainActivity.java`.
 
 ## Signed bundle (AAB)
 
-1. Create an upload key **outside the repository** and back it up:
-
-   ```sh
-   keytool -genkeypair -v -keystore ~/keys/kas-atlasi-upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
-   ```
-
+1. Create an upload key **outside the repository** and back it up. Put its details in `android/keystore.properties`
+   (git-ignored): `storeFile`, `storePassword`, `keyAlias`, `keyPassword`.
 2. Raise `versionCode` (by at least 1, every upload) and `versionName` in `android/app/build.gradle`.
-3. Build the bundle:
+3. Run `npm run android:sync`, then `./gradlew bundleRelease` in `android/`. Without `keystore.properties` the bundle is unsigned.
+4. Upload `app/build/outputs/bundle/release/app-release.aab` in Play Console. Texts, answers and images are in `store/`.
 
-   ```sh
-   npm run android:sync
-   cd android
-   ./gradlew bundleRelease
-   ```
-
-4. Sign it. `jarsigner` asks for the password, so it never lands in a file:
-
-   ```sh
-   jarsigner -keystore ~/keys/kas-atlasi-upload.jks app/build/outputs/bundle/release/app-release.aab upload
-   ```
-
-5. In Play Console, create the app, turn on Play App Signing and upload the AAB to internal testing first.
-
-Never commit a keystore or its password. `*.jks` and `*.keystore` are in `.gitignore`.
+Never commit a keystore or its password. `*.jks`, `*.keystore` and `keystore.properties` are in `.gitignore`.
 
 ## Icons and splash
 
