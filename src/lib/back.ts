@@ -26,7 +26,11 @@ export function goBack() {
  */
 export function startWebBack() {
   const arm = () => {
-    if (canGoBack() && !history.state?.kas) history.pushState({ kas: true }, '')
+    try {
+      if (canGoBack() && !history.state?.kas) history.pushState({ kas: true }, '')
+    } catch {
+      // File viewers on phones can forbid history; the app works without it
+    }
   }
   window.addEventListener('popstate', () => {
     if (canGoBack()) goBack()

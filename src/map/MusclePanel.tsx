@@ -24,7 +24,7 @@ export default function MusclePanel({ id, onClose }: { id: string; onClose: () =
   const muscle = MUSCLE_BY_ID[id]
 
   return (
-    <section className="flex h-full flex-col" aria-labelledby="muscle-title">
+    <section className="flex min-h-0 flex-1 flex-col" aria-labelledby="muscle-title">
       <header className="flex items-start gap-3 px-5 pt-4 pb-3">
         <div className="min-w-0 flex-1">
           <p className="text-sm text-muted">{t(`groups.${muscle.group}`)}</p>
@@ -42,7 +42,7 @@ export default function MusclePanel({ id, onClose }: { id: string; onClose: () =
       </header>
 
       {equipment.length > 1 && (
-        <div className="flex gap-2 no-bar overflow-x-auto px-5 pb-3" role="group" aria-label={t('panel.equipment')}>
+        <div className="flex shrink-0 gap-2 no-bar overflow-x-auto px-5 pb-3" role="group" aria-label={t('panel.equipment')}>
           {[null, ...equipment].map((e) => (
             <button
               key={e ?? 'all'}
@@ -58,7 +58,7 @@ export default function MusclePanel({ id, onClose }: { id: string; onClose: () =
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto px-5 pb-6">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6">
         <p className="mb-2 text-sm text-muted">{t('panel.worksThis')}</p>
         {SECTIONS.map((level) => {
           const rows = list.filter((e) => muscleLevel(e.m[id]) === level)

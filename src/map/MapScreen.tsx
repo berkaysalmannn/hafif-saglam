@@ -55,7 +55,7 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
     <div className="relative flex h-full min-h-0 flex-col lg:flex-row">
       <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
         <div
-          className="atlas-flip-stage absolute inset-0 grid place-items-center px-4 pt-[6.75rem] pb-[5.5rem] [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24"
+          className="atlas-flip-stage touch-pan-y absolute inset-0 grid place-items-center px-4 pt-[6.75rem] pb-[5.5rem] [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24"
           onPointerDown={(e) => {
             swipe.current = { x: e.clientX, y: e.clientY }
             setDragged(false)
@@ -164,7 +164,7 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
           className="sheet-enter absolute inset-x-0 bottom-0 z-10 flex max-h-[56%] flex-col rounded-t-[var(--radius-m)] border-t border-line bg-surface shadow-[var(--shadow)] lg:static lg:max-h-none lg:w-[400px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-l lg:shadow-none"
         >
           <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line lg:hidden" aria-hidden />
-          <div key={selected} className="panel-content-enter h-full min-h-0 flex-1">
+          <div key={selected} className="panel-content-enter flex min-h-0 flex-1 flex-col">
             <MusclePanel id={selected} onClose={() => select(null)} />
           </div>
         </aside>

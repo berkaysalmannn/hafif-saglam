@@ -90,6 +90,11 @@ body,
   height: 100%;
 }
 
+/* Follows the phone browser's own bars as they come and go */
+#root {
+  height: 100dvh;
+}
+
 body {
   margin: 0;
   background: var(--bg);
