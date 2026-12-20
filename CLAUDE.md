@@ -1,4 +1,4 @@
-# Hafif Sağlam
+# MuscleDex
 3D kas haritalı egzersiz ve antrenman programı uygulaması. Web (GitHub Pages) + Android (Capacitor). Sunucu yok, çevrimdışı çalışır.
 Kullanıcıyla Türkçe konuş. Kod, commit ve README İngilizce.
 

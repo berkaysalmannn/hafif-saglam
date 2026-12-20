@@ -16,7 +16,7 @@ async function shareFile(name: string, data: string) {
 
 /** Saves programs, and workouts for a full backup, as a JSON file that readBackup() can load again. */
 export function downloadPrograms(programs: Program[], fileName: string, workouts?: Workout[]) {
-  const name = `${fileName.replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-+|-+$/g, '') || 'hafif-saglam'}.json`
+  const name = `${fileName.replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-+|-+$/g, '') || 'muscledex'}.json`
   const data = JSON.stringify({ app: 'kas-atlasi', version: SCHEMA_VERSION, programs, workouts }, null, 2)
   if (isNative) {
     void shareFile(name, data)

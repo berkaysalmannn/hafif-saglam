@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Hafif Sağlam",
+    "name": "MuscleDex",
     "loading": "Chargement du modèle du corps"
   },
   "welcome": {
@@ -150,7 +150,7 @@
     "import": "Importer",
     "imported_one": "{{count}} programme chargé.",
     "imported_other": "{{count}} programmes chargés.",
-    "importFailed": "Impossible de lire ce fichier. Choisis un fichier JSON exporté depuis Hafif Sağlam.",
+    "importFailed": "Impossible de lire ce fichier. Choisis un fichier JSON exporté depuis MuscleDex.",
     "days": "Jours de la semaine",
     "dayName": "Nom du jour, par exemple Jour de poussée",
     "restDay": "Repos",

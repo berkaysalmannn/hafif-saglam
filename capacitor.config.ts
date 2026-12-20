@@ -3,7 +3,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 const config: CapacitorConfig = {
   // The Play Store ties an app to this id for good. Change it only before the first upload.
   appId: 'com.kasatlasi.app',
-  appName: 'Hafif Sağlam',
+  appName: 'MuscleDex',
   webDir: 'dist',
   backgroundColor: '#08090a',
   plugins: {

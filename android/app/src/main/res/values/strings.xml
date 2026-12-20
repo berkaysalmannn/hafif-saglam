@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Hafif Sağlam</string>
-    <string name="title_activity_main">Hafif Sağlam</string>
+    <string name="app_name">MuscleDex</string>
+    <string name="title_activity_main">MuscleDex</string>
     <string name="package_name">com.kasatlasi.app</string>
     <string name="custom_url_scheme">com.kasatlasi.app</string>
 </resources>

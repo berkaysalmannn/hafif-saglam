@@ -56,8 +56,8 @@ export default defineConfig({
       },
       manifest: {
         id: './',
-        name: 'Hafif Sağlam',
-        short_name: 'Hafif Sağlam',
+        name: 'MuscleDex: Gym Workout Plan',
+        short_name: 'MuscleDex',
         description: 'Muscle map, 300+ exercises and a weekly training plan. Works offline.',
         display: 'standalone',
         start_url: './',

@@ -1,4 +1,4 @@
-# Hafif Sağlam
+# MuscleDex: Gym Workout Plan
 
 A muscle map, 355 exercises and a weekly training plan. Runs in the browser and on Android, works offline, no account and no server.
 
