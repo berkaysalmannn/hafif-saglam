@@ -1,4 +1,16 @@
 @import 'tailwindcss';
+
+/* Muscle panel beside the body: on wide screens, and on phones held sideways */
+@custom-variant beside {
+  @media (min-width: 1024px), (max-height: 500px) and (orientation: landscape) {
+    @slot;
+  }
+}
+@custom-variant below {
+  @media (max-width: 1023.9px) and (min-height: 500.1px), (max-width: 1023.9px) and (orientation: portrait) {
+    @slot;
+  }
+}
 @import '@fontsource-variable/archivo/wdth.css';
 
 /* Muscle colours live here and only here. Never reuse them for anything else. */
@@ -148,7 +160,7 @@ button {
   will-change: transform, opacity;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (max-height: 500px) and (orientation: landscape) {
   .sheet-enter {
     animation: panel-in-right 300ms var(--ease) both;
   }

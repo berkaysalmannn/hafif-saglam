@@ -52,10 +52,10 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
   }
 
   return (
-    <div className="relative flex h-full min-h-0 flex-col lg:flex-row">
+    <div className="relative flex h-full min-h-0 flex-col beside:flex-row">
       <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
         <div
-          className="atlas-flip-stage touch-pan-y absolute inset-0 grid place-items-center px-4 pt-[6.75rem] pb-[5.5rem] [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24"
+          className="atlas-flip-stage touch-pan-y absolute inset-0 grid place-items-center px-4 pt-[6.75rem] pb-[5.5rem] [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24 [@media(max-height:500px)]:pt-3 [@media(max-height:500px)]:pb-3"
           onPointerDown={(e) => {
             swipe.current = { x: e.clientX, y: e.clientY }
             setDragged(false)
@@ -74,10 +74,11 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
             if (dragged) e.stopPropagation()
           }}
         >
-          {/* Mobile sheet offset uses GPU transform only (60 fps on phones). */}
+          {/* The whole body stays above the sheet, so a chosen calf is as visible as a chosen chest.
+              Mobile sheet offset uses GPU transform only (60 fps on phones). */}
           <div
             className={`relative transition-transform duration-300 ease-[var(--ease)] will-change-transform ${
-              selected ? 'max-lg:-translate-y-[26%] max-lg:scale-[0.68]' : ''
+              selected ? 'below:-translate-y-[39%] below:scale-[0.55] [@media(min-height:1000px)]:below:-translate-y-[35%] [@media(max-height:700px)]:below:-translate-y-[51%]' : ''
             }`}
             style={{ height: 'min(100cqh, 200cqw)', aspectRatio: '1 / 2' }}
           >
@@ -111,7 +112,7 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-4 sm:p-6">
-          <div className={`max-w-[16rem] transition-opacity duration-200 ${selected ? 'max-lg:pointer-events-none max-lg:opacity-0' : 'opacity-100'}`}>
+          <div className={`max-w-[16rem] transition-opacity duration-200 ${selected ? 'below:pointer-events-none below:opacity-0 [@media(max-height:500px)]:opacity-0' : 'opacity-100'}`}>
             <h1 className="display flex items-center gap-2 text-[2.125rem] whitespace-nowrap text-ink sm:text-[3.25rem]">
               <Logo className="size-9 shrink-0 sm:size-12" />
               {t('app.name')}
@@ -123,11 +124,11 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
             onClick={() => dialog.current?.showModal()}
           >
             <Icon name="list" className="size-5" />
-            <span className="hidden sm:inline">{t('map.allMuscles')}</span>
+            <span className="hidden sm:inline [@media(max-height:500px)]:hidden">{t('map.allMuscles')}</span>
           </button>
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 sm:items-start sm:p-6">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center [@media(max-height:500px)]:items-start gap-3 p-4 sm:items-start sm:p-6">
           <div className="pointer-events-auto flex items-center gap-2">
             <div className="flex rounded-full border border-line bg-surface p-1 shadow-[var(--shadow)]" role="group" aria-label={t('map.side')}>
               {VIEWS.map((v) => (
@@ -161,9 +162,9 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
 
       {selected && (
         <aside
-          className="sheet-enter absolute inset-x-0 bottom-0 z-10 flex max-h-[56%] flex-col rounded-t-[var(--radius-m)] border-t border-line bg-surface shadow-[var(--shadow)] lg:static lg:max-h-none lg:w-[400px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-l lg:shadow-none"
+          className="sheet-enter absolute inset-x-0 bottom-0 z-10 flex max-h-[56%] flex-col rounded-t-[var(--radius-m)] border-t border-line bg-surface shadow-[var(--shadow)] beside:static beside:max-h-none beside:w-[min(400px,50%)] beside:shrink-0 beside:rounded-none beside:border-t-0 beside:border-l beside:shadow-none [@media(max-height:700px)]:below:max-h-[60%]"
         >
-          <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line lg:hidden" aria-hidden />
+          <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-line beside:hidden" aria-hidden />
           <div key={selected} className="panel-content-enter flex min-h-0 flex-1 flex-col">
             <MusclePanel id={selected} onClose={() => select(null)} />
           </div>

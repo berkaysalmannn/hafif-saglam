@@ -10,11 +10,12 @@ const HANDS = {
   'back-l': { band: [[347, 2097], [517, 2063]], own: (x) => x < 540 },
   'back-r': { band: [[1508, 2058], [1655, 2093]], own: (x) => x > 1437 },
 }
-// The palm whose thumb lies closest to the hand, mirrored: the other one would need too much bending
+// The hands whose thumb lies closest to the palm, mirrored: the other two would need too much bending
+HANDS['mirrorb-l'] = { band: [[W - 1 - 1655, 2093], [W - 1 - 1508, 2058]], own: (x, y) => HANDS['back-r'].own(W - 1 - x, y) }
 HANDS['mirror-l'] = { band: [[W - 1 - 1657, 2100], [W - 1 - 1510, 2065]], own: (x, y) => HANDS['front-r'].own(W - 1 - x, y) }
 // [target, source, turn in degrees (clockwise), size]
-const MOVES = [['front-l', 'back-r', 14, 1.07], ['front-r', 'back-l', -25, 0.97], ['back-l', 'front-r', 14, 1.07], ['back-r', 'mirror-l', -9, 1]]
-const BEND = 170
+const MOVES = [['front-l', 'back-r', 8, 1.05], ['front-r', 'mirrorb-l', -5, 1], ['back-l', 'front-r', 8, 1.05], ['back-r', 'mirror-l', -5, 1]]
+const BEND = 230
 
 const smooth = (k) => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k) }
 const cubic = (a, b, c, d, t) => b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)))
@@ -34,11 +35,17 @@ const flip = (b, k) => {
   return o
 }
 src.mirror = { art: flip(src.front.art, 1), shape: flip(src.front.shape, 1), id: flip(src.front.id, n) }
+src.mirrorb = { art: flip(src.back.art, 1), shape: flip(src.back.shape, 1), id: flip(src.back.id, n) }
 // A source hand alone: nothing above the band, no leg
 const alone = (name) => {
-  const h = HANDS[name], s = src[name.split('-')[0]], shape = Buffer.alloc(W * H)
+  const h = HANDS[name], s = src[name.split('-')[0]], shape = Buffer.alloc(W * H), art = Buffer.from(s.art)
   for (let y = 1990; y < BOTTOM; y++) for (let x = 0; x < W; x++) if (h.own(x, y) && below(h.cut ?? h.band, x, y) > 1) shape[y * W + x] = s.shape[y * W + x]
-  if (name === 'back-r') for (let y = 2070; y < 2300; y++) for (let x = 1506; x < 1545; x++) shape[y * W + x] = 255 // torn edge
+  if (name === 'back-r' || name === 'mirrorb-l') for (let y = 2070; y < 2300; y++) for (let x = 1506; x < 1545; x++) {
+    const i = y * W + (name === 'back-r' ? x : W - 1 - x), from = 1506 + 32 * (1 - smooth((y - 2060) / 110))
+    if (x < from || shape[i] > 200) continue
+    art[i] = 26 + 30 * smooth((x - from) / 16) // torn edge: a calm, shaded rim
+    shape[i] = 255 * smooth((x - from + 1) / 3)
+  }
   // Little finger that touched the thigh: round its tip
   const tip = { 'front-r': 1480, 'mirror-l': W - 1 - 1480 }[name]
   if (tip) for (let y = 2335; y < 2440; y++) for (let k = 0; k < 60; k++) {
@@ -58,7 +65,7 @@ const alone = (name) => {
   const keep = new Uint8Array(W * H)
   for (const i of best) for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) keep[i + y * W + x] = 1
   for (let i = 0; i < W * H; i++) if (!keep[i]) shape[i] = 0
-  return { art: s.art, id: s.id, shape }
+  return { art, id: s.id, shape }
 }
 const sample = (b, x, y) => {
   const x0 = Math.floor(x), y0 = Math.floor(y), tx = x - x0, ty = y - y0
@@ -85,9 +92,10 @@ for (const [to, from, deg, size] of MOVES) {
     const qx = x - Mt[0], qy = y - Mt[1]
     const a = (qx * ax[1] - qy * ax[0]) / det, b = (bt[0] * qy - bt[1] * qx) / det
     if (b < -6) continue
-    const hx = (c * qx + e * qy) / size, hy = (-e * qx + c * qy) / size // plain turn
+    const hx0 = (c * qx + e * qy) / size, hy = (-e * qx + c * qy) / size // plain turn
+    const close = 1 - 0.14 * smooth((b - 60) / 330) // relaxed fingers lie closer together
     const wx = a * bf[0], wy = a * bf[1] + b / size // along the band
-    const t = smooth(b / BEND)
+    const hx = hx0 / close, t = smooth(b / BEND)
     const X = Mf[0] + wx * (1 - t) + hx * t, Y = Mf[1] + wy * (1 - t) + hy * t
     if (X < 2 || X > W - 4 || Y < 1990 || Y > BOTTOM) continue
     const k = sample(s.shape, X, Y) / 255, i = y * W + x

@@ -182,6 +182,8 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
   const [atlas, setAtlas] = useState<Atlas | null>(null)
   const [failed, setFailed] = useState(false)
   const [hover, setHover] = useState(0)
+  /** The highlight comes from a finger: it has to show around the fingertip, so it is stronger than a mouse hover. */
+  const [pressed, setPressed] = useState(false)
   const [hasGlow, setHasGlow] = useState(false)
   const [width, setWidth] = useState(0)
 
@@ -232,14 +234,15 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
     }
     if (hover && onSelect) {
       const idx = atlas.pixels.get(hover)
-      if (idx) tint(img.data, img.data.slice(), idx, rgb(cssVar('--accent')), 0.35)
+      if (idx && pressed) tint(img.data, atlas.base, idx, colorOf('high'), 0.8)
+      else if (idx) tint(img.data, img.data.slice(), idx, rgb(cssVar('--accent')), 0.35)
     }
     const full = document.createElement('canvas')
     full.width = atlas.w
     full.height = atlas.h
     full.getContext('2d')!.putImageData(img, 0, 0)
     drawSmooth(el, full, width)
-  }, [atlas, resolved, hover, onSelect, theme, width])
+  }, [atlas, resolved, hover, pressed, onSelect, theme, width])
 
   // Draw a static pixel-accurate glow silhouette for the selected muscle once on selection;
   // CSS animates only opacity + transform on this overlay canvas for 60 fps on phones.
@@ -331,15 +334,24 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
               }
             : undefined
         }
+        onPointerDown={
+          onSelect
+            ? (e) => {
+                setPressed(e.pointerType !== 'mouse')
+                setHover(idAt(e))
+              }
+            : undefined
+        }
         onPointerMove={
           onSelect
             ? (e) => {
-                if (e.pointerType !== 'mouse') return
                 const v = idAt(e)
                 if (v !== hover) setHover(v)
               }
             : undefined
         }
+        onPointerUp={onSelect ? (e) => e.pointerType !== 'mouse' && setHover(0) : undefined}
+        onPointerCancel={onSelect ? () => setHover(0) : undefined}
         onPointerLeave={onSelect ? () => setHover(0) : undefined}
       />
       <canvas

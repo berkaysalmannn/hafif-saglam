@@ -30,3 +30,5 @@ Saving from `render.html` overwrites the painted plates; copy its `*-xl*` output
    the legs under the trunk. `export.mjs` uses the latest stage it finds.
 7. `balance.mjs` sets the proportions (narrower trunk, bigger legs) and `hands-turn.mjs` turns the hands to a relaxed stance.
    Both move art, outline and muscle ids together.
+8. `physique.mjs` gives the V shape (shoulders, lats, waist) and mirrors the six-pack. `export.mjs` softens the contour lines
+   and evens out the light.

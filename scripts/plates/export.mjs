@@ -17,6 +17,21 @@ async function tone(g, shape, sigma) {
   const [a, b] = await Promise.all([soft(Buffer.from(g.map((k, i) => (k * shape[i]) / 255))), soft(shape)])
   return Float32Array.from(a, (k, i) => (255 * k) / Math.max(24, b[i]))
 }
+const HEAD = 590 // rows above the neck keep their drawing: eyes and brows need their black
+/** Contour lines between muscles: thinner, and dark grey instead of black. The outer outline stays crisp. */
+async function calmLines(art, shape) {
+  const near = await tone(art, shape, 26)
+  const inside = await sharp(shape, { raw: { width: W, height: H, channels: 1 } }).blur(7).toColourspace('b-w').raw().toBuffer()
+  const ring = []
+  for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) if (Math.hypot(x, y) > 3 && Math.hypot(x, y) <= 4.2) ring.push(y * W + x)
+  return art.map((k, i) => {
+    if (k > 110 || inside[i] < 200 || i < HEAD * W) return k
+    let m = k
+    for (const r of ring) { const q = art[i + r]; if (q > m) m = q }
+    const w = smooth((inside[i] - 200) / 50) * smooth((110 - k) / 60)
+    return k + w * (Math.max(k, 0.42 * near[i], 0.62 * m) - k)
+  })
+}
 /** Evens out the light over the body and lays a soft white sheen on the swell of each muscle. */
 async function light(art, shape) {
   const g = art.map((k) => curve[k]), area = await tone(g, shape, 170), swell = await tone(g, shape, 22)
@@ -28,11 +43,11 @@ async function light(art, shape) {
   })
 }
 for (const v of ['front', 'back']) {
-  // The latest stage wins: 5 = hands-turn.mjs, 4 = balance.mjs, 3 = legs.mjs, 2 = layer2.mjs, else compose.mjs
-  const two = [5, 4, 3, 2].find((n) => fs.existsSync(`${A}/${v}-comp${n}.png`)) ?? ''
+  // The latest stage wins: 6 = physique.mjs, 5 = hands-turn.mjs, 4 = balance.mjs, 3 = legs.mjs, 2 = layer2.mjs, else compose.mjs
+  const two = [6, 5, 4, 3, 2].find((n) => fs.existsSync(`${A}/${v}-comp${n}.png`)) ?? ''
   const art = await sharp(`${A}/${v}-comp${two}.png`).greyscale().raw().toBuffer()
   const shape = await sharp(two ? `${A}/${v}-shape${two}.png` : `${A}/${v}-base.png`).extractChannel(two ? 0 : 3).raw().toBuffer()
-  const lit = await light(art, shape)
+  const lit = await light(await calmLines(art, shape), shape)
   const out = Buffer.alloc(W * H * 4)
   for (let i = 0; i < W * H; i++) {
     const g = lit[i], o = i * 4
