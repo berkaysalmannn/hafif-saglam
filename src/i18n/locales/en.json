@@ -197,8 +197,7 @@
     "dayCount_other": "{{count}} days",
     "planned": "Planned",
     "last7": "Done in the last 7 days",
-    "noneLast7": "No workouts logged in the last 7 days.",
-    "howCounted": "How is this counted?"
+    "noneLast7": "No workouts logged in the last 7 days."
   },
   "volume": {
     "high": "10+ effective sets, 2+ days",
@@ -286,12 +285,5 @@
     "pause": "Pause the {{name}} video",
     "filter": "With video",
     "note": "Computer-made demonstration of one repetition. Follow the written steps for the details."
-  },
-  "count": {
-    "share": "A set counts 1 for a main target and half for a muscle that assists. Light work is not counted.",
-    "failure": "Sets near failure are worth more: RIR 0-2 counts fully or almost fully, RIR 3 counts 85 percent, RIR 5 or more counts half.",
-    "spread": "After 11 sets for a muscle on one day, further sets count half. That is why splitting them over two or three days works better.",
-    "goal": "Red needs at least 10 effective sets a week, on at least 2 different days.",
-    "source": "Based on research into set counting, closeness to failure and frequency (Pelland, Robinson, Remmert, Schoenfeld). It is still an estimate, not a measurement."
   }
 }

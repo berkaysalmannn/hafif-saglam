@@ -197,8 +197,7 @@
     "dayCount_other": "{{count}} dias",
     "planned": "Planejado",
     "last7": "Feito nos últimos 7 dias",
-    "noneLast7": "Nenhum treino nos últimos 7 dias.",
-    "howCounted": "Como é calculado?"
+    "noneLast7": "Nenhum treino nos últimos 7 dias."
   },
   "volume": {
     "high": "10+ séries efetivas, 2+ dias",
@@ -286,12 +285,5 @@
     "pause": "Pausar o vídeo de {{name}}",
     "filter": "Com vídeo",
     "note": "Demonstração de uma repetição feita por computador. Siga os passos escritos para os detalhes."
-  },
-  "count": {
-    "share": "Uma série conta 1 para o músculo principal e meia para o que ajuda. Trabalho leve não conta.",
-    "failure": "Séries perto da falha valem mais: RIR 0-2 conta inteira ou quase, RIR 3 conta 85 por cento e RIR 5 ou mais, metade.",
-    "spread": "Depois de 11 séries de um músculo no mesmo dia, as seguintes contam metade. Por isso é melhor dividir em dois ou três dias.",
-    "goal": "O vermelho pede pelo menos 10 séries efetivas por semana, em no mínimo 2 dias diferentes.",
-    "source": "Baseado em estudos sobre contagem de séries, proximidade da falha e frequência (Pelland, Robinson, Remmert, Schoenfeld). Ainda é uma estimativa, não uma medição."
   }
 }

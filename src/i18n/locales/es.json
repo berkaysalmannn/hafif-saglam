@@ -197,8 +197,7 @@
     "dayCount_other": "{{count}} días",
     "planned": "Planificado",
     "last7": "Hecho en los últimos 7 días",
-    "noneLast7": "No hay entrenamientos en los últimos 7 días.",
-    "howCounted": "¿Cómo se calcula?"
+    "noneLast7": "No hay entrenamientos en los últimos 7 días."
   },
   "volume": {
     "high": "10+ series efectivas, 2+ días",
@@ -286,12 +285,5 @@
     "pause": "Pausar el vídeo de {{name}}",
     "filter": "Con vídeo",
     "note": "Demostración de una repetición creada por ordenador. Sigue los pasos escritos para los detalles."
-  },
-  "count": {
-    "share": "Una serie cuenta 1 para el músculo principal y media para el que ayuda. El trabajo ligero no cuenta.",
-    "failure": "Las series cercanas al fallo valen más: RIR 0-2 cuenta entera o casi, RIR 3 cuenta el 85 por ciento y RIR 5 o más, la mitad.",
-    "spread": "A partir de 11 series de un músculo en un día, las siguientes cuentan la mitad. Por eso conviene repartirlas en dos o tres días.",
-    "goal": "El rojo pide al menos 10 series efectivas por semana, en 2 días distintos como mínimo.",
-    "source": "Se basa en estudios sobre conteo de series, cercanía al fallo y frecuencia (Pelland, Robinson, Remmert, Schoenfeld). Aun así es una estimación, no una medición."
   }
 }

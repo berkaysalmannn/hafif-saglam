@@ -197,8 +197,7 @@
     "dayCount_other": "{{count}} jours",
     "planned": "Prévu",
     "last7": "Fait ces 7 derniers jours",
-    "noneLast7": "Aucune séance ces 7 derniers jours.",
-    "howCounted": "Comment est-ce calculé ?"
+    "noneLast7": "Aucune séance ces 7 derniers jours."
   },
   "volume": {
     "high": "10+ séries efficaces, 2+ jours",
@@ -286,12 +285,5 @@
     "pause": "Mettre en pause la vidéo de {{name}}",
     "filter": "Avec vidéo",
     "note": "Démonstration d'une répétition créée par ordinateur. Suivez les étapes écrites pour les détails."
-  },
-  "count": {
-    "share": "Une série compte 1 pour le muscle principal et une demie pour un muscle qui aide. Le travail léger ne compte pas.",
-    "failure": "Les séries proches de l'échec valent plus : RIR 0-2 compte en entier ou presque, RIR 3 à 85 pour cent, RIR 5 et plus pour moitié.",
-    "spread": "Au-delà de 11 séries d'un muscle le même jour, les suivantes comptent pour moitié. Mieux vaut donc les répartir sur deux ou trois jours.",
-    "goal": "Le rouge demande au moins 10 séries efficaces par semaine, sur au moins 2 jours différents.",
-    "source": "Fondé sur des études sur le comptage des séries, la proximité de l'échec et la fréquence (Pelland, Robinson, Remmert, Schoenfeld). Cela reste une estimation, pas une mesure."
   }
 }

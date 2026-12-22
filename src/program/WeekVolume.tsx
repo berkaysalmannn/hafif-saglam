@@ -90,14 +90,6 @@ export default function WeekVolume({ program }: { program: Program }) {
           )}
         </>
       )}
-      <details className="group mt-2">
-        <summary className="tap flex cursor-pointer items-center font-medium text-accent">{t('prog.howCounted')}</summary>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm text-muted">
-          {(['share', 'failure', 'spread', 'goal', 'source'] as const).map((k) => (
-            <li key={k}>{t(`count.${k}`)}</li>
-          ))}
-        </ul>
-      </details>
     </section>
   )
 }

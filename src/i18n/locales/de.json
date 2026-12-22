@@ -197,8 +197,7 @@
     "dayCount_other": "{{count}} Tage",
     "planned": "Geplant",
     "last7": "Letzte 7 Tage",
-    "noneLast7": "Kein Training in den letzten 7 Tagen.",
-    "howCounted": "Wie wird gezählt?"
+    "noneLast7": "Kein Training in den letzten 7 Tagen."
   },
   "volume": {
     "high": "10+ effektive Sätze, 2+ Tage",
@@ -286,12 +285,5 @@
     "pause": "Video zu {{name}} anhalten",
     "filter": "Mit Video",
     "note": "Am Computer erstellte Vorführung einer Wiederholung. Einzelheiten stehen in den Schritten."
-  },
-  "count": {
-    "share": "Ein Satz zählt 1 für den Hauptmuskel und halb für einen helfenden Muskel. Leichte Arbeit zählt nicht.",
-    "failure": "Sätze nahe am Versagen sind mehr wert: RIR 0-2 zählt voll oder fast voll, RIR 3 zu 85 Prozent, RIR 5 und mehr halb.",
-    "spread": "Ab 11 Sätzen für einen Muskel an einem Tag zählen weitere nur halb. Darum ist es besser, sie auf zwei oder drei Tage zu verteilen.",
-    "goal": "Rot braucht mindestens 10 effektive Sätze pro Woche an mindestens 2 Tagen.",
-    "source": "Beruht auf Studien zu Satzzählung, Nähe zum Versagen und Häufigkeit (Pelland, Robinson, Remmert, Schoenfeld). Es bleibt eine Schätzung, keine Messung."
   }
 }

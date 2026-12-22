@@ -197,8 +197,7 @@
     "dayCount_other": "{{count}} gün",
     "planned": "Programdaki",
     "last7": "Son 7 günde yapılan",
-    "noneLast7": "Son 7 günde kayıtlı antrenman yok.",
-    "howCounted": "Nasıl hesaplanıyor?"
+    "noneLast7": "Son 7 günde kayıtlı antrenman yok."
   },
   "volume": {
     "high": "10+ etkili set, 2+ gün",
@@ -286,12 +285,5 @@
     "pause": "{{name}} videosunu durdur",
     "filter": "Videolu hareketler",
     "note": "Bilgisayarla hazırlanmış bir tekrarlık gösterim. Ayrıntılar için yazılı adımlara bak."
-  },
-  "count": {
-    "share": "Bir set, ana hedef kas için 1, yardımcı kas için yarım sayılır. Az çalışan kaslar sayılmaz.",
-    "failure": "Tükenişe yakın setler daha değerlidir: RIR 0-2 tam ya da tama yakın, RIR 3 yüzde 85, RIR 5 ve üstü yarım sayılır.",
-    "spread": "Bir kas için aynı gün 11 setten sonrası yarım sayılır. Bu yüzden setleri iki ya da üç güne bölmek daha verimlidir.",
-    "goal": "Kırmızı için haftada en az 10 etkili set ve en az 2 ayrı gün gerekir.",
-    "source": "Set sayımı, tükenişe yakınlık ve sıklık araştırmalarına dayanır (Pelland, Robinson, Remmert, Schoenfeld). Yine de bir tahmindir, ölçüm değildir."
   }
 }
