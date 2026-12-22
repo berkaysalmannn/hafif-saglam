@@ -1,7 +1,7 @@
 # MuscleDex store listing
 
 Package `com.gridfoxstudio.muscledex`. Category: Health & Fitness. Free, no ads, no in-app purchases.
-Privacy policy: https://berkaysalmannn.github.io/hafif-saglam/privacy.html
+Privacy policy: https://berkaysalmannn.github.io/muscledex/privacy.html
 
 ## English (en-US)
 

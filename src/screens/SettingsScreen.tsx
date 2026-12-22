@@ -73,7 +73,7 @@ export default function SettingsScreen() {
           <p className="display text-[1.75rem]">{t('app.name')}</p>
         </div>
         <a
-          href="https://berkaysalmannn.github.io/hafif-saglam/privacy.html"
+          href="https://berkaysalmannn.github.io/muscledex/privacy.html"
           target="_blank"
           rel="noopener noreferrer"
           className="mb-4 inline-flex min-h-12 items-center text-accent underline underline-offset-4"
