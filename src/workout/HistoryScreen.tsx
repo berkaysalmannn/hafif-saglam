@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Confirm } from '../components/Dialog'
 import Icon from '../components/Icon'
+import { exportHistory } from '../lib/exportPdf'
 import { EXERCISE_BY_ID } from '../lib/data'
 import { exerciseName } from '../lib/exercises'
 import { weightText } from '../lib/weight'
@@ -61,6 +62,8 @@ export default function HistoryScreen() {
   const setView = useUi((s) => s.setProgramView)
   const openWorkout = useUi((s) => s.openWorkout)
   const [deleting, setDeleting] = useState<Workout | null>(null)
+  const unit = useSettings((s) => s.unit)
+  const [failed, setFailed] = useState(false)
   const [shown, setShown] = useState(PAGE)
   return (
     <div className="h-full overflow-y-auto">
@@ -81,6 +84,20 @@ export default function HistoryScreen() {
             {t('log.startEmpty')}
           </button>
         )}
+        {history.length > 0 && (
+          <button
+            className="tap mt-2 -ml-3 block rounded-full px-3 font-medium text-accent"
+            onClick={() => {
+              setFailed(false)
+              exportHistory(history, unit).catch(() => setFailed(true))
+            }}
+          >
+            {t('log.exportPdf')}
+          </button>
+        )}
+        <p role="status" className={failed ? 'text-muted' : 'sr-only'}>
+          {failed && t('prog.exportFailed')}
+        </p>
         {history.length === 0 ? (
           <p className="mt-6 text-muted">{t('log.none')}</p>
         ) : (

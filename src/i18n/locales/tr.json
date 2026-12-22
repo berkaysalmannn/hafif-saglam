@@ -101,7 +101,10 @@
     "logsLoaded_one": "{{count}} antrenman yüklendi.",
     "logsLoaded_other": "{{count}} antrenman yüklendi.",
     "restoreLogs_one": "Yedekte {{count}} antrenman da var, şu anki geçmişinin yerine konacak.",
-    "restoreLogs_other": "Yedekte {{count}} antrenman da var, şu anki geçmişinin yerine konacak."
+    "restoreLogs_other": "Yedekte {{count}} antrenman da var, şu anki geçmişinin yerine konacak.",
+    "backupNote": "Yedek dosyası programlarını, antrenman geçmişini ve ayarlarını içerir. Telefon değiştirmeden önce yedekle ve dosyayı Drive gibi güvenli bir yere kaydet.",
+    "lastBackup": "Son yedek: {{date}}",
+    "noBackup": "Henüz yedek almadın."
   },
   "ex": {
     "title": "Egzersizler",
@@ -147,11 +150,11 @@
     "copy": "Kopyala",
     "copyName": "{{name}} (kopya)",
     "delete": "Sil",
-    "export": "Dışa aktar",
+    "export": "PDF aktar",
     "import": "İçe aktar",
     "imported_one": "{{count}} program yüklendi.",
     "imported_other": "{{count}} program yüklendi.",
-    "importFailed": "Bu dosya okunamadı. MuscleDex'ten dışa aktarılmış bir JSON dosyası seç.",
+    "importFailed": "Bu dosya okunamadı. MuscleDex'ten aktarılmış bir PDF ya da yedek dosyası seç.",
     "days": "Haftanın günleri",
     "dayName": "Günün adı, örneğin İtiş Günü",
     "restDay": "Dinlenme günü",
@@ -159,9 +162,6 @@
     "dayEmpty": "Bu güne henüz hareket eklemedin.",
     "addExercise": "Hareket ekle",
     "addToDay": "{{day}} gününe ekle",
-    "addNamed": "{{name}} ekle",
-    "addedCount_one": "{{count}} hareket eklendi",
-    "addedCount_other": "{{count}} hareket eklendi",
     "done": "Bitti",
     "cancel": "Vazgeç",
     "sets": "Set",
@@ -180,8 +180,7 @@
     "deleteTitle": "Program silinsin mi?",
     "deleteBody": "{{name}} kalıcı olarak silinecek. Bu geri alınamaz.",
     "volume": "Haftalık kas hacmi",
-    "volumeNote": "Her set, hareketin o kastaki puanı kadar sayılır: 10 puan 1 set, 5 puan yarım set eder.",
-    "setsValue": "{{value}} set",
+    "setsValue": "{{value}} etkili set",
     "showAll": "Tümünü göster ({{count}})",
     "showLess": "Daha az göster",
     "idle": "Bu hafta çalışmayanlar:",
@@ -189,12 +188,22 @@
     "whichDay": "Hangi güne?",
     "added": "Eklendi",
     "newTitle": "Yeni program",
-    "blank": "Boş haftayla başla"
+    "blank": "Boş haftayla başla",
+    "exportFailed": "Dosya hazırlanamadı. Tekrar dene.",
+    "pickedCount_one": "{{count}} hareket seçili",
+    "pickedCount_other": "{{count}} hareket seçili",
+    "rirNote": "RIR: set bittiğinde daha yapabileceğin tekrar sayısı. 0 tam tükeniş demek.",
+    "dayCount_one": "{{count}} gün",
+    "dayCount_other": "{{count}} gün",
+    "planned": "Programdaki",
+    "last7": "Son 7 günde yapılan",
+    "noneLast7": "Son 7 günde kayıtlı antrenman yok.",
+    "howCounted": "Nasıl hesaplanıyor?"
   },
   "volume": {
-    "high": "10 set ve üstü",
-    "mid": "5-10 set",
-    "low": "5 setten az",
+    "high": "10+ etkili set, 2+ gün",
+    "mid": "5+ etkili set",
+    "low": "5'ten az etkili set",
     "none": "Çalışmıyor"
   },
   "log": {
@@ -238,7 +247,8 @@
     "deleteTitle": "Antrenman silinsin mi?",
     "deleteBody": "Geçmişinden kalıcı olarak silinecek. Bu geri alınamaz.",
     "records": "Kayıtların",
-    "best": "En iyi set:"
+    "best": "En iyi set:",
+    "exportPdf": "Geçmişi PDF olarak aktar"
   },
   "tpl": {
     "title": "Hazır programlar",
@@ -276,5 +286,12 @@
     "pause": "{{name}} videosunu durdur",
     "filter": "Videolu hareketler",
     "note": "Bilgisayarla hazırlanmış bir tekrarlık gösterim. Ayrıntılar için yazılı adımlara bak."
+  },
+  "count": {
+    "share": "Bir set, ana hedef kas için 1, yardımcı kas için yarım sayılır. Az çalışan kaslar sayılmaz.",
+    "failure": "Tükenişe yakın setler daha değerlidir: RIR 0-2 tam ya da tama yakın, RIR 3 yüzde 85, RIR 5 ve üstü yarım sayılır.",
+    "spread": "Bir kas için aynı gün 11 setten sonrası yarım sayılır. Bu yüzden setleri iki ya da üç güne bölmek daha verimlidir.",
+    "goal": "Kırmızı için haftada en az 10 etkili set ve en az 2 ayrı gün gerekir.",
+    "source": "Set sayımı, tükenişe yakınlık ve sıklık araştırmalarına dayanır (Pelland, Robinson, Remmert, Schoenfeld). Yine de bir tahmindir, ölçüm değildir."
   }
 }

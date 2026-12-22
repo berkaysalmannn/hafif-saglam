@@ -101,7 +101,10 @@
     "logsLoaded_one": "{{count}} treino carregado.",
     "logsLoaded_other": "{{count}} treinos carregados.",
     "restoreLogs_one": "Ele também tem {{count}} treino, que substituirá seu histórico.",
-    "restoreLogs_other": "Ele também tem {{count}} treinos, que substituirão seu histórico."
+    "restoreLogs_other": "Ele também tem {{count}} treinos, que substituirão seu histórico.",
+    "backupNote": "O backup guarda seus programas, seu histórico e suas configurações. Faça um antes de trocar de celular e deixe o arquivo em um lugar seguro, como o Drive.",
+    "lastBackup": "Último backup: {{date}}",
+    "noBackup": "Você ainda não fez backup."
   },
   "ex": {
     "title": "Exercícios",
@@ -147,11 +150,11 @@
     "copy": "Duplicar",
     "copyName": "{{name}} (cópia)",
     "delete": "Apagar",
-    "export": "Exportar",
+    "export": "Exportar PDF",
     "import": "Importar",
     "imported_one": "{{count}} programa carregado.",
     "imported_other": "{{count}} programas carregados.",
-    "importFailed": "Não foi possível ler o arquivo. Escolha um arquivo JSON exportado do MuscleDex.",
+    "importFailed": "Não foi possível ler o arquivo. Escolha um PDF ou backup do MuscleDex.",
     "days": "Dias da semana",
     "dayName": "Nome do dia, por exemplo Dia de empurrar",
     "restDay": "Descanso",
@@ -159,9 +162,6 @@
     "dayEmpty": "Este dia ainda não tem exercícios.",
     "addExercise": "Adicionar exercícios",
     "addToDay": "Adicionar em {{day}}",
-    "addNamed": "Adicionar {{name}}",
-    "addedCount_one": "{{count}} exercício adicionado",
-    "addedCount_other": "{{count}} exercícios adicionados",
     "done": "Pronto",
     "cancel": "Cancelar",
     "sets": "Séries",
@@ -180,8 +180,7 @@
     "deleteTitle": "Apagar este programa?",
     "deleteBody": "{{name}} será apagado para sempre. Não dá para desfazer.",
     "volume": "Volume muscular da semana",
-    "volumeNote": "Cada série conta pela nota do exercício naquele músculo: nota 10 é 1 série, nota 5 é meia série.",
-    "setsValue": "{{value}} séries",
+    "setsValue": "{{value}} séries efetivas",
     "showAll": "Ver todos ({{count}})",
     "showLess": "Ver menos",
     "idle": "Sem treino nesta semana:",
@@ -189,12 +188,22 @@
     "whichDay": "Qual dia?",
     "added": "Adicionado",
     "newTitle": "Novo programa",
-    "blank": "Começar com a semana vazia"
+    "blank": "Começar com a semana vazia",
+    "exportFailed": "Não foi possível criar o arquivo. Tente de novo.",
+    "pickedCount_one": "{{count}} exercício escolhido",
+    "pickedCount_other": "{{count}} exercícios escolhidos",
+    "rirNote": "RIR: quantas repetições você ainda conseguiria fazer no fim da série. 0 é a falha total.",
+    "dayCount_one": "{{count}} dia",
+    "dayCount_other": "{{count}} dias",
+    "planned": "Planejado",
+    "last7": "Feito nos últimos 7 dias",
+    "noneLast7": "Nenhum treino nos últimos 7 dias.",
+    "howCounted": "Como é calculado?"
   },
   "volume": {
-    "high": "10 séries ou mais",
-    "mid": "5-10 séries",
-    "low": "Menos de 5 séries",
+    "high": "10+ séries efetivas, 2+ dias",
+    "mid": "5+ séries efetivas",
+    "low": "Menos de 5 séries efetivas",
     "none": "Não trabalha"
   },
   "log": {
@@ -238,7 +247,8 @@
     "deleteTitle": "Excluir este treino?",
     "deleteBody": "Ele será removido do seu histórico para sempre. Isso não pode ser desfeito.",
     "records": "Seus registros",
-    "best": "Melhor série:"
+    "best": "Melhor série:",
+    "exportPdf": "Exportar histórico em PDF"
   },
   "tpl": {
     "title": "Programas prontos",
@@ -276,5 +286,12 @@
     "pause": "Pausar o vídeo de {{name}}",
     "filter": "Com vídeo",
     "note": "Demonstração de uma repetição feita por computador. Siga os passos escritos para os detalhes."
+  },
+  "count": {
+    "share": "Uma série conta 1 para o músculo principal e meia para o que ajuda. Trabalho leve não conta.",
+    "failure": "Séries perto da falha valem mais: RIR 0-2 conta inteira ou quase, RIR 3 conta 85 por cento e RIR 5 ou mais, metade.",
+    "spread": "Depois de 11 séries de um músculo no mesmo dia, as seguintes contam metade. Por isso é melhor dividir em dois ou três dias.",
+    "goal": "O vermelho pede pelo menos 10 séries efetivas por semana, em no mínimo 2 dias diferentes.",
+    "source": "Baseado em estudos sobre contagem de séries, proximidade da falha e frequência (Pelland, Robinson, Remmert, Schoenfeld). Ainda é uma estimativa, não uma medição."
   }
 }

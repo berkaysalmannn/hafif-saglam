@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Confirm } from '../components/Dialog'
-import { downloadPrograms, pickFile, readBackup, type Backup } from '../lib/backup'
+import { setLanguage } from '../i18n'
+import { pickFile, readBackup, saveBackup, type Backup } from '../lib/backup'
 import { useLogs } from '../store/logs'
 import { usePrograms } from '../store/programs'
+import { useSettings } from '../store/settings'
 
 /** Backup, restore and erase for everything the user has made. */
 export default function DataSettings() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const { theme, unit, lang, backupAt, setBackupAt, setTheme, setUnit, setLang } = useSettings()
   const programs = usePrograms((s) => s.programs)
   const replaceAll = usePrograms((s) => s.replaceAll)
   const [restore, setRestore] = useState<Backup | null>(null)
@@ -17,9 +20,15 @@ export default function DataSettings() {
   const [message, setMessage] = useState('')
   const btn = 'tap rounded-full border border-line px-5 disabled:opacity-45'
 
-  const load = ({ programs: list, workouts }: Backup) => {
+  const load = ({ programs: list, workouts, settings }: Backup) => {
     replaceAll(list)
     if (workouts) replaceHistory(workouts)
+    if (settings.theme) setTheme(settings.theme)
+    if (settings.unit) setUnit(settings.unit)
+    if (settings.lang) {
+      setLang(settings.lang)
+      void setLanguage(settings.lang)
+    }
     setMessage([t('prog.imported', { count: list.length }), workouts?.length ? t('settings.logsLoaded', { count: workouts.length }) : ''].join(' '))
   }
   const choose = async () => {
@@ -35,10 +44,23 @@ export default function DataSettings() {
     }
   }
 
+  const backUp = async () => {
+    try {
+      if (await saveBackup(programs, history, { theme, unit, lang: lang ?? undefined })) setBackupAt(Date.now())
+      setMessage('')
+    } catch {
+      setMessage(t('prog.exportFailed'))
+    }
+  }
+
   return (
     <>
+      <p className="mt-1 text-muted">{t('settings.backupNote')}</p>
+      <p className="mt-1 text-muted">
+        {backupAt ? t('settings.lastBackup', { date: new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(backupAt) }) : t('settings.noBackup')}
+      </p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button className={btn} disabled={!programs.length && !history.length} onClick={() => downloadPrograms(programs, `muscledex-${new Date().toISOString().slice(0, 10)}`, history)}>
+        <button className={btn} disabled={!programs.length && !history.length} onClick={backUp}>
           {t('settings.backup')}
         </button>
         <button className={btn} onClick={choose}>

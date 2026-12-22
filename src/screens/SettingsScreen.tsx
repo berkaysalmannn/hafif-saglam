@@ -3,10 +3,8 @@ import { LANG_NAMES } from '../i18n/names'
 import { useTranslation } from 'react-i18next'
 import { setLanguage } from '../i18n'
 import DataSettings from './DataSettings'
-import { LANGS, useSettings, type Lang, type ThemePref, type WeightUnit } from '../store/settings'
+import { LANGS, THEMES, UNITS, useSettings, type Lang, type ThemePref } from '../store/settings'
 
-const UNITS: WeightUnit[] = ['kg', 'lb']
-const THEMES: ThemePref[] = ['system', 'light', 'dark']
 const THEME_KEY: Record<ThemePref, string> = { system: 'themeSystem', light: 'themeLight', dark: 'themeDark' }
 
 function Choice<T extends string>({ value, options, label, onChange }: { value: T; options: { v: T; text: string }[]; label: string; onChange: (v: T) => void }) {

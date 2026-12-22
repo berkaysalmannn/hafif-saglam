@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Icon from '../components/Icon'
+import { RIR_MAX, cleanRir, rirText } from '../lib/stimulus'
 import { fromKg, parseAmount, plain, toKg } from '../lib/weight'
 import type { LogSet } from '../store/logs'
 import { useSettings } from '../store/settings'
@@ -53,7 +54,7 @@ interface Props {
   onToggle: () => void
 }
 
-export const setGrid = 'grid grid-cols-[1.5rem_minmax(0,1fr)_minmax(0,1fr)_3.5rem] items-center gap-2'
+export const setGrid = 'grid grid-cols-[1.25rem_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_3.25rem] items-center gap-2'
 
 export default function SetRow({ n, exercise, set, hint, onChange, onToggle }: Props) {
   const { t } = useTranslation()
@@ -66,6 +67,19 @@ export default function SetRow({ n, exercise, set, hint, onChange, onToggle }: P
       <span className="text-center text-muted tabular-nums">{n}</span>
       <NumberField label={label(t('log.weight'))} decimals value={shown(set.kg)} hint={shown(hint.kg)} onChange={(v) => onChange({ kg: v === null ? null : toKg(v, unit) })} />
       <NumberField label={label(t('log.reps'))} value={set.reps} hint={hint.reps} onChange={(reps) => onChange({ reps })} />
+      <select
+        aria-label={label('RIR')}
+        value={set.rir ?? ''}
+        onChange={(e) => onChange({ rir: e.target.value === '' ? null : cleanRir(Number(e.target.value)) })}
+        className={`tap w-full min-w-0 appearance-none rounded-[var(--radius-s)] border border-line bg-surface-2 text-center text-lg font-semibold [text-align-last:center] ${set.rir == null ? 'text-muted' : 'text-ink'}`}
+      >
+        <option value="">–</option>
+        {Array.from({ length: RIR_MAX + 1 }, (_, i) => (
+          <option key={i} value={i}>
+            {rirText(i)}
+          </option>
+        ))}
+      </select>
       <button
         ref={box}
         role="checkbox"

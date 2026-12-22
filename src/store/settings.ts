@@ -1,9 +1,11 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export type ThemePref = 'system' | 'light' | 'dark'
-export type WeightUnit = 'kg' | 'lb'
+export type ThemePref = (typeof THEMES)[number]
+export type WeightUnit = (typeof UNITS)[number]
 export const LANGS = ['tr', 'en', 'es', 'de', 'fr', 'pt-BR'] as const
+export const THEMES = ['system', 'light', 'dark'] as const
+export const UNITS = ['kg', 'lb'] as const
 export type Lang = (typeof LANGS)[number]
 
 interface SettingsState {
@@ -13,6 +15,9 @@ interface SettingsState {
   unit: WeightUnit
   /** The welcome screen has been passed. */
   welcomed: boolean
+  /** When the last backup was saved, epoch milliseconds. */
+  backupAt: number | null
+  setBackupAt: (at: number) => void
   setLang: (lang: Lang) => void
   setTheme: (theme: ThemePref) => void
   setUnit: (unit: WeightUnit) => void
@@ -27,6 +32,8 @@ export const useSettings = create<SettingsState>()(
       theme: 'dark',
       unit: 'kg',
       welcomed: false,
+      backupAt: null,
+      setBackupAt: (backupAt) => set({ backupAt }),
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setUnit: (unit) => set({ unit }),

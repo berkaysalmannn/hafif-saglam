@@ -7,7 +7,7 @@
   { "id": "home3", "lv": 1, "days": [
     { "d": 0, "n": "full", "k": 1, "x": [["push_up",3,8,15,90],["inverted_row",3,8,12,90],["lunge",3,10,15,75],["superman",3,12,15,60],["crunch",3,12,20,60]] },
     { "d": 2, "n": "full", "k": 2, "x": [["bulgarian_split_squat",3,8,12,90],["pike_push_up",3,6,12,90],["inverted_row",3,8,12,90],["bench_dip",3,8,15,75],["standing_calf_raise",3,15,20,60],["dead_bug",3,10,12,60]] },
-    { "d": 4, "n": "full", "k": 3, "x": [["push_up",3,8,15,90],["step_up",3,10,15,75],["pike_push_up",3,6,12,90],["superman",3,12,15,60],["jump_squat",3,8,12,75],["mountain_climber",3,20,30,60]] }
+    { "d": 4, "n": "full", "k": 3, "x": [["push_up",3,8,15,90],["step_up",3,10,15,75],["pike_push_up",3,6,12,90],["single_leg_glute_bridge",3,10,15,60],["jump_squat",3,8,12,75],["mountain_climber",3,20,30,60]] }
   ] },
   { "id": "ul4", "lv": 2, "days": [
     { "d": 0, "n": "upper", "k": 1, "x": [["bench_press",4,5,8,150],["barbell_row",4,6,8,120],["overhead_press",3,6,10,120],["lat_pulldown",3,8,12,90],["lateral_raise",3,12,15,60],["triceps_pushdown",3,10,15,60],["barbell_curl",3,8,12,60]] },

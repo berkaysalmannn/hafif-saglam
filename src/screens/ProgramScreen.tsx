@@ -1,14 +1,15 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Dialog, { Confirm } from '../components/Dialog'
 import Icon from '../components/Icon'
-import { downloadPrograms, pickFile, readBackup } from '../lib/backup'
+import { pickFile, readBackup } from '../lib/backup'
+import { exportProgram } from '../lib/exportPdf'
 import { weekdays } from '../lib/week'
 import DayList from '../program/DayList'
 import ExercisePicker from '../program/ExercisePicker'
 import TemplateList from '../program/TemplateList'
 import WeekVolume from '../program/WeekVolume'
-import { usePrograms } from '../store/programs'
+import { usePrograms, type Item } from '../store/programs'
 import { useUi } from '../store/ui'
 import StartRow from '../workout/StartRow'
 
@@ -17,10 +18,12 @@ const field =
 
 export default function ProgramScreen() {
   const { t, i18n } = useTranslation()
-  const { programs, activeId, setActive, create, duplicate, remove, rename, updateDay, addItem, addAll } = usePrograms()
+  const { programs, activeId, setActive, create, duplicate, remove, rename, updateDay, addItem, removeExercise, addAll } = usePrograms()
   const day = useUi((s) => s.programDay)
   const setDay = useUi((s) => s.setProgramDay)
   const [picking, setPicking] = useState(false)
+  // Exercises taken off in the open picker, so a mistaken tap gives their sets and notes back.
+  const undone = useRef<Record<string, Item>>({})
   const [deleting, setDeleting] = useState(false)
   const [adding, setAdding] = useState(false)
   const [message, setMessage] = useState('')
@@ -110,7 +113,7 @@ export default function ProgramScreen() {
             <button className={action} onClick={() => duplicate(program.id, t('prog.copyName', { name }).slice(0, 80))}>
               {t('prog.copy')}
             </button>
-            <button className={action} onClick={() => downloadPrograms([program], name)}>
+            <button className={action} onClick={() => exportProgram(program, name).catch(() => setMessage(t('prog.exportFailed')))}>
               {t('prog.export')}
             </button>
             <button className={action} onClick={importFile}>
@@ -175,7 +178,10 @@ export default function ProgramScreen() {
                 )}
                 <button
                   className="tap mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-accent-soft px-6 font-medium text-accent"
-                  onClick={() => setPicking(true)}
+                  onClick={() => {
+                    undone.current = {}
+                    setPicking(true)
+                  }}
                 >
                   <Icon name="plus" className="size-5" />
                   {t('prog.addExercise')}
@@ -187,7 +193,19 @@ export default function ProgramScreen() {
         </div>
       </div>
 
-      {picking && <ExercisePicker title={t('prog.addToDay', { day: weekdays(i18n.language, 'long', false)[day] })} onAdd={(id) => addItem(program.id, day, id)} onClose={() => setPicking(false)} />}
+      {picking && (
+        <ExercisePicker
+          title={t('prog.addToDay', { day: weekdays(i18n.language, 'long', false)[day] })}
+          selected={d.items.map((it) => it.exId)}
+          onToggle={(id, on) => {
+            if (on) return addItem(program.id, day, id, undone.current[id])
+            const old = d.items.find((it) => it.exId === id)
+            if (old) undone.current[id] = old
+            removeExercise(program.id, day, id)
+          }}
+          onClose={() => setPicking(false)}
+        />
+      )}
       {adding && (
         <Dialog title={t('prog.newTitle')} onClose={() => setAdding(false)}>
           <div className="overflow-y-auto px-5 pb-5">

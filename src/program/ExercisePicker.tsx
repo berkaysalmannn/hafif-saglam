@@ -9,14 +9,23 @@ import { MUSCLES, MUSCLE_GROUPS, muscleLocal, muscleName } from '../lib/muscles'
 import { shortLatin } from '../lib/muscleLatin'
 import { search } from '../lib/search'
 
-/** Search sheet that stays open, so a whole day can be filled in one go. */
-export default function ExercisePicker({ title, onAdd, onClose }: { title: string; onAdd: (id: string) => void; onClose: () => void }) {
+interface Props {
+  title: string
+  /** Exercises already on the day. */
+  selected: string[]
+  /** Selected exercises that must stay, such as ones with logged sets. */
+  locked?: string[]
+  onToggle: (id: string, on: boolean) => void
+  onClose: () => void
+}
+
+/** Search sheet that stays open, so a whole day can be filled in one go. A second tap takes the exercise off again. */
+export default function ExercisePicker({ title, selected, locked = [], onToggle, onClose }: Props) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   const index = useExerciseIndex(lang)
   const [query, setQuery] = useState('')
   const [muscle, setMuscle] = useState('')
-  const [added, setAdded] = useState<Record<string, number>>({})
   const deferred = useDeferredValue(query)
 
   const list = useMemo(() => {
@@ -24,7 +33,7 @@ export default function ExercisePicker({ title, onAdd, onClose }: { title: strin
     if (muscle) return exercisesFor(muscle, EXERCISES).filter((e) => e.m[muscle] >= 4)
     return EXERCISES.filter((e) => !e.base)
   }, [index, deferred, muscle])
-  const total = Object.values(added).reduce((a, b) => a + b, 0)
+  const total = new Set(selected).size
 
   return (
     <Dialog title={title} onClose={onClose} tall>
@@ -58,30 +67,32 @@ export default function ExercisePicker({ title, onAdd, onClose }: { title: strin
       </div>
       <ul className="min-h-0 flex-1 divide-y divide-line overflow-y-auto border-t border-line px-5">
         {list.length === 0 && <li className="py-8 text-muted">{t('ex.none')}</li>}
-        {list.map((e) => (
+        {list.map((e) => {
+          const on = selected.includes(e.id)
+          return (
           <li key={e.id}>
             <button
-              className="flex min-h-14 w-full items-center gap-3 py-2.5 text-left"
-              aria-label={t('prog.addNamed', { name: exerciseName(e) })}
-              onClick={() => {
-                onAdd(e.id)
-                setAdded((a) => ({ ...a, [e.id]: (a[e.id] ?? 0) + 1 }))
-              }}
+              className="flex min-h-14 w-full items-center gap-3 py-2.5 text-left disabled:opacity-60"
+              aria-label={exerciseName(e)}
+              aria-pressed={on}
+              disabled={on && locked.includes(e.id)}
+              onClick={() => onToggle(e.id, !on)}
             >
               <span className="min-w-0 flex-1">
                 <span className="block font-medium">{exerciseName(e)}</span>
                 <MuscleDots e={e} />
               </span>
-              <span className={`grid size-10 shrink-0 place-items-center rounded-full ${added[e.id] ? 'bg-accent text-accent-ink' : 'bg-accent-soft text-accent'}`}>
-                <Icon name={added[e.id] ? 'check' : 'plus'} className="size-5" />
+              <span className={`grid size-10 shrink-0 place-items-center rounded-full ${on ? 'bg-accent text-accent-ink' : 'bg-accent-soft text-accent'}`}>
+                <Icon name={on ? 'check' : 'plus'} className="size-5" />
               </span>
             </button>
           </li>
-        ))}
+          )
+        })}
       </ul>
       <div className="flex items-center justify-between gap-3 border-t border-line px-5 pt-3 pb-[max(0.75rem,var(--safe-bottom))]">
         <span className="text-muted" aria-live="polite">
-          {total > 0 && t('prog.addedCount', { count: total })}
+          {total > 0 && t('prog.pickedCount', { count: total })}
         </span>
         <button className="tap rounded-full bg-accent px-6 font-medium text-accent-ink" onClick={onClose}>
           {t('prog.done')}

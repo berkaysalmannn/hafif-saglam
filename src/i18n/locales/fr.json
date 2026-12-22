@@ -101,7 +101,10 @@
     "logsLoaded_one": "{{count}} séance chargée.",
     "logsLoaded_other": "{{count}} séances chargées.",
     "restoreLogs_one": "Elle contient aussi {{count}} séance, qui remplacera ton historique.",
-    "restoreLogs_other": "Elle contient aussi {{count}} séances, qui remplaceront ton historique."
+    "restoreLogs_other": "Elle contient aussi {{count}} séances, qui remplaceront ton historique.",
+    "backupNote": "La sauvegarde contient tes programmes, ton historique et tes réglages. Fais-la avant de changer de téléphone et garde le fichier en lieu sûr, par exemple dans Drive.",
+    "lastBackup": "Dernière sauvegarde : {{date}}",
+    "noBackup": "Tu n'as pas encore fait de sauvegarde."
   },
   "ex": {
     "title": "Exercices",
@@ -147,11 +150,11 @@
     "copy": "Dupliquer",
     "copyName": "{{name}} (copie)",
     "delete": "Supprimer",
-    "export": "Exporter",
+    "export": "Exporter en PDF",
     "import": "Importer",
     "imported_one": "{{count}} programme chargé.",
     "imported_other": "{{count}} programmes chargés.",
-    "importFailed": "Impossible de lire ce fichier. Choisis un fichier JSON exporté depuis MuscleDex.",
+    "importFailed": "Impossible de lire ce fichier. Choisis un PDF ou une sauvegarde de MuscleDex.",
     "days": "Jours de la semaine",
     "dayName": "Nom du jour, par exemple Jour de poussée",
     "restDay": "Repos",
@@ -159,9 +162,6 @@
     "dayEmpty": "Aucun exercice ce jour pour l'instant.",
     "addExercise": "Ajouter des exercices",
     "addToDay": "Ajouter au {{day}}",
-    "addNamed": "Ajouter {{name}}",
-    "addedCount_one": "{{count}} exercice ajouté",
-    "addedCount_other": "{{count}} exercices ajoutés",
     "done": "Terminé",
     "cancel": "Annuler",
     "sets": "Séries",
@@ -180,8 +180,7 @@
     "deleteTitle": "Supprimer ce programme ?",
     "deleteBody": "{{name}} sera supprimé définitivement. Impossible d'annuler.",
     "volume": "Volume musculaire de la semaine",
-    "volumeNote": "Chaque série compte selon le score de l'exercice pour ce muscle : 10 points font 1 série, 5 points une demi-série.",
-    "setsValue": "{{value}} séries",
+    "setsValue": "{{value}} séries efficaces",
     "showAll": "Tout afficher ({{count}})",
     "showLess": "Afficher moins",
     "idle": "Pas travaillés cette semaine :",
@@ -189,12 +188,22 @@
     "whichDay": "Quel jour ?",
     "added": "Ajouté",
     "newTitle": "Nouveau programme",
-    "blank": "Commencer avec une semaine vide"
+    "blank": "Commencer avec une semaine vide",
+    "exportFailed": "Le fichier n'a pas pu être créé. Réessaie.",
+    "pickedCount_one": "{{count}} exercice choisi",
+    "pickedCount_other": "{{count}} exercices choisis",
+    "rirNote": "RIR : le nombre de répétitions que tu aurais encore pu faire à la fin de la série. 0, c'est l'échec total.",
+    "dayCount_one": "{{count}} jour",
+    "dayCount_other": "{{count}} jours",
+    "planned": "Prévu",
+    "last7": "Fait ces 7 derniers jours",
+    "noneLast7": "Aucune séance ces 7 derniers jours.",
+    "howCounted": "Comment est-ce calculé ?"
   },
   "volume": {
-    "high": "10 séries ou plus",
-    "mid": "5-10 séries",
-    "low": "Moins de 5 séries",
+    "high": "10+ séries efficaces, 2+ jours",
+    "mid": "5+ séries efficaces",
+    "low": "Moins de 5 séries efficaces",
     "none": "Non travaillé"
   },
   "log": {
@@ -238,7 +247,8 @@
     "deleteTitle": "Supprimer cette séance ?",
     "deleteBody": "Elle sera retirée définitivement de ton historique. Cette action est irréversible.",
     "records": "Tes records",
-    "best": "Meilleure série :"
+    "best": "Meilleure série :",
+    "exportPdf": "Exporter l'historique en PDF"
   },
   "tpl": {
     "title": "Programmes prêts à l’emploi",
@@ -276,5 +286,12 @@
     "pause": "Mettre en pause la vidéo de {{name}}",
     "filter": "Avec vidéo",
     "note": "Démonstration d'une répétition créée par ordinateur. Suivez les étapes écrites pour les détails."
+  },
+  "count": {
+    "share": "Une série compte 1 pour le muscle principal et une demie pour un muscle qui aide. Le travail léger ne compte pas.",
+    "failure": "Les séries proches de l'échec valent plus : RIR 0-2 compte en entier ou presque, RIR 3 à 85 pour cent, RIR 5 et plus pour moitié.",
+    "spread": "Au-delà de 11 séries d'un muscle le même jour, les suivantes comptent pour moitié. Mieux vaut donc les répartir sur deux ou trois jours.",
+    "goal": "Le rouge demande au moins 10 séries efficaces par semaine, sur au moins 2 jours différents.",
+    "source": "Fondé sur des études sur le comptage des séries, la proximité de l'échec et la fréquence (Pelland, Robinson, Remmert, Schoenfeld). Cela reste une estimation, pas une mesure."
   }
 }

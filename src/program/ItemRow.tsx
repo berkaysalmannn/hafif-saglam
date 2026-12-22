@@ -4,6 +4,7 @@ import Icon from '../components/Icon'
 import { MuscleDots } from '../components/exerciseParts'
 import { EXERCISE_BY_ID } from '../lib/data'
 import { exerciseName } from '../lib/exercises'
+import { RIR_DEFAULT, RIR_MAX, rirText } from '../lib/stimulus'
 import { clock } from '../lib/week'
 import type { Item } from '../store/programs'
 import { useUi } from '../store/ui'
@@ -54,6 +55,7 @@ export default function ItemRow({ item, onChange, onRemove, handle, collapsed }:
   if (!ex) return null
   const name = exerciseName(ex)
   const reps = item.repMin === item.repMax ? `${item.repMin}` : `${item.repMin}-${item.repMax}`
+  const rir = item.rir ?? RIR_DEFAULT
   const shown = open && !collapsed
 
   return (
@@ -71,6 +73,7 @@ export default function ItemRow({ item, onChange, onRemove, handle, collapsed }:
             <span className="block font-medium">{name}</span>
             <span className="block text-muted tabular-nums">
               {t('prog.summary', { sets: item.sets, reps })}
+              <span className="ml-3">RIR {rirText(rir)}</span>
               <span className="ml-3">{t('prog.restShort', { time: clock(item.restSec) })}</span>
             </span>
             {item.note && !shown && <span className="block truncate text-sm text-muted">{item.note}</span>}
@@ -86,6 +89,8 @@ export default function ItemRow({ item, onChange, onRemove, handle, collapsed }:
             <Stepper label={t('prog.rest')} value={item.restSec} text={clock(item.restSec)} min={0} max={600} step={15} onChange={(restSec) => onChange({ restSec })} />
             <Stepper label={t('prog.repMin')} value={item.repMin} min={1} max={100} onChange={(repMin) => onChange({ repMin, repMax: Math.max(repMin, item.repMax) })} />
             <Stepper label={t('prog.repMax')} value={item.repMax} min={1} max={100} onChange={(repMax) => onChange({ repMax, repMin: Math.min(repMax, item.repMin) })} />
+            <Stepper label="RIR" value={rir} text={rirText(rir)} min={0} max={RIR_MAX} onChange={(v) => onChange({ rir: v })} />
+            <p className="self-end text-sm text-muted">{t('prog.rirNote')}</p>
           </div>
           <label className="mt-3 block text-sm text-muted">
             {t('prog.note')}

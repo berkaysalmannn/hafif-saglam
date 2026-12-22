@@ -101,7 +101,10 @@
     "logsLoaded_one": "{{count}} Training geladen.",
     "logsLoaded_other": "{{count}} Trainings geladen.",
     "restoreLogs_one": "Sie enthält auch {{count}} Training, das deinen Trainingsverlauf ersetzt.",
-    "restoreLogs_other": "Sie enthält auch {{count}} Trainings, die deinen Trainingsverlauf ersetzen."
+    "restoreLogs_other": "Sie enthält auch {{count}} Trainings, die deinen Trainingsverlauf ersetzen.",
+    "backupNote": "Die Sicherung enthält deine Programme, deinen Trainingsverlauf und deine Einstellungen. Sichere vor einem Handywechsel und bewahre die Datei an einem sicheren Ort auf, zum Beispiel in Drive.",
+    "lastBackup": "Letzte Sicherung: {{date}}",
+    "noBackup": "Du hast noch keine Sicherung."
   },
   "ex": {
     "title": "Übungen",
@@ -147,11 +150,11 @@
     "copy": "Duplizieren",
     "copyName": "{{name}} (Kopie)",
     "delete": "Löschen",
-    "export": "Exportieren",
+    "export": "PDF exportieren",
     "import": "Importieren",
     "imported_one": "{{count}} Programm geladen.",
     "imported_other": "{{count}} Programme geladen.",
-    "importFailed": "Die Datei konnte nicht gelesen werden. Wähle eine JSON-Datei, die aus MuscleDex exportiert wurde.",
+    "importFailed": "Die Datei konnte nicht gelesen werden. Wähle ein PDF oder eine Sicherung aus MuscleDex.",
     "days": "Wochentage",
     "dayName": "Name des Tages, zum Beispiel Push-Tag",
     "restDay": "Ruhetag",
@@ -159,9 +162,6 @@
     "dayEmpty": "An diesem Tag gibt es noch keine Übungen.",
     "addExercise": "Übungen hinzufügen",
     "addToDay": "Zu {{day}} hinzufügen",
-    "addNamed": "{{name}} hinzufügen",
-    "addedCount_one": "{{count}} Übung hinzugefügt",
-    "addedCount_other": "{{count}} Übungen hinzugefügt",
     "done": "Fertig",
     "cancel": "Abbrechen",
     "sets": "Sätze",
@@ -180,8 +180,7 @@
     "deleteTitle": "Dieses Programm löschen?",
     "deleteBody": "{{name}} wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
     "volume": "Muskelvolumen pro Woche",
-    "volumeNote": "Jeder Satz zählt nach dem Wert der Übung für den Muskel: 10 Punkte sind 1 Satz, 5 Punkte ein halber.",
-    "setsValue": "{{value}} Sätze",
+    "setsValue": "{{value}} effektive Sätze",
     "showAll": "Alle zeigen ({{count}})",
     "showLess": "Weniger zeigen",
     "idle": "Diese Woche nicht trainiert:",
@@ -189,12 +188,22 @@
     "whichDay": "Welcher Tag?",
     "added": "Hinzugefügt",
     "newTitle": "Neues Programm",
-    "blank": "Mit leerer Woche beginnen"
+    "blank": "Mit leerer Woche beginnen",
+    "exportFailed": "Die Datei konnte nicht erstellt werden. Versuch es noch einmal.",
+    "pickedCount_one": "{{count}} Übung ausgewählt",
+    "pickedCount_other": "{{count}} Übungen ausgewählt",
+    "rirNote": "RIR: wie viele Wiederholungen am Satzende noch möglich gewesen wären. 0 heißt Muskelversagen.",
+    "dayCount_one": "{{count}} Tag",
+    "dayCount_other": "{{count}} Tage",
+    "planned": "Geplant",
+    "last7": "Letzte 7 Tage",
+    "noneLast7": "Kein Training in den letzten 7 Tagen.",
+    "howCounted": "Wie wird gezählt?"
   },
   "volume": {
-    "high": "10 Sätze oder mehr",
-    "mid": "5-10 Sätze",
-    "low": "Unter 5 Sätze",
+    "high": "10+ effektive Sätze, 2+ Tage",
+    "mid": "5+ effektive Sätze",
+    "low": "Unter 5 effektive Sätze",
     "none": "Nicht trainiert"
   },
   "log": {
@@ -238,7 +247,8 @@
     "deleteTitle": "Dieses Training löschen?",
     "deleteBody": "Es wird endgültig aus deinem Verlauf entfernt. Das lässt sich nicht rückgängig machen.",
     "records": "Deine Werte",
-    "best": "Bester Satz:"
+    "best": "Bester Satz:",
+    "exportPdf": "Verlauf als PDF exportieren"
   },
   "tpl": {
     "title": "Fertige Programme",
@@ -276,5 +286,12 @@
     "pause": "Video zu {{name}} anhalten",
     "filter": "Mit Video",
     "note": "Am Computer erstellte Vorführung einer Wiederholung. Einzelheiten stehen in den Schritten."
+  },
+  "count": {
+    "share": "Ein Satz zählt 1 für den Hauptmuskel und halb für einen helfenden Muskel. Leichte Arbeit zählt nicht.",
+    "failure": "Sätze nahe am Versagen sind mehr wert: RIR 0-2 zählt voll oder fast voll, RIR 3 zu 85 Prozent, RIR 5 und mehr halb.",
+    "spread": "Ab 11 Sätzen für einen Muskel an einem Tag zählen weitere nur halb. Darum ist es besser, sie auf zwei oder drei Tage zu verteilen.",
+    "goal": "Rot braucht mindestens 10 effektive Sätze pro Woche an mindestens 2 Tagen.",
+    "source": "Beruht auf Studien zu Satzzählung, Nähe zum Versagen und Häufigkeit (Pelland, Robinson, Remmert, Schoenfeld). Es bleibt eine Schätzung, keine Messung."
   }
 }

@@ -15,7 +15,8 @@ A muscle map, 355 exercises and a weekly training plan. Runs in the browser and 
 - Log workouts: weight and reps per set, a rest timer, last time's numbers, your history and your best set per exercise.
 - Start from a ready-made program (full body, home, upper/lower, push/pull/legs) or plan your own week, reorder by dragging, and see how many sets each muscle gets.
 - Turkish, English, Spanish, German, French and Brazilian Portuguese.
-- Light and dark themes. Programs and workouts back up to a JSON file.
+- Weekly muscle load in effective sets: set share, reps in reserve (RIR) and training days all count.
+- Light and dark themes. Programs and history export to PDF, and everything backs up to one JSON file.
 
 Muscle scores (1-10) are editorial estimates, not measurements, and nothing here is medical advice. See [how they were checked](docs/SCORES.md).
 

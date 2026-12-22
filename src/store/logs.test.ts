@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { fromKg, parseAmount, toKg } from '../lib/weight'
-import { bestSet, countDone, lastSets, parseWorkouts, tonnage, useLogs } from './logs'
+import { bestSet, countDone, lastSets, loggedWeek, parseWorkouts, tonnage, useLogs } from './logs'
 
 const day = { name: 'Push', rest: false, items: [{ uid: 'a', exId: 'bench_press', sets: 3, repMin: 6, repMax: 10, restSec: 120, note: '' }] }
 const logs = () => useLogs.getState()
@@ -58,6 +58,23 @@ describe('workout log', () => {
     expect(parsed).toHaveLength(1)
     expect(lastSets(parsed, 'bench_press')).toEqual(good.items[0].sets)
     expect(parseWorkouts({ programs: [] }, () => true)).toBeNull()
+  })
+})
+
+describe('loggedWeek', () => {
+  it('counts days by date and leaves out older workouts', () => {
+    const now = new Date(2026, 5, 10, 20).getTime()
+    const w = (daysAgo: number, h: number) => ({
+      id: `${daysAgo}-${h}`,
+      name: '',
+      start: new Date(2026, 5, 10 - daysAgo, h).getTime(),
+      end: null,
+      items: [{ uid: 'a', exId: 'x', repMin: 8, repMax: 12, restSec: 90, sets: [{ kg: 1, reps: 8, done: true, rir: 1 }, { kg: 1, reps: 8, done: true }] }],
+    })
+    const v = loggedWeek([w(0, 18), w(0, 9), w(3, 9), w(8, 9)], () => ({ lats: 10 }), now)
+    expect(v.lats.days).toBe(2)
+    expect(v.lats.rir).toBe(1)
+    expect(v.lats.sets).toBeCloseTo(3 * 1 + 3 * 0.95)
   })
 })
 

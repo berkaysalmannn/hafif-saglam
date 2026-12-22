@@ -101,7 +101,10 @@
     "logsLoaded_one": "{{count}} workout loaded.",
     "logsLoaded_other": "{{count}} workouts loaded.",
     "restoreLogs_one": "It also has {{count}} workout, which will replace your workout history.",
-    "restoreLogs_other": "It also has {{count}} workouts, which will replace your workout history."
+    "restoreLogs_other": "It also has {{count}} workouts, which will replace your workout history.",
+    "backupNote": "The backup file holds your programs, workout history and settings. Back up before you change phones and keep the file somewhere safe, such as Drive.",
+    "lastBackup": "Last backup: {{date}}",
+    "noBackup": "You have not made a backup yet."
   },
   "ex": {
     "title": "Exercises",
@@ -147,11 +150,11 @@
     "copy": "Duplicate",
     "copyName": "{{name}} (copy)",
     "delete": "Delete",
-    "export": "Export",
+    "export": "Export PDF",
     "import": "Import",
     "imported_one": "{{count}} program loaded.",
     "imported_other": "{{count}} programs loaded.",
-    "importFailed": "That file could not be read. Pick a JSON file exported from MuscleDex.",
+    "importFailed": "That file could not be read. Pick a PDF or backup file from MuscleDex.",
     "days": "Days of the week",
     "dayName": "Day name, for example Push Day",
     "restDay": "Rest day",
@@ -159,9 +162,6 @@
     "dayEmpty": "No exercises on this day yet.",
     "addExercise": "Add exercises",
     "addToDay": "Add to {{day}}",
-    "addNamed": "Add {{name}}",
-    "addedCount_one": "{{count}} exercise added",
-    "addedCount_other": "{{count}} exercises added",
     "done": "Done",
     "cancel": "Cancel",
     "sets": "Sets",
@@ -180,8 +180,7 @@
     "deleteTitle": "Delete this program?",
     "deleteBody": "{{name}} will be deleted for good. This cannot be undone.",
     "volume": "Weekly muscle volume",
-    "volumeNote": "Each set counts by the exercise's score for that muscle: a score of 10 is 1 set, a score of 5 is half a set.",
-    "setsValue": "{{value}} sets",
+    "setsValue": "{{value}} effective sets",
     "showAll": "Show all ({{count}})",
     "showLess": "Show less",
     "idle": "Not trained this week:",
@@ -189,12 +188,22 @@
     "whichDay": "Which day?",
     "added": "Added",
     "newTitle": "New program",
-    "blank": "Start from a blank week"
+    "blank": "Start from a blank week",
+    "exportFailed": "The file could not be made. Try again.",
+    "pickedCount_one": "{{count}} exercise selected",
+    "pickedCount_other": "{{count}} exercises selected",
+    "rirNote": "RIR: how many more reps you could have done at the end of the set. 0 is full failure.",
+    "dayCount_one": "{{count}} day",
+    "dayCount_other": "{{count}} days",
+    "planned": "Planned",
+    "last7": "Done in the last 7 days",
+    "noneLast7": "No workouts logged in the last 7 days.",
+    "howCounted": "How is this counted?"
   },
   "volume": {
-    "high": "10 sets or more",
-    "mid": "5-10 sets",
-    "low": "Under 5 sets",
+    "high": "10+ effective sets, 2+ days",
+    "mid": "5+ effective sets",
+    "low": "Under 5 effective sets",
     "none": "Not trained"
   },
   "log": {
@@ -238,7 +247,8 @@
     "deleteTitle": "Delete this workout?",
     "deleteBody": "It will be removed from your history for good. This cannot be undone.",
     "records": "Your records",
-    "best": "Best set:"
+    "best": "Best set:",
+    "exportPdf": "Export history as PDF"
   },
   "tpl": {
     "title": "Ready-made programs",
@@ -276,5 +286,12 @@
     "pause": "Pause the {{name}} video",
     "filter": "With video",
     "note": "Computer-made demonstration of one repetition. Follow the written steps for the details."
+  },
+  "count": {
+    "share": "A set counts 1 for a main target and half for a muscle that assists. Light work is not counted.",
+    "failure": "Sets near failure are worth more: RIR 0-2 counts fully or almost fully, RIR 3 counts 85 percent, RIR 5 or more counts half.",
+    "spread": "After 11 sets for a muscle on one day, further sets count half. That is why splitting them over two or three days works better.",
+    "goal": "Red needs at least 10 effective sets a week, on at least 2 different days.",
+    "source": "Based on research into set counting, closeness to failure and frequency (Pelland, Robinson, Remmert, Schoenfeld). It is still an estimate, not a measurement."
   }
 }

@@ -4,6 +4,7 @@ import { Confirm } from '../components/Dialog'
 import Icon from '../components/Icon'
 import { EXERCISE_BY_ID } from '../lib/data'
 import { exerciseName } from '../lib/exercises'
+import { RIR_DEFAULT, rirText } from '../lib/stimulus'
 import { useNow } from '../lib/useNow'
 import { clock } from '../lib/week'
 import ExercisePicker from '../program/ExercisePicker'
@@ -32,13 +33,16 @@ function ExerciseBlock({ item }: { item: LogItem }) {
   return (
     <section aria-label={name} className="border-t border-line py-5">
       <h2 className="text-xl font-semibold">{name}</h2>
-      <p className="text-muted">{t('log.target', { reps })}</p>
+      <p className="text-muted">
+        {t('log.target', { reps })}, RIR {rirText(item.rir ?? RIR_DEFAULT)}
+      </p>
       {last.length > 0 && <p className="text-muted">{t('log.last', { value: setsText(last, unit, i18n.language) })}</p>}
 
       <div className={`${setGrid} mt-3 text-center text-sm text-muted`} aria-hidden>
         <span />
         <span>{unit}</span>
         <span>{t('log.reps')}</span>
+        <span>RIR</span>
         <span />
       </div>
       <ol className="mt-1 space-y-2">
@@ -82,7 +86,7 @@ function Elapsed({ start }: { start: number }) {
 
 export default function WorkoutScreen({ workout }: { workout: Workout }) {
   const { t } = useTranslation()
-  const { addExercise, finish, discard } = useLogs.getState()
+  const { addExercise, removeExercise, finish, discard } = useLogs.getState()
   const setView = useUi((s) => s.setProgramView)
   const [picking, setPicking] = useState(false)
   const [asking, setAsking] = useState<'finish' | 'discard' | null>(null)
@@ -102,6 +106,7 @@ export default function WorkoutScreen({ workout }: { workout: Workout }) {
             <Elapsed start={workout.start} />
             <span>{t('log.progress', { done, total: done + open })}</span>
           </p>
+          <p className="mt-3 text-sm text-muted">{t('prog.rirNote')}</p>
         </header>
 
         {workout.items.length === 0 && <p className="border-t border-line py-5 text-muted">{t('log.empty')}</p>}
@@ -124,7 +129,15 @@ export default function WorkoutScreen({ workout }: { workout: Workout }) {
         </button>
       </div>
 
-      {picking && <ExercisePicker title={t('prog.addExercise')} onAdd={addExercise} onClose={() => setPicking(false)} />}
+      {picking && (
+        <ExercisePicker
+          title={t('prog.addExercise')}
+          selected={workout.items.map((it) => it.exId)}
+          locked={workout.items.filter((it) => it.sets.some((s) => s.done)).map((it) => it.exId)}
+          onToggle={(id, on) => (on ? addExercise(id) : workout.items.filter((it) => it.exId === id).forEach((it) => removeExercise(it.uid)))}
+          onClose={() => setPicking(false)}
+        />
+      )}
       {asking === 'finish' && (
         <Confirm title={t('log.finishTitle')} body={t('log.finishBody', { count: open })} action={t('log.finish')} onYes={save} onClose={() => setAsking(null)} />
       )}

@@ -1,13 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { newProgram, parsePrograms, weeklyVolume } from './programs'
+import { parsePrograms, usePrograms } from './programs'
 
-describe('weeklyVolume', () => {
-  it('sums sets x score / 10 and skips rest days', () => {
-    const p = newProgram('t')
-    p.days[0].items.push({ uid: 'a', exId: 'x', sets: 4, repMin: 8, repMax: 12, restSec: 90, note: '' })
-    p.days[1] = { name: '', rest: true, items: [{ uid: 'b', exId: 'x', sets: 10, repMin: 8, repMax: 12, restSec: 90, note: '' }] }
-    const v = weeklyVolume(p, () => ({ lats: 10, biceps: 5 }))
-    expect(v).toEqual({ lats: 4, biceps: 2 })
+describe('exercises on a day', () => {
+  it('are added once and can be taken off and brought back', () => {
+    const st = usePrograms.getState
+    const id = st().create('t')
+    const items = () => st().programs.find((p) => p.id === id)!.days[0].items
+    st().addItem(id, 0, 'x')
+    st().addItem(id, 0, 'x')
+    expect(items()).toHaveLength(1)
+    st().updateItem(id, 0, items()[0].uid, { note: 'n' })
+    const old = items()[0]
+    st().removeExercise(id, 0, 'x')
+    expect(items()).toHaveLength(0)
+    st().addItem(id, 0, 'x', old)
+    expect(items()[0].note).toBe('n')
   })
 })
 

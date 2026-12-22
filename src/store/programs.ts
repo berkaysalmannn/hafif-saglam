@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { RIR_DEFAULT, cleanRir, weekStimulus } from '../lib/stimulus'
 
 export interface Item {
   uid: string
@@ -9,6 +10,8 @@ export interface Item {
   repMax: number
   restSec: number
   note: string
+  /** Target reps in reserve. Missing in programs made before 1.8. */
+  rir?: number
 }
 export interface Day {
   name: string
@@ -39,7 +42,10 @@ interface ProgramsState {
   rename: (id: string, name: string) => void
   setActive: (id: string) => void
   updateDay: (id: string, day: number, patch: Partial<Omit<Day, 'items'>>) => void
-  addItem: (id: string, day: number, exId: string) => void
+  /** An exercise is on a day once. `item` brings back one that was just taken off. */
+  addItem: (id: string, day: number, exId: string, item?: Item) => void
+  /** Takes every entry of the exercise off the day. */
+  removeExercise: (id: string, day: number, exId: string) => void
   updateItem: (id: string, day: number, uid: string, patch: Partial<Item>) => void
   removeItem: (id: string, day: number, uid: string) => void
   moveItem: (id: string, day: number, from: number, to: number) => void
@@ -84,16 +90,20 @@ export const usePrograms = create<ProgramsState>()(
       rename: (id, name) => set((s) => mapProgram(s, id, (p) => ({ ...p, name }))),
       setActive: (activeId) => set({ activeId }),
       updateDay: (id, day, patch) => set((s) => mapProgram(s, id, (p) => mapDay(p, day, (d) => ({ ...d, ...patch })))),
-      addItem: (id, day, exId) =>
+      addItem: (id, day, exId, item) =>
         set((s) =>
           mapProgram(s, id, (p) =>
             mapDay(p, day, (d) => ({
               ...d,
               rest: false,
-              items: [...d.items, { uid: uid(), exId, sets: 3, repMin: 8, repMax: 12, restSec: 90, note: '' }],
+              items: d.items.some((it) => it.exId === exId)
+                ? d.items
+                : [...d.items, item ?? { uid: uid(), exId, sets: 3, repMin: 8, repMax: 12, restSec: 90, note: '', rir: RIR_DEFAULT }],
             })),
           ),
         ),
+      removeExercise: (id, day, exId) =>
+        set((s) => mapProgram(s, id, (p) => mapDay(p, day, (d) => ({ ...d, items: d.items.filter((it) => it.exId !== exId) })))),
       updateItem: (id, day, itemUid, patch) =>
         set((s) =>
           mapProgram(s, id, (p) =>
@@ -120,18 +130,14 @@ export const usePrograms = create<ProgramsState>()(
   ),
 )
 
-/** Weekly volume per muscle: sum of sets x score / 10. */
-export function weeklyVolume(p: Program, scores: (exId: string) => Record<string, number> | undefined) {
-  const v: Record<string, number> = {}
-  for (const d of p.days) {
-    if (d.rest) continue
-    for (const it of d.items) {
-      const m = scores(it.exId)
-      if (!m) continue
-      for (const [muscle, s] of Object.entries(m)) v[muscle] = (v[muscle] ?? 0) + (it.sets * s) / 10
-    }
-  }
-  return v
+/** What the planned week does for each muscle, with the middle of each rep range. */
+export function plannedWeek(p: Program, scores: (exId: string) => Record<string, number> | undefined) {
+  return weekStimulus(
+    p.days
+      .filter((d) => !d.rest)
+      .map((d) => d.items.map((it) => ({ exId: it.exId, sets: it.sets, reps: (it.repMin + it.repMax) / 2, rir: it.rir ?? RIR_DEFAULT }))),
+    scores,
+  )
 }
 
 /** Validates and normalises imported programs. Throws on bad input. */
@@ -161,6 +167,7 @@ export function parsePrograms(json: unknown, knownExercise: (id: string) => bool
             repMax: Math.max(num(it.repMin, 1, 100, 8), num(it.repMax, 1, 100, 12)),
             restSec: num(it.restSec, 0, 900, 90),
             note: String(it.note ?? '').slice(0, 200),
+            rir: cleanRir(it.rir) ?? RIR_DEFAULT,
           })),
       })),
     }

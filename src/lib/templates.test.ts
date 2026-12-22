@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { weeklyVolume } from '../store/programs'
+import { plannedWeek } from '../store/programs'
 import { EXERCISE_BY_ID } from './data'
 import { TEMPLATES, fromTemplate } from './templates'
 
@@ -14,9 +14,9 @@ describe('ready-made programs', () => {
       expect(EXERCISE_BY_ID[it.exId], it.exId).toBeDefined()
       expect(it.repMin).toBeLessThanOrEqual(it.repMax)
     }
-    const v = weeklyVolume(p, (id) => EXERCISE_BY_ID[id]?.m)
-    const low = BIG.filter((m) => (v[m] ?? 0) < 2)
-    if (process.env.SHOW) console.log(tpl.id, BIG.concat('biceps', 'gastrocnemius', 'rear_delts', 'mid_traps').map((m) => `${m} ${(v[m] ?? 0).toFixed(1)}`).join(', '))
+    const v = plannedWeek(p, (id) => EXERCISE_BY_ID[id]?.m)
+    const low = BIG.filter((m) => (v[m]?.sets ?? 0) < 2)
+    if (process.env.SHOW) console.log(tpl.id, BIG.concat('biceps', 'gastrocnemius', 'rear_delts', 'mid_traps').map((m) => `${m} ${(v[m]?.sets ?? 0).toFixed(1)}`).join(', '))
     expect(low).toEqual([])
   })
 })
