@@ -37,8 +37,16 @@ Saving from `render.html` overwrites the painted plates; copy its `*-xl*` output
 
 ## Exercise videos
 
-Clips are made one by one with Gemini's video tool (grey anatomical mannequin, black studio, fixed camera, one exercise).
-Each clip is checked frame by frame before it goes in: full range of motion, still torso, straight bar, two arms, two legs.
-`node scripts/make-video.mjs <clip.mp4> <exercise_id>` cuts one clean repetition and adds it to the app.
-Rejected so far: Goblet Squat and Back Squat (twice) and Romanian Deadlift stop too high, Overhead Press does not lock out, Standing Calf Raise never drops the heels (twice), Hammer Curl turns the wrists (used for Dumbbell Curl), Hip Thrust sits upright, Pull Up never straightens the arms.
-Fixed by hand: Barbell Row lost its colour because the arms glowed, Seated Cable Row lost its colour because the chest glowed, Crunch is the first part of a clip that went too high, played forwards and back.
+New clips are rendered by our own mannequin in `scripts/mannequin`: MakeHuman's body (CC0), posed by code, so the form is exact
+and the glowing muscles follow the scores. One entry per exercise in `moves.js` (muscles, camera, equipment, pose from start to end);
+`kit.js` has the helpers (trunk, leg, hand, barbell, dumbbell, bench).
+
+1. `node scripts/mannequin/render.mjs --sheet out.png <move>:0,<move>:0.25,<move>:0.47` shows a few moments side by side. Check form, grip and floor contact.
+2. `node scripts/mannequin/render.mjs <move> .art/clips/<move>.mp4` renders the clip.
+3. `node scripts/make-video.mjs .art/clips/<move>.mp4 <exercise_id> 0+4` adds it to the app.
+
+MakeHuman's six files live in `.art/mh` (not in git): base.obj, default.mhskel, default_weights.mhw and three .target files, from
+https://github.com/makehumancommunity/makehuman under makehuman/data.
+
+The first 13 clips came from Gemini's video tool, checked frame by frame: barbell_curl, barbell_row, bench_press, crunch, dumbbell_curl,
+lat_pulldown, lateral_raise, leg_extension, lying_leg_curl, push_up, seated_cable_row, seated_dumbbell_press, triceps_pushdown.
