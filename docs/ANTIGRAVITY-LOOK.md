@@ -38,7 +38,7 @@ Saving from `render.html` overwrites the painted plates; copy its `*-xl*` output
 ## Exercise videos
 
 New clips are rendered by our own mannequin in `scripts/mannequin`: MakeHuman's body (CC0), posed by code, so the form is exact
-and the glowing muscles follow the scores. One entry per exercise in `moves.js` (muscles, camera, equipment, pose from start to end);
+and the glowing muscles follow the scores. One entry per exercise in `moves.js` and `more.js` (muscles, camera, equipment, pose from start to end);
 `kit.js` has the helpers (trunk, leg, hand, barbell, dumbbell, bench).
 
 1. `node scripts/mannequin/render.mjs --sheet out.png <move>:0,<move>:0.25,<move>:0.47` shows a few moments side by side. Check form, grip and floor contact.

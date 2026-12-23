@@ -3,7 +3,9 @@ import { V, Q, X, Y, Z, mix, rad, lerp, both, trunk, leg, onBall, hand, dumbbell
 const joint = (p, n) => p.b[n].p
 const limb = (p, a, b) => p.b[a].head.distanceTo(p.b[b].head)
 
+import { MORE } from './more.js'
 export const MOVES = {
+  ...MORE,
   hammer_curl: {
     hot: ['biceps', 'forearm'], cam: { from: [1.9, 1.15, 4.4], at: [0, 0.93, 0], fov: 24 },
     setup(g) { g.L = dumbbell(); g.R = dumbbell(); g.add(g.L, g.R) },
@@ -79,7 +81,7 @@ export const MOVES = {
     setup(g) { g.b = barbell(0.2); g.add(g.b) }, pose: (p, s, g) => hinge(p, g, { lean: lerp(2, 76, s), back: lerp(0.01, 0.27, s), drop: lerp(0.006, 0.085, s) }),
   },
   deadlift: {
-    hot: ['glutes', 'lower_back'], warm: ['hamstrings', 'quads', 'traps', 'forearm'], cam: { from: [4.4, 1.0, 1.9], at: [0, 0.86, 0], fov: 25 },
+    hot: ['glutes', 'lower_back'], warm: ['hamstrings', 'quads', 'traps', 'forearm'], cam: { from: [4.3, 1.1, -2.1], at: [0, 0.86, 0], fov: 25, key: [2.4, 3.6, -1.6] },
     setup(g) { g.b = barbell(0.225); g.add(g.b) },
     pose(p, s, g) { const d = 1 - s; hinge(p, g, { lean: lerp(1, 58, d), back: lerp(0.01, 0.3, d), drop: lerp(0.006, 0.36, d), floor: 0.225 }) },
   },
@@ -156,6 +158,6 @@ function hinge(p, g, { lean, back, drop, floor = 0 }) {
   both((S, k) => hand(p, S, k, { at: at.clone().add(V(k * 0.27)), f: V(0, -1, 0).lerp(V(0, 0, 1), 0.05), palm: V(0, 0, -1), pole: V(k * 0.6, 0, -1), r: 0.016 }))
 }
 /** Both arms hang down with a dumbbell in each hand. */
-function hang(p, g) {
+export function hang(p, g) {
   both((S, k) => { const sh = joint(p, `upperarm01.${S}`), l = limb(p, `upperarm01.${S}`, `lowerarm01.${S}`) + limb(p, `lowerarm01.${S}`, `wrist.${S}`), at = sh.clone().add(V(k * 0.07, -(l + 0.05), 0.02)); const h = hand(p, S, k, { at, f: V(0, -1, 0), palm: V(-k), pole: V(k * 0.12, 0, -1) }); place(g[S], at, h.axis) })
 }
