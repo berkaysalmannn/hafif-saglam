@@ -345,6 +345,8 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
         onPointerMove={
           onSelect
             ? (e) => {
+                // A moving finger is a swipe; recolouring under it would make the turn stutter
+                if (e.pointerType !== 'mouse') return
                 const v = idAt(e)
                 if (v !== hover) setHover(v)
               }

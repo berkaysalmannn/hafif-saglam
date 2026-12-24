@@ -182,4 +182,50 @@ export const MORE = {
       both((S, k) => { const x = shoulder(p, S), l = armOf(p, S) * 0.93 + 0.05, d = V(lerp(k * 0.95, -k * 0.2, s), lerp(-0.05, -0.75, s), lerp(0.12, 0.62, s) + 0.35 * Math.sin(Math.PI * s)).normalize(), at = x.clone().addScaledVector(d, l), palm = V(lerp(0, -k, s), lerp(-0.6, -0.1, s), lerp(1, 0.2, s)); const h = hand(p, S, k, { at, f: d, palm, pole: V(k, 0.3, -0.6), r: 0.014 }); place(g[S], at, h.axis); pull(g[`c${S}`], V(k * 1.12, 2.05, -0.25), at) })
     },
   },
+  machine_chest_press: {
+    hot: ['chest'], warm: ['triceps', 'delts'], cam: { from: [3.4, 1.4, 3.0], at: [0, 0.8, 0.1], fov: 26 },
+    setup(g) { bench(g); g.frame = [post(0.46, -0.42, 1.5), post(-0.46, -0.42, 1.5)]; g.add(...g.frame); for (const S of ['L', 'R']) { g[S] = bar(0.2, 0.017); g['a' + S] = bar(1, 0.022); g.add(g[S], g['a' + S]) } const t = bar(0.98, 0.022); t.position.set(0, 1.46, -0.42); g.add(t) },
+    pose(p, s, g) {
+      sit(p, g, -6)
+      both((S, k) => { const sh = shoulder(p, S), at = V(lerp(sh.x + k * 0.14, sh.x + k * 0.02, s), sh.y - 0.09, lerp(sh.z + 0.15, sh.z + armOf(p, S) * 0.96 + 0.05, s)); hand(p, S, k, { at, f: V(0, 0.12, 1), palm: V(0, -1, 0.12), pole: V(k, -0.35, -0.3), r: 0.018 }); place(g[S], at.clone().add(V(k * 0.04)))
+        const a = at.clone().add(V(k * 0.14)), b = V(k * 0.46, 1.42, -0.42), r = g['a' + S]; place(r, mix(a, b, 0.5), b.clone().sub(a)); r.scale.set(a.distanceTo(b), 1, 1) })
+    },
+  },
+  pallof_press: {
+    hot: ['obliques'], warm: ['abs'], cam: { from: [2.6, 1.3, 4.2], at: [0.25, 0.95, 0.1], fov: 27 }, setup(g) { g.add(post(1.35, 0.2, 1.7)); g.c = cable(); g.h = bar(0.12, 0.016); g.add(g.c, g.h) },
+    pose(p, s, g) {
+      const h = p.b.root.head; trunk(p, { hip: V(0, h.y - 0.035, h.z - 0.02), lean: 3 }); both((S, k) => leg(p, S, k, { ankle: p.b[`foot.${S}`].head.clone().add(V(k * 0.05)), out: 12, knee: V(k * 0.2, 0, 1) }))
+      const sh = shoulder(p, 'L'), at = V(0, sh.y - 0.14, lerp(sh.z + 0.24, sh.z + armOf(p, 'L') * 0.93, s)); place(g.h, at, Y); pull(g.c, V(1.32, at.y, 0.2), at.clone().add(V(0.02)))
+      both((S, k) => hand(p, S, k, { at: at.clone().add(V(k * 0.012, k * 0.012, k > 0 ? 0 : 0.022)), f: V(-k * lerp(0.75, 0.3, s), 0, 1), palm: V(-k, 0, 0), pole: V(k, -0.9, -0.2), r: 0.014, fist: 0.85 }))
+    },
+  },
+  cable_woodchop: {
+    hot: ['obliques'], warm: ['abs'], cam: { from: [1.0, 1.35, 4.9], at: [0.2, 1.0, 0], fov: 28 }, setup(g) { g.add(post(1.25, 0.15, 2.15)); g.c = cable(); g.h = bar(0.12, 0.016); g.add(g.c, g.h) },
+    pose(p, s, g) {
+      const h = p.b.root.head, yaw = lerp(38, -38, s); trunk(p, { hip: V(lerp(0.05, -0.05, s), h.y - lerp(0.05, 0.12, s), h.z - 0.03), lean: lerp(2, 14, s) })
+      const ax = V(0, 1, 0).applyQuaternion(p.b.spine01.q); for (const n of ['spine04', 'spine03', 'spine02', 'spine01']) p.turn(n, Q(ax, yaw / 4)); p.solve()
+      both((S, k) => leg(p, S, k, { ankle: p.b[`foot.${S}`].head.clone().add(V(k * 0.1)), out: 14, knee: V(k * 0.25, 0, 1) }))
+      const m = mix(shoulder(p, 'L'), shoulder(p, 'R'), 0.5), a = rad(lerp(48, -42, s)), e = rad(lerp(32, -48, s)), d = V(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)), at = m.clone().addScaledVector(d, armOf(p, 'L') * 0.93), side = V(0, 1, 0).cross(d).normalize()
+      place(g.h, at, d.clone().cross(side)); pull(g.c, V(1.22, 2.05, 0.15), at)
+      both((S, k) => hand(p, S, k, { at: at.clone().addScaledVector(side, k * 0.014).addScaledVector(d, k > 0 ? 0 : 0.02), f: d.clone().addScaledVector(side, -k * 0.25), palm: side.clone().multiplyScalar(-k), pole: side.clone().multiplyScalar(k).add(V(0, -0.8, 0)), r: 0.014, fist: 0.85 }))
+    },
+  },
+  mountain_climber: {
+    hot: ['abs'], warm: ['quads'], cam: { from: [4.1, 1.1, 1.2], at: [0, 0.38, 0], fov: 25 }, seconds: 4,
+    pose(p, s) {
+      trunk(p, { hip: V(0, 0.65, -0.1), lean: 80, curl: 6, head: -20 }); const ball = V(0, 0, -0.86)
+      const go = (S, k, t) => { const u = lerp(48, 62, t), a = onBall(p, S, ball.clone().setX(k * 0.09), u), b = joint(p, `upperleg01.${S}`).clone().add(V(k * 0.02, -0.34, 0.1)); leg(p, S, k, { ankle: a.lerp(b, t).add(V(0, 0.1 * Math.sin(Math.PI * t), 0)), up: u, out: 0, flat: t < 0.02, knee: V(0, 0, 1) }) }
+      go('L', 1, Math.max(0, 1 - 2 * s)); go('R', -1, Math.max(0, 2 * s - 1))
+      both((S, k) => { const sh = shoulder(p, S); hand(p, S, k, { at: V(k * 0.21, 0.03, sh.z - 0.0), f: V(-k * 0.05, 0, 1), palm: V(0, -1, 0), pole: V(k * 0.4, 0, -1), open: true }) })
+    },
+  },
+  jump_squat: {
+    hot: ['quads', 'glutes'], warm: ['calves'], cam: { from: [4.4, 1.15, 2.4], at: [0, 0.98, 0], fov: 28 }, seconds: 2,
+    pose(p, s) {
+      const h = p.b.root.head, f = p.b['foot.L'].head, c = 1 - Math.min(1, s / 0.55), j = Math.max(0, (s - 0.55) / 0.45), y = 0.3 * Math.sin(j * Math.PI / 2), up = 48 * Math.min(1, j * 1.6)
+      const ank = (S, k) => onBall(p, S, V(k * 0.14, y, 0.13), up), dy = ank('L', 1).y - f.y; trunk(p, { hip: V(0, lerp(h.y - 0.006, 0.5, c) + dy, lerp(h.z, h.z - 0.2, c)), lean: 34 * c, head: -20 * c })
+      both((S, k) => leg(p, S, k, { ankle: ank(S, k), up, out: 0, knee: V(k * 0.28, 0, 1) }))
+      both((S, k) => { const a = rad(lerp(-28, 62, c)), sh = shoulder(p, S), d = V(k * 0.12, -Math.cos(a), Math.sin(a)).normalize(); hand(p, S, k, { at: sh.clone().addScaledVector(d, armOf(p, S) * 0.9 + 0.05), f: d, palm: V(-k), pole: V(k * 0.3, -0.2, -1), fist: 0.6 }) })
+    },
+  },
 }

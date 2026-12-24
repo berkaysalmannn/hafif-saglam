@@ -30,6 +30,7 @@ function zonesOf(B) {
     lats: [box(0.125, chest - 0.13, sh.z - 0.06, 0.075, 0.17, 0.09)],
     traps: [box(0.05, chest + 0.08, sh.z - 0.11, 0.09, 0.13, 0.08)],
     abs: [box(0.03, waist + 0.06, sh.z + 0.14, 0.06, 0.2, 0.09)],
+    obliques: [box(0.135, waist + 0.03, sh.z + 0.04, 0.055, 0.14, 0.11)],
     lower_back: [box(0.04, waist, sh.z - 0.1, 0.05, 0.13, 0.08)],
     glutes: [box(0.09, hip.y + 0.0, hip.z - 0.11, 0.1, 0.11, 0.09)],
     quads: [on(hip, kn, 0.55, 0.46, 0.06, 0, 0.085, 0.075)],

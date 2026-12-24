@@ -230,11 +230,11 @@ dialog[open] {
 }
 
 .atlas-flip-depth.is-turning-a {
-  animation: atlas-turn-depth-a 640ms cubic-bezier(0.22, 0.78, 0.24, 1);
+  animation: atlas-turn-depth-a 180ms cubic-bezier(0.22, 0.78, 0.24, 1);
 }
 
 .atlas-flip-depth.is-turning-b {
-  animation: atlas-turn-depth-b 640ms cubic-bezier(0.22, 0.78, 0.24, 1);
+  animation: atlas-turn-depth-b 180ms cubic-bezier(0.22, 0.78, 0.24, 1);
 }
 
 @keyframes atlas-turn-depth-a {
@@ -263,7 +263,7 @@ dialog[open] {
 
 .atlas-flip-card {
   transform-style: preserve-3d;
-  transition: transform 640ms cubic-bezier(0.22, 0.78, 0.24, 1);
+  transition: transform 180ms cubic-bezier(0.22, 0.78, 0.24, 1);
   will-change: transform;
 }
 
@@ -275,11 +275,11 @@ dialog[open] {
 }
 
 .atlas-turn-shadow.is-turning-a {
-  animation: atlas-floor-turn-a 640ms cubic-bezier(0.22, 0.78, 0.24, 1);
+  animation: atlas-floor-turn-a 180ms cubic-bezier(0.22, 0.78, 0.24, 1);
 }
 
 .atlas-turn-shadow.is-turning-b {
-  animation: atlas-floor-turn-b 640ms cubic-bezier(0.22, 0.78, 0.24, 1);
+  animation: atlas-floor-turn-b 180ms cubic-bezier(0.22, 0.78, 0.24, 1);
 }
 
 @keyframes atlas-floor-turn-a {
@@ -319,11 +319,11 @@ dialog[open] {
 }
 
 .atlas-turn-veil.is-turning-a {
-  animation: atlas-veil-turn-a 640ms cubic-bezier(0.22, 0.78, 0.24, 1);
+  animation: atlas-veil-turn-a 180ms cubic-bezier(0.22, 0.78, 0.24, 1);
 }
 
 .atlas-turn-veil.is-turning-b {
-  animation: atlas-veil-turn-b 640ms cubic-bezier(0.22, 0.78, 0.24, 1);
+  animation: atlas-veil-turn-b 180ms cubic-bezier(0.22, 0.78, 0.24, 1);
 }
 
 @keyframes atlas-veil-turn-a {

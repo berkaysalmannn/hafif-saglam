@@ -10,9 +10,9 @@ import MusclePanel from './MusclePanel'
 
 const VIEWS: CameraView[] = ['front', 'back']
 /** Horizontal drag (px) that flips the body. */
-const SWIPE = 60
+const SWIPE = 28
 /** Duration (ms) matching the CSS flip animation. */
-const FLIP_MS = 640
+const FLIP_MS = 180
 
 export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
   const { t, i18n } = useTranslation()
@@ -60,16 +60,19 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
             swipe.current = { x: e.clientX, y: e.clientY }
             setDragged(false)
           }}
-          onPointerUp={(e) => {
+          // Turns while the finger is still moving, once per swipe
+          onPointerMove={(e) => {
             const s0 = swipe.current
-            swipe.current = null
             if (!s0) return
             const dx = e.clientX - s0.x
             if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(e.clientY - s0.y) * 1.5) {
+              swipe.current = null
               setDragged(true)
               flip()
             }
           }}
+          onPointerUp={() => (swipe.current = null)}
+          onPointerCancel={() => (swipe.current = null)}
           onClickCapture={(e) => {
             if (dragged) e.stopPropagation()
           }}
