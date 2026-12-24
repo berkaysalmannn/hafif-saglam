@@ -26,7 +26,7 @@ if (existsSync(exFile)) {
 const exerciseIds = new Set(JSON.parse(readFileSync(join(root, 'exercises.json'), 'utf8')).map((e) => e.id))
 for (const id of JSON.parse(readFileSync(join(root, 'videos.json'), 'utf8'))) {
   if (!exerciseIds.has(id)) errors.push(`videos: unknown exercise ${id}`)
-  for (const end of ['', '-still']) if (!existsSync(join(root, '..', '..', 'public', 'videos', `${id}${end}.webp`))) errors.push(`videos: missing ${id}${end}.webp`)
+  for (const end of ['.avif', '-still.webp']) if (!existsSync(join(root, '..', '..', 'public', 'videos', `${id}${end}`))) errors.push(`videos: missing ${id}${end}.webp`)
 }
 
 // Every interface language needs the same keys and placeholders as English.

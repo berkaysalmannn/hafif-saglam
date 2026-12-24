@@ -19,10 +19,11 @@ export default function ExerciseVideo({ id, name }: { id: string; name: string }
         onClick={() => setPlaying(!playing)}
       >
         <img
-          src={`${import.meta.env.BASE_URL}videos/${id}${playing ? '' : '-still'}.webp`}
+          src={`${import.meta.env.BASE_URL}videos/${id}${playing ? '.avif' : '-still.webp'}`}
           alt=""
           className="size-full object-contain"
-          onError={() => setMissing(true)}
+          // An old browser without AVIF still gets the first picture
+          onError={() => (playing ? setPlaying(false) : setMissing(true))}
         />
         <span className="absolute right-3 bottom-3 grid size-11 place-items-center rounded-full border border-line bg-surface text-ink">
           <Icon name={playing ? 'pause' : 'play'} className="size-5" />

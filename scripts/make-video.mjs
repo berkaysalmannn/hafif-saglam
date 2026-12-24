@@ -1,6 +1,6 @@
 // Turns a raw exercise clip into the looping picture the app shows:
 //   node scripts/make-video.mjs <clip.mp4> <exercise_id> [from+length in seconds] [crop w:h:x:y]
-// Finds one full repetition whose first and last frame match, drops the sound, writes public/videos/<id>.webp (moving)
+// Finds one full repetition whose first and last frame match, drops the sound, writes public/videos/<id>.avif (moving)
 // and <id>-still.webp, and lists the exercise in src/data/videos.json. Needs ffmpeg. Check the form before adding a clip.
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -25,8 +25,8 @@ const [score, a, b] = best
 const [from, len] = cut ? cut.split('+').map(Number) : [a / FPS, (b - a) / FPS]
 const vf = [crop && `crop=${crop}`, 'scale=640:-2:flags=lanczos'].filter(Boolean).join(',')
 fs.mkdirSync('public/videos', { recursive: true })
-ff('-ss', `${from}`, '-t', `${len}`, '-i', clip, '-vf', `${vf},fps=${FPS + 3}`, '-an', '-c:v', 'libwebp', '-quality', '62', '-compression_level', '6', '-loop', '0', `public/videos/${id}.webp`)
+ff('-ss', `${from}`, '-t', `${len}`, '-i', clip, '-vf', `${vf},fps=${FPS + 3},format=yuv420p`, '-an', '-c:v', 'libsvtav1', '-crf', '23', '-preset', '4', '-g', '600', '-loop', '0', `public/videos/${id}.avif`)
 ff('-ss', `${from}`, '-i', clip, '-vf', vf, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', `public/videos/${id}-still.webp`)
 const list = 'src/data/videos.json', have = fs.existsSync(list) ? JSON.parse(fs.readFileSync(list, 'utf8')) : []
 fs.writeFileSync(list, JSON.stringify([...new Set([...have, id])].sort(), null, 2) + '\n')
-console.log(id, `loop ${from.toFixed(2)}s + ${len.toFixed(2)}s, seam ${score.toFixed(2)},`, Math.round(fs.statSync(`public/videos/${id}.webp`).size / 1024), 'KB')
+console.log(id, `loop ${from.toFixed(2)}s + ${len.toFixed(2)}s, seam ${score.toFixed(2)},`, Math.round(fs.statSync(`public/videos/${id}.avif`).size / 1024), 'KB')
