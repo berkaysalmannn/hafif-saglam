@@ -177,6 +177,8 @@
     "move": "{{name}}: sırasını değiştir. Sürükle ya da ok tuşlarını kullan.",
     "howTo": "Nasıl yapılır",
     "removeItem": "Günden çıkar",
+    "removed": "{{name}} çıkarıldı",
+    "undo": "Geri al",
     "deleteTitle": "Program silinsin mi?",
     "deleteBody": "{{name}} kalıcı olarak silinecek. Bu geri alınamaz.",
     "volume": "Haftalık kas hacmi",

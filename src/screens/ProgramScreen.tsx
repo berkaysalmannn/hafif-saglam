@@ -169,13 +169,9 @@ export default function ProgramScreen() {
               <p className="py-6 text-muted">{t('prog.restBody')}</p>
             ) : (
               <>
-                {d.items.length === 0 ? (
-                  <p className="py-4 text-muted">{t('prog.dayEmpty')}</p>
-                ) : (
-                  <div className="mt-2">
-                    <DayList key={`${program.id}-${day}`} programId={program.id} day={day} items={d.items} />
-                  </div>
-                )}
+                <div className="mt-2">
+                  <DayList key={`${program.id}-${day}`} programId={program.id} day={day} items={d.items} />
+                </div>
                 <button
                   className="tap mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-accent-soft px-6 font-medium text-accent"
                   onClick={() => {

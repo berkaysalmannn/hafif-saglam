@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Icon from '../components/Icon'
+import BodyAtlas from '../components/BodyAtlas'
 import { MuscleDots } from '../components/exerciseParts'
 import { EXERCISE_BY_ID } from '../lib/data'
 import { exerciseName } from '../lib/exercises'
 import { RIR_DEFAULT, RIR_MAX, rirText } from '../lib/stimulus'
 import { clock } from '../lib/week'
 import type { Item } from '../store/programs'
+import { useSettings } from '../store/settings'
 import { useUi } from '../store/ui'
+import SwipeRow from './SwipeRow'
 
 interface StepperProps {
   label: string
@@ -50,6 +53,7 @@ interface Props {
 export default function ItemRow({ item, onChange, onRemove, handle, collapsed }: Props) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
+  const theme = useSettings((s) => s.theme)
   const openExercise = useUi((s) => s.openExercise)
   const ex = EXERCISE_BY_ID[item.exId]
   if (!ex) return null
@@ -59,10 +63,11 @@ export default function ItemRow({ item, onChange, onRemove, handle, collapsed }:
   const shown = open && !collapsed
 
   return (
-    <div>
+    <SwipeRow label={t('prog.removeItem')} onDelete={onRemove}>
       <div className="flex items-center">
         <button
           {...handle}
+          data-no-swipe
           className="tap -ml-3 grid shrink-0 cursor-grab touch-none place-items-center rounded-full text-muted active:cursor-grabbing"
           aria-label={t('prog.move', { name })}
         >
@@ -83,7 +88,17 @@ export default function ItemRow({ item, onChange, onRemove, handle, collapsed }:
       </div>
       {shown && (
         <div className="pb-5">
-          <MuscleDots e={ex} />
+          <div className="mx-auto grid max-w-sm grid-cols-2 gap-2 rounded-[var(--radius-m)] bg-bg p-3">
+            {(['front', 'back'] as const).map((v) => (
+              <figure key={v}>
+                <BodyAtlas view={v} size="sm" scores={ex.m} theme={theme} label={t(`map.${v}`)} />
+                <figcaption className="mt-1 text-center text-sm text-muted">{t(`map.${v}`)}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="mt-3">
+            <MuscleDots e={ex} />
+          </div>
           <div className="mt-3 grid grid-cols-2 gap-3">
             <Stepper label={t('prog.sets')} value={item.sets} min={1} max={20} onChange={(sets) => onChange({ sets })} />
             <Stepper label={t('prog.rest')} value={item.restSec} text={clock(item.restSec)} min={0} max={600} step={15} onChange={(restSec) => onChange({ restSec })} />
@@ -112,6 +127,6 @@ export default function ItemRow({ item, onChange, onRemove, handle, collapsed }:
           </div>
         </div>
       )}
-    </div>
+    </SwipeRow>
   )
 }

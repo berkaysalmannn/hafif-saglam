@@ -177,6 +177,8 @@
     "move": "{{name}}: verschieben. Zieh oder nutze die Pfeiltasten.",
     "howTo": "So geht's",
     "removeItem": "Vom Tag entfernen",
+    "removed": "{{name}} entfernt",
+    "undo": "Rückgängig",
     "deleteTitle": "Dieses Programm löschen?",
     "deleteBody": "{{name}} wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
     "volume": "Muskelvolumen pro Woche",

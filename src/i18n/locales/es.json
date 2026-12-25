@@ -177,6 +177,8 @@
     "move": "{{name}}: cambiar el orden. Arrastra o usa las flechas.",
     "howTo": "Cómo se hace",
     "removeItem": "Quitar del día",
+    "removed": "Se quitó {{name}}",
+    "undo": "Deshacer",
     "deleteTitle": "¿Borrar este programa?",
     "deleteBody": "{{name}} se borrará para siempre. No se puede deshacer.",
     "volume": "Volumen muscular semanal",

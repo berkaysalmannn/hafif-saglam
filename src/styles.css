@@ -16,6 +16,8 @@
 /* Muscle colours live here and only here. Never reuse them for anything else. */
 :root {
   --video-bg: #000; /* the clips are filmed on black */
+  --danger: #c4161c;
+  --danger-ink: #fff;
   --m-high: #e5252a;
   --m-mid: #ff8a1f;
   --m-low: #ffd23f;
@@ -87,6 +89,8 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-m-high: var(--m-high);

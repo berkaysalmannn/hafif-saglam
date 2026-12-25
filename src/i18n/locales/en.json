@@ -177,6 +177,8 @@
     "move": "{{name}}: reorder. Drag, or use the arrow keys.",
     "howTo": "How to do it",
     "removeItem": "Remove from day",
+    "removed": "{{name}} removed",
+    "undo": "Undo",
     "deleteTitle": "Delete this program?",
     "deleteBody": "{{name}} will be deleted for good. This cannot be undone.",
     "volume": "Weekly muscle volume",
