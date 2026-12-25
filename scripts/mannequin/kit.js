@@ -40,7 +40,7 @@ const handInfo = (b, s) => {
   return { w, f, l, p, sign, len: b[`finger3-1.${s}`].head.distanceTo(w) }
 }
 /** Puts a hand on something: `at` is the middle of the grip, `f` where the knuckles point, `palm` where the palm faces. */
-export function hand(p, s, k, { at, f, palm, pole, fist = 1, r = 0.018, open = false }) {
+export function hand(p, s, k, { at, f, palm, pole, fist = 1, r = 0.018, open = false, shrug = 0 }) {
   const b = p.b, n = (x) => `${x}.${s}`, h = handInfo(b, s)
   f = f.clone().normalize(); palm = palm.clone().addScaledVector(f, -palm.dot(f)).normalize()
   const l = f.clone().cross(palm).multiplyScalar(h.sign), q = between(h.l, h.f, l, f)
@@ -51,7 +51,7 @@ export function hand(p, s, k, { at, f, palm, pole, fist = 1, r = 0.018, open = f
   const up = R.mid.clone().sub(p.b[arm[0]].p).normalize(), body = Y.clone().applyQuaternion(b.spine01.q), front = Z.clone().applyQuaternion(b.spine01.q)
   const lift = Math.max(0, Math.acos(Math.max(-1, Math.min(1, -up.dot(body)))) * 57.3 - 50) / 130, fwd = up.dot(front)
   delete p.world[arm[0]]; delete p.world[arm[1]]
-  p.turn(n('clavicle'), Q(front, 24 * lift * k).multiply(Q(body, -9 * fwd * k))); p.turn(n('shoulder01'), Q(front, 12 * lift * k)); p.solve()
+  p.turn(n('clavicle'), Q(front, (24 * lift + shrug) * k).multiply(Q(body, -9 * fwd * k))); p.turn(n('shoulder01'), Q(front, 12 * lift * k)); p.solve()
   R = reach(p, arm, wrist, pole, hinge0); p.solve()
   // Spread the turn of the hand along the forearm
   const fore = b[arm[1]].q.clone(), axis = R.end.clone().sub(R.mid).normalize(), rel = q.clone().multiply(fore.clone().invert())

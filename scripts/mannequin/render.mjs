@@ -34,14 +34,15 @@ try {
   if (a === '--sheet') {
     const shots = c.split(','); let last
     for (const [i, s] of shots.entries()) { const [id, t] = s.split(':'); if (id !== last) await js(`load('${(last = id)}')`); const [u, info] = await js(`frame(${t ?? 0})`); save(`${tmp}/s${i}.jpg`, u); if (info) console.log(s, JSON.stringify(info)) }
-    const cols = Math.min(shots.length, 4)
+    const cols = Math.min(shots.length, Number(process.env.COLS ?? 4))
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `${tmp}/s%d.jpg`, '-vf', `${process.argv[6] ? 'crop=ih:ih,' : ''}scale=${process.argv[5] ?? 760}:-1:flags=lanczos,tile=${cols}x${Math.ceil(shots.length / cols)}`, '-frames:v', '1', b])
   } else if (a === '--eval') console.log(await js(b))
-  else {
-    const seconds = await js(`load('${a}')`), N = Math.round(seconds * 15)
+  else for (const id of a.split(',')) {
+    // Several moves at once: <a,b,c> <folder>
+    const out = a.includes(',') ? `${b}/${id}.mp4` : b, seconds = await js(`load('${id}')`), N = Math.round(seconds * 15)
     for (let i = 0; i < N; i++) save(`${tmp}/f${i}.jpg`, (await js(`frame(${i / N})`))[0])
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '15', '-i', `${tmp}/f%d.jpg`, '-vf', 'scale=1280:-2:flags=lanczos', '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', b])
-    console.log(a, `${seconds}s, ${N} frames`)
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '15', '-i', `${tmp}/f%d.jpg`, '-vf', 'scale=1280:-2:flags=lanczos', '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', out])
+    console.log(id, `${seconds}s, ${N} frames`)
   }
 } finally { br.kill(); await srv.close(); await wait(500); fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5 }) }
 process.exit(0)

@@ -3,25 +3,25 @@ import * as THREE from 'three'
 import { V, Q, X, Y, mix, rad, lerp, both, trunk, leg, onBall, hand, dumbbell, barbell, bar, block, box, post, place } from './kit.js'
 import { hang } from './moves.js'
 import { steel } from './scene.js'
-const joint = (p, n) => p.b[n].p
-const limb = (p, a, b) => p.b[a].head.distanceTo(p.b[b].head)
-const armOf = (p, S) => limb(p, `upperarm01.${S}`, `lowerarm01.${S}`) + limb(p, `lowerarm01.${S}`, `wrist.${S}`)
-const legOf = (p, S) => limb(p, `upperleg01.${S}`, `lowerleg01.${S}`) + limb(p, `lowerleg01.${S}`, `foot.${S}`)
-const shoulder = (p, S) => joint(p, `upperarm01.${S}`)
-const pair = (g, r) => { g.L = dumbbell(r); g.R = dumbbell(r); g.add(g.L, g.R) }
-const stand = (p, o = {}) => { trunk(p, o); both((S, k) => leg(p, S, k, o.leg)) }
+export const joint = (p, n) => p.b[n].p
+export const limb = (p, a, b) => p.b[a].head.distanceTo(p.b[b].head)
+export const armOf = (p, S) => limb(p, `upperarm01.${S}`, `lowerarm01.${S}`) + limb(p, `lowerarm01.${S}`, `wrist.${S}`)
+export const legOf = (p, S) => limb(p, `upperleg01.${S}`, `lowerleg01.${S}`) + limb(p, `lowerleg01.${S}`, `foot.${S}`)
+export const shoulder = (p, S) => joint(p, `upperarm01.${S}`)
+export const pair = (g, r) => { g.L = dumbbell(r); g.R = dumbbell(r); g.add(g.L, g.R) }
+export const stand = (p, o = {}) => { trunk(p, o); both((S, k) => leg(p, S, k, o.leg)) }
 /** A bench: seat at y = 0.43 and a back rest that follows the back at `lean`. */
-function bench(g) { g.seat = box(0.32, 0.08, 0.42); g.back = box(0.3, 0.8, 0.07); g.leg = box(0.1, 0.36, 0.5); g.leg.position.set(0, 0.18, -0.12); g.seat.position.set(0, 0.4, 0); g.add(g.seat, g.back, g.leg) }
-function sit(p, g, lean) {
+export function bench(g) { g.seat = box(0.32, 0.08, 0.42); g.back = box(0.3, 0.8, 0.07); g.leg = box(0.1, 0.36, 0.5); g.leg.position.set(0, 0.18, -0.12); g.seat.position.set(0, 0.4, 0); g.add(g.seat, g.back, g.leg) }
+export function sit(p, g, lean) {
   const B = p.b, hip = V(0, 0.545, -0.05), R = Q(X, lean)
   trunk(p, { hip, lean, head: -lean * 0.2 })
   g.back.quaternion.copy(R); g.back.position.copy(V(0, 0.33, B.spine01.head.z - 0.165 - B.root.head.z).applyQuaternion(R).add(hip))
   both((S, k) => leg(p, S, k, { ankle: V(k * 0.2, B[`foot.${S}`].head.y, 0.42), out: 14, knee: V(k * 0.3, 1, 1) }))
 }
 /** Lying on the back with the shoulder blades at `at`. */
-function lie(p, at, a = -90, head = 4) { const B = p.b, c = V(0, B['upperarm01.L'].head.y, B.spine01.head.z - 0.09); trunk(p, { hip: B.root.head.clone().sub(c).applyQuaternion(Q(X, a)).add(at), lean: a, head }) }
-const cable = () => new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 8), steel)
-const pull = (c, a, b) => { c.position.copy(mix(a, b, 0.5)); c.scale.y = a.distanceTo(b); c.quaternion.setFromUnitVectors(Y, b.clone().sub(a).normalize()) }
+export function lie(p, at, a = -90, head = 4) { const B = p.b, c = V(0, B['upperarm01.L'].head.y, B.spine01.head.z - 0.09); trunk(p, { hip: B.root.head.clone().sub(c).applyQuaternion(Q(X, a)).add(at), lean: a, head }) }
+export const cable = () => new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 8), steel)
+export const pull = (c, a, b) => { c.position.copy(mix(a, b, 0.5)); c.scale.y = a.distanceTo(b); c.quaternion.setFromUnitVectors(Y, b.clone().sub(a).normalize()) }
 
 export const MORE = {
   incline_dumbbell_press: {

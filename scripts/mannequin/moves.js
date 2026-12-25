@@ -4,8 +4,10 @@ const joint = (p, n) => p.b[n].p
 const limb = (p, a, b) => p.b[a].head.distanceTo(p.b[b].head)
 
 import { MORE } from './more.js'
+import { VARIANTS } from './variants.js'
 export const MOVES = {
   ...MORE,
+  ...VARIANTS,
   hammer_curl: {
     hot: ['biceps', 'forearm'], cam: { from: [1.9, 1.15, 4.4], at: [0, 0.93, 0], fov: 24 },
     setup(g) { g.L = dumbbell(); g.R = dumbbell(); g.add(g.L, g.R) },
